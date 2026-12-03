@@ -3,7 +3,7 @@
   "base_url": "https://kacpara.online",
   "lang": "tr",
   "default_year": "2027",
-  "ga_id": "",
+  "ga_id": "G-B6CL5XBXKB",
   "pages": [
     { "path": "/", "template": "index.html", "title_key": "home.title", "description_key": "home.description" },
     { "path": "/maas-hesaplama/", "key": "maas", "template": "maas.html", "title_key": "maas.title", "description_key": "maas.description" },
