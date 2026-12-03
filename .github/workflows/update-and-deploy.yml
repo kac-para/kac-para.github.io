@@ -1,4 +1,4 @@
-# Kaç Eder: verileri kaynaklardan kontrol eder, testleri çalıştırır ve siteyi yayınlar.
+# Kaç Para: verileri kaynaklardan kontrol eder, testleri çalıştırır ve siteyi yayınlar.
 # Bilgisayarınız kapalıyken GitHub'ın sunucularında çalışır.
 name: Veri güncelle ve yayınla
 
@@ -54,7 +54,7 @@ jobs:
 
       - name: Değişen veriyi kaydet
         run: |
-          git config user.name "kac-eder-bot"
+          git config user.name "kac-para-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/parameters.json
           # Günlük kaydı yalnızca günde bir kez (03:xx UTC) kaydedilir; depo "aktif" kalır

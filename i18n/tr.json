@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Kaç Eder",
+    "name": "Kaç Para",
     "tagline": "Hızlı, sade ve şeffaf hesaplama araçları",
     "skip": "İçeriğe geç"
   },
@@ -22,7 +22,7 @@
     "description": "Asgari ücret ve brüt maaşınızın net karşılığını, kira artış oranını, emlakçı hizmet bedeli + KDV ve tapu harcını saniyeler içinde hesaplayın. 2026 ve 2027 oranları, kaynak bağlantılarıyla.",
     "eyebrow": "2026 · 2027 oranlarıyla",
     "h1_a": "Maaşın, kiran, tapun:",
-    "h1_b": "Kaç eder, saniyede gör.",
+    "h1_b": "Kaç para, saniyede gör.",
     "lead": "Asgari ücretle eline geçen net maaşı, yeni kira tutarını ve ev alırken ödeyeceğin emlakçı komisyonu + KDV'yi hesapla. Açılır pencere yok, her rakamın kaynağı yanında.",
     "points": {
       "a": "Açılır pencere yok, hızlı açılır",

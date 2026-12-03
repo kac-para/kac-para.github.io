@@ -1,4 +1,4 @@
-# Kaç Eder
+# Kaç Para
 
 Maaş ve asgari ücret, kira artışı, ev alım-satım masrafı ve emlakçı komisyonu, kurye kazancı ve emekli maaş zammı hesaplama sitesi. Sadece HTML, CSS ve JavaScript; sunucu ve veritabanı yok.
 
