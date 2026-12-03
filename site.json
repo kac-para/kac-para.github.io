@@ -1,14 +1,14 @@
 {
-  "_aciklama": "Site ayarları. base_url'i alan adınızı aldığınızda değiştirin. default_year = sayfalar açıldığında seçili gelen yıl. 'pages' listesindeki her sayfa sitemap.xml'e eklenir.",
+  "_aciklama": "Site ayarları. base_url'i alan adınızı aldığınızda değiştirin (GitHub'da SITE_BASE_URL kullanılır). default_year = sayfalar açıldığında seçili gelen yıl; o yılın oranları henüz yoksa en son hazır yıl seçilir. 'pages' listesindeki her sayfa sitemap.xml'e eklenir.",
   "base_url": "https://ornek-alan-adi.com",
   "lang": "tr",
   "default_year": "2027",
   "pages": [
-    {
-      "path": "/",
-      "template": "index.html",
-      "title_key": "home.title",
-      "description_key": "home.description"
-    }
+    { "path": "/", "template": "index.html", "title_key": "home.title", "description_key": "home.description" },
+    { "path": "/maas-hesaplama/", "key": "maas", "template": "maas.html", "title_key": "maas.title", "description_key": "maas.description" },
+    { "path": "/kira-artis-hesaplama/", "key": "kira", "template": "kira.html", "title_key": "kira.title", "description_key": "kira.description" },
+    { "path": "/ev-alim-satim-masraf-hesaplama/", "key": "ev", "template": "ev.html", "title_key": "ev.title", "description_key": "ev.description" },
+    { "path": "/kurye-kazanc-hesaplama/", "key": "kurye", "template": "kurye.html", "title_key": "kurye.title", "description_key": "kurye.description" },
+    { "path": "/emekli-maas-zammi-hesaplama/", "key": "emekli", "template": "emekli.html", "title_key": "emekli.title", "description_key": "emekli.description" }
   ]
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-violet">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <div class="row2">
+        <label class="field"><span>{{t:kurye.packages}}</span><input name="paket" inputmode="numeric" autocomplete="off" value="600"></label>
+        <label class="field"><span>{{t:kurye.per_package}}</span><span class="input-tl"><input name="paket_ucret" inputmode="decimal" autocomplete="off" value="120"></span></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>{{t:kurye.km}}</span><input name="km" inputmode="numeric" autocomplete="off" value="3000"></label>
+        <label class="field"><span>{{t:kurye.per_km}}</span><span class="input-tl"><input name="km_ucret" inputmode="decimal" autocomplete="off" value="0"></span></label>
+      </div>
+      <label class="field"><span>{{t:kurye.extra}}</span><span class="input-tl"><input name="ek" inputmode="decimal" autocomplete="off" value="0"></span></label>
+      <label class="field"><span>{{t:kurye.commission}}</span><span class="input-pct"><input name="komisyon" inputmode="decimal" autocomplete="off" value="0"></span>
+        <small>{{t:kurye.commission_help}}</small></label>
+      <div class="row2">
+        <label class="field"><span>{{t:kurye.fuel_type}}</span>
+          <select name="yakit"><option value="benzin">{{t:kurye.gasoline}}</option><option value="dizel">{{t:kurye.diesel}}</option></select></label>
+        <label class="field"><span>{{t:kurye.consumption}}</span><input name="tuketim" inputmode="decimal" autocomplete="off" value="2,5"></label>
+      </div>
+      <label class="field"><span>{{t:kurye.fuel_price}}</span><span class="input-tl"><input name="yakit_fiyat" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:kurye.fuel_price_help}}</small></label>
+      <label class="field"><span>{{t:kurye.maintenance}}</span><span class="input-tl"><input name="gider" inputmode="decimal" autocomplete="off" value="3.000"></span></label>
+      <label class="check"><input type="checkbox" name="bagkur_var" checked> {{t:kurye.bagkur_on}}</label>
+      <label class="field"><span>{{t:kurye.bagkur}}</span><span class="input-tl"><input name="bagkur" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:kurye.bagkur_help}}</small></label>
+      <label class="field"><span>{{t:kurye.tax}}</span><span class="input-pct"><input name="vergi" inputmode="decimal" autocomplete="off" value="0"></span>
+        <small>{{t:kurye.tax_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

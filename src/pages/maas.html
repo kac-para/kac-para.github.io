@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-teal">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil" id="yil"></select></label>
+      <fieldset class="field seg">
+        <legend>{{t:maas.basis}}</legend>
+        <label><input type="radio" name="tur" value="brut" checked> {{t:maas.basis_gross}}</label>
+        <label><input type="radio" name="tur" value="net"> {{t:maas.basis_net}}</label>
+      </fieldset>
+      <label class="field"><span>{{t:maas.amount}}</span>
+        <span class="input-tl"><input name="tutar" inputmode="decimal" autocomplete="off" placeholder="33.030,00"></span>
+        <small>{{t:maas.amount_help}}</small></label>
+      <label class="check"><input type="checkbox" name="tesvik" checked> {{t:maas.incentive}}</label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

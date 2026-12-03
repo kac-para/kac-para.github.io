@@ -19,6 +19,7 @@
 <script type="module">
   import { createSuite } from './harness.js';
   import registerSalary from './salary.test.js';
+  import registerTools from './tools.test.js';
 
   const [fixture, realData] = await Promise.all([
     fetch('./fixtures/params-test.json', { cache: 'no-cache' }).then((r) => r.json()),
@@ -26,6 +27,7 @@
   ]);
   const suite = createSuite();
   registerSalary(suite.test, { fixture, realData });
+  registerTools(suite.test, { realData });
   const results = await suite.run();
 
   const icon = { pass: '✔', fail: '✘', skip: '–' };

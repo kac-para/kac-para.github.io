@@ -57,9 +57,48 @@ def render(template, ctx, translations, partials, depth=0):
         return str(ctx[key])
 
     out = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", partial, template)
+    out = out.replace("{{@}}", str(ctx.get("page_key", "")))  # sayfa anahtarı: {{t:{{@}}.h1}} → {{t:maas.h1}}
     out = re.sub(r"\{\{t:([\w.]+)\}\}", translate, out)
     out = re.sub(r"\{\{(\w+)\}\}", var, out)
     return out
+
+
+def json_for_html(obj):
+    """<script> içine güvenle konacak JSON."""
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+def page_extras(page, translations, base, site_name):
+    """Sayfanın SSS, 'nasıl hesaplanır' listesi ve Google için yapılandırılmış verisi (JSON-LD)."""
+    key = page.get("key", "")
+    esc = html.escape
+    how = translations.get(f"{key}.how") or []
+    faq = translations.get(f"{key}.faq") or []
+    how_html = "<ol class=\"how\">" + "".join(f"<li>{esc(s)}</li>" for s in how) + "</ol>" if how else ""
+    faq_html = "".join(
+        f"<details class=\"faq\"><summary>{esc(q['q'])}</summary><p>{esc(q['a'])}</p></details>" for q in faq
+    )
+    url = base + page["path"]
+    graph = []
+    if key:
+        graph.append({
+            "@type": "WebApplication", "name": translations[f"{key}.h1"], "url": url,
+            "description": translations[page["description_key"]], "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Tüm cihazlar", "inLanguage": "tr-TR",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+        })
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": site_name, "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": translations[f"{key}.h1"], "item": url},
+        ]})
+        if faq:
+            graph.append({"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faq
+            ]})
+    else:
+        graph.append({"@type": "WebSite", "name": site_name, "url": base + "/", "inLanguage": "tr-TR"})
+    jsonld = json_for_html({"@context": "https://schema.org", "@graph": graph})
+    return how_html, faq_html, jsonld
 
 
 def build():
@@ -89,9 +128,24 @@ def build():
     shutil.copytree(SRC / "js", DIST / "js")
     shutil.copytree(ROOT / "data", DIST / "data")
 
+    # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
+    js_common = {k: v for k, v in translations.items()
+                 if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site")}
+
     for page in site["pages"]:
         tpl = (SRC / "pages" / page["template"]).read_text(encoding="utf-8")
+        key = page.get("key", "")
+        how_html, faq_html, jsonld = page_extras(page, translations, base, site_name)
+        i18n = dict(js_common)
+        i18n.update({k: v for k, v in translations.items() if key and k.startswith(key + ".") and isinstance(v, str)})
+        i18n.update({k: v for k, v in translations.items() if k.startswith("maas.total")})
         ctx = {
+            "page_key": key,
+            "how_html": how_html,
+            "faq_html": faq_html,
+            "jsonld": jsonld,
+            "i18n_json": json_for_html(i18n),
+            "default_year": site.get("default_year", ""),
             "lang": lang,
             "page_title": html.escape(translations[page["title_key"]]),
             "page_description": html.escape(translations[page["description_key"]]),

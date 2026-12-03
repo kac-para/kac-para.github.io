@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-amber">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:kira.current}}</span>
+        <span class="input-tl"><input name="kira" inputmode="decimal" autocomplete="off" value="20.000"></span></label>
+      <label class="field"><span>{{t:kira.period}}</span><select name="donem"></select>
+        <small>{{t:kira.period_help}}</small></label>
+      <label class="field"><span>{{t:kira.custom}}</span>
+        <span class="input-pct"><input name="oran" inputmode="decimal" autocomplete="off" placeholder="{{t:kira.custom_ph}}"></span>
+        <small>{{t:kira.custom_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

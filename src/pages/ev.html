@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-coral">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <label class="field"><span>{{t:ev.price}}</span>
+        <span class="input-tl"><input name="fiyat" inputmode="decimal" autocomplete="off" value="5.000.000"></span>
+        <small>{{t:ev.price_help}}</small></label>
+      <label class="check"><input type="checkbox" name="emlakci" checked> {{t:ev.use_agent}}</label>
+      <label class="field"><span>{{t:ev.rate}}</span>
+        <span class="input-pct"><input name="oran" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:ev.rate_help}}</small></label>
+      <label class="field"><span>{{t:ev.buyer_share}}</span>
+        <span class="input-pct"><input name="pay" inputmode="decimal" autocomplete="off" placeholder="50"></span></label>
+      <label class="field"><span>{{t:ev.revolving_input}}</span>
+        <span class="input-tl"><input name="doner" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:ev.revolving_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

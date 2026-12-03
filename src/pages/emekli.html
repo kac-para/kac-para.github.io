@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-blue">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <fieldset class="field seg">
+        <legend>{{t:emekli.type}}</legend>
+        <label><input type="radio" name="tur" value="ssk" checked> {{t:emekli.type_ssk}}</label>
+        <label><input type="radio" name="tur" value="memur"> {{t:emekli.type_memur}}</label>
+      </fieldset>
+      <fieldset class="field seg">
+        <legend>{{t:emekli.period}}</legend>
+        <label><input type="radio" name="donem" value="jan"> {{t:emekli.jan}}</label>
+        <label><input type="radio" name="donem" value="jul" checked> {{t:emekli.jul}}</label>
+      </fieldset>
+      <label class="field"><span>{{t:emekli.current}}</span>
+        <span class="input-tl"><input name="aylik" inputmode="decimal" autocomplete="off" value="20.000"></span>
+        <small>{{t:emekli.current_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

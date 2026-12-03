@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { createSuite } from './harness.js';
 import registerSalary from './salary.test.js';
+import registerTools from './tools.test.js';
 
 const read = async (p) => JSON.parse(await readFile(new URL(p, import.meta.url), 'utf-8'));
 const fixture = await read('./fixtures/params-test.json');
@@ -10,6 +11,7 @@ const realData = await read('../data/parameters.json');
 
 const suite = createSuite();
 registerSalary(suite.test, { fixture, realData });
+registerTools(suite.test, { realData });
 const results = await suite.run();
 
 const icon = { pass: '✔', fail: '✘', skip: '–' };

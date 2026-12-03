@@ -1,0 +1,15 @@
+<section class="container prose" aria-labelledby="how-heading">
+  <h2 id="how-heading">{{t:common.how}}</h2>
+  <p>{{t:{{@}}.how_intro}}</p>
+  {{how_html}}
+  <h2>{{t:common.example}}</h2>
+  <p id="example" class="example">{{t:common.loading}}</p>
+  <h2 id="params-heading">{{t:common.params}}</h2>
+  <p class="muted">{{t:common.params_lead}}</p>
+  <div id="params" class="params-box"></div>
+  <h2>{{t:common.faq}}</h2>
+  {{faq_html}}
+  <h2>{{t:common.other_tools}}</h2>
+  {{> tool-links}}
+</section>
+<script type="module" src="{{base}}/js/pages/{{page_key}}.js?v={{version}}"></script>
