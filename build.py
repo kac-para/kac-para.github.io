@@ -13,6 +13,8 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlparse
 
+import guides
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
@@ -63,14 +65,29 @@ def render(template, ctx, translations, partials, depth=0):
     return out
 
 
+def localize(translations, year):
+    """{yil} ve {onceki} yer tutucularını sayfanın yılıyla doldurur (listeler ve SSS dahil)."""
+    y, p = str(year), str(int(year) - 1)
+
+    def sub(v):
+        if isinstance(v, str):
+            return v.replace("{yil}", y).replace("{onceki}", p)
+        if isinstance(v, list):
+            return [sub(x) for x in v]
+        if isinstance(v, dict):
+            return {k: sub(x) for k, x in v.items()}
+        return v
+    return {k: sub(v) for k, v in translations.items()}
+
+
 def json_for_html(obj):
     """<script> içine güvenle konacak JSON."""
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-def page_extras(page, translations, base, site_name):
+def page_extras(page, translations, base, site_name, modified=None):
     """Sayfanın SSS, 'nasıl hesaplanır' listesi ve Google için yapılandırılmış verisi (JSON-LD)."""
-    key = page.get("key", "")
+    key = f"guide.{page['guide']}" if page.get("guide") else page.get("key", "")
     esc = html.escape
     how = translations.get(f"{key}.how") or []
     faq = translations.get(f"{key}.faq") or []
@@ -80,13 +97,24 @@ def page_extras(page, translations, base, site_name):
     )
     url = base + page["path"]
     graph = []
-    if key:
+    if page.get("guide"):
+        art = {
+            "@type": "Article", "headline": translations[f"{key}.h1"], "url": url, "inLanguage": "tr-TR",
+            "description": translations[page["description_key"]],
+            "author": {"@type": "Organization", "name": site_name, "url": base + "/"},
+            "publisher": {"@type": "Organization", "name": site_name, "url": base + "/"},
+        }
+        if modified:
+            art["dateModified"] = modified
+        graph.append(art)
+    elif key:
         graph.append({
             "@type": "WebApplication", "name": translations[f"{key}.h1"], "url": url,
             "description": translations[page["description_key"]], "applicationCategory": "FinanceApplication",
             "operatingSystem": "Tüm cihazlar", "inLanguage": "tr-TR",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
         })
+    if key:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": site_name, "item": base + "/"},
             {"@type": "ListItem", "position": 2, "name": translations[f"{key}.h1"], "item": url},
@@ -128,27 +156,47 @@ def build():
     shutil.copytree(SRC / "js", DIST / "js")
     shutil.copytree(ROOT / "data", DIST / "data")
 
-    # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
-    js_common = {k: v for k, v in translations.items()
-                 if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site")}
+    data = load_json(ROOT / "data" / "parameters.json")
+    default_year = str(site.get("default_year", today[:4]))
+    ga_id = os.environ.get("GA_ID") or site.get("ga_id", "")
+    lastmods = {}
 
     for page in site["pages"]:
         tpl = (SRC / "pages" / page["template"]).read_text(encoding="utf-8")
-        key = page.get("key", "")
-        how_html, faq_html, jsonld = page_extras(page, translations, base, site_name)
-        i18n = dict(js_common)
-        i18n.update({k: v for k, v in translations.items() if key and k.startswith(key + ".") and isinstance(v, str)})
-        i18n.update({k: v for k, v in translations.items() if k.startswith("maas.total")})
+        year = str(page.get("year") or default_year)
+        T = localize(translations, year)
+        guide_html, tool_path, modified = "", "", None
+        body_class = ""
+        if page.get("guide"):
+            kind = page["guide"]
+            key = f"guide.{kind}"
+            guide_html, modified = guides.render_guide(kind, data, year, T)
+            tool_key, tool_path = guides.TOOL[kind]
+            body_class = {"maas": "t-teal", "kira": "t-amber", "emekli": "t-blue"}.get(tool_key, "")
+        else:
+            key = page.get("key", "")
+        lastmods[page["path"]] = modified or today
+        how_html, faq_html, jsonld = page_extras(page, T, base, site_name, modified)
+        # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
+        i18n = {k: v for k, v in T.items() if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site", "consent")}
+        if not page.get("guide"):
+            i18n.update({k: v for k, v in T.items() if key and k.startswith(key + ".") and isinstance(v, str)})
+        i18n.update({k: v for k, v in T.items() if k.startswith("maas.total")})
         ctx = {
             "page_key": key,
             "how_html": how_html,
             "faq_html": faq_html,
+            "guide_html": guide_html,
+            "tool_path": tool_path,
+            "body_class": body_class,
+            "guide_year": year,
             "jsonld": jsonld,
             "i18n_json": json_for_html(i18n),
-            "default_year": site.get("default_year", ""),
+            "default_year": default_year,
+            "ga_id": html.escape(ga_id),
             "lang": lang,
-            "page_title": html.escape(translations[page["title_key"]]),
-            "page_description": html.escape(translations[page["description_key"]]),
+            "page_title": html.escape(T[page["title_key"]]),
+            "page_description": html.escape(T[page["description_key"]]),
             "canonical": base + page["path"],
             "version": version,
             "build_date": today,
@@ -156,10 +204,11 @@ def build():
         }
         out_dir = DIST / page["path"].strip("/")
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "index.html").write_text(render(tpl, ctx, translations, partials), encoding="utf-8")
+        (out_dir / "index.html").write_text(render(tpl, ctx, T, partials), encoding="utf-8")
 
     urls = "\n".join(
-        f"  <url><loc>{html.escape(base + p['path'])}</loc><lastmod>{today}</lastmod></url>" for p in site["pages"]
+        f"  <url><loc>{html.escape(base + p['path'])}</loc><lastmod>{lastmods[p['path']]}</lastmod></url>"
+        for p in site["pages"]
     )
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'

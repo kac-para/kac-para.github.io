@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="{{body_class}}">
+{{> header}}
+<main id="main">
+<section class="hero hero-tool">
+  <div class="container">
+    <nav class="crumbs" aria-label="{{t:nav.crumbs}}"><a href="{{base}}/">{{t:nav.home}}</a> › <span>{{t:{{@}}.h1}}</span></nav>
+    <h1>{{t:{{@}}.h1}}</h1>
+    <p class="lead">{{t:{{@}}.lead}}</p>
+  </div>
+</section>
+<section class="container prose guide">
+  {{guide_html}}
+  <p class="guide-cta"><a class="btn btn-primary btn-inline" href="{{base}}{{tool_path}}">{{t:{{@}}.cta}}</a></p>
+  <h2>{{t:common.faq}}</h2>
+  {{faq_html}}
+  <h2>{{t:guide.common.related}}</h2>
+  {{> guide-links}}
+  <h2>{{t:common.other_tools}}</h2>
+  {{> tool-links}}
+</section>
+</main>
+{{> footer}}
+</body>
+</html>

@@ -1,0 +1,267 @@
+"""Yıllık bilgi sayfaları (ör. '2027 asgari ücret'). İçerik derleme anında data/parameters.json'dan üretilir,
+böylece Google sayfayı rakamlarıyla birlikte okur. Rakam açıklanmamışsa 'henüz açıklanmadı' yazılır;
+tahmin asla yazılmaz. Veri güncellenince GitHub siteyi yeniden ürettiği için sayfa kendiliğinden güncellenir.
+
+Yeni yıl eklemek: site.json'a aynı sayfayı yeni yılla ekleyin (ör. "/2028-asgari-ucret/", "year": "2028").
+"""
+import html
+
+USABLE = ("verified", "announced")
+esc = html.escape
+
+
+# ---------- Türkçe sayı biçimi ----------
+def _group(int_part):
+    s = str(int_part)
+    out = ""
+    while len(s) > 3:
+        out = "." + s[-3:] + out
+        s = s[:-3]
+    return s + out
+
+
+def tl(v):
+    if v is None:
+        return "–"
+    v = round(float(v) + 1e-9, 2)
+    neg = v < 0
+    whole, frac = f"{abs(v):.2f}".split(".")
+    return ("-" if neg else "") + _group(int(whole)) + "," + frac + " TL"
+
+
+def pct(rate):
+    if rate is None:
+        return "–"
+    p = round(rate * 100, 4)
+    s = f"{p:.4f}".rstrip("0").rstrip(".")
+    return "%" + s.replace(".", ",")
+
+
+MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def date_tr(iso):
+    if not iso:
+        return "–"
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+# ---------- veri yardımcıları ----------
+def entry(data, year, section, key):
+    return (data.get("years", {}).get(str(year), {}).get(section, {}) or {}).get(key)
+
+
+def usable(e):
+    return bool(e) and e.get("status") in USABLE and e.get("value") is not None
+
+
+def val(data, year, section, key):
+    e = entry(data, year, section, key)
+    return e["value"] if usable(e) else None
+
+
+def sources_html(entries):
+    seen, links = set(), []
+    for e in entries:
+        if not e:
+            continue
+        for s in e.get("sources") or ([{"name": "Kaynak", "url": e["source_url"]}] if e.get("source_url") else []):
+            if s["url"] in seen:
+                continue
+            seen.add(s["url"])
+            links.append(f'<a href="{esc(s["url"])}" rel="nofollow noopener" target="_blank">{esc(s["name"])}</a>')
+    return ", ".join(links)
+
+
+def last_checked(entries):
+    dates = [e.get("last_checked") for e in entries if e and e.get("last_checked")]
+    return max(dates) if dates else None
+
+
+def fill(s, **kw):
+    for k, v in kw.items():
+        s = s.replace("{" + k + "}", str(v))
+    return s
+
+
+def table(caption, head, rows):
+    th = "".join(f'<th scope="col">{esc(h)}</th>' for h in head)
+    body = "".join("<tr>" + "".join(rows_cell(i, c) for i, c in enumerate(r)) + "</tr>" for r in rows)
+    cap = f"<caption>{esc(caption)}</caption>" if caption else ""
+    return f'<div class="table-wrap"><table class="params">{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def rows_cell(i, c):
+    # (metin, sınıf, html_mi)
+    text, cls, raw = c if isinstance(c, tuple) else (c, "", False)
+    content = text if raw else esc(str(text))
+    if i == 0:
+        return f'<th scope="row">{content}</th>'
+    return f'<td class="{cls}">{content}</td>' if cls else f"<td>{content}</td>"
+
+
+def lead_box(text, kind="hl"):
+    return f'<p class="guide-answer {kind}">{text}</p>'
+
+
+def latest_salary_year(data, year):
+    """Asgari ücreti açıklanmış en yeni yıl (istenen yıl dahil, geriye doğru)."""
+    for y in range(int(year), int(year) - 5, -1):
+        if val(data, y, "salary", "minimum_wage_gross_monthly") is not None:
+            return y
+    return None
+
+
+# ---------- sayfalar ----------
+def guide_asgari(data, year, T):
+    g =lambda k: T[f"guide.asgari.{k}"]
+    parts = []
+    gross_e = entry(data, year, "salary", "minimum_wage_gross_monthly")
+    if usable(gross_e):
+        net = val(data, year, "salary", "minimum_wage_net_monthly")
+        parts.append(lead_box(esc(fill(g("announced"), year=year, gross=tl(gross_e["value"]), net=tl(net),
+                                       date=date_tr(gross_e.get("effective_date"))))))
+    else:
+        parts.append(lead_box(esc(fill(g("pending"), year=year)) + " " + esc(T["guide.common.no_estimate"]), "wait"))
+
+    y = latest_salary_year(data, year)
+    if y is not None:
+        keys = ["minimum_wage_gross_monthly", "minimum_wage_net_monthly", "sgk_employee_rate", "unemployment_employee_rate",
+                "sgk_employer_rate", "sgk_employer_incentive_rate", "unemployment_employer_rate"]
+        es = [entry(data, y, "salary", k) for k in keys]
+        v = {k: val(data, y, "salary", k) for k in keys}
+        gross = v["minimum_wage_gross_monthly"]
+        rows = [(g("r_gross"), (tl(gross), "num strong", False))]
+        sgk = unemp = None
+        if v["sgk_employee_rate"] is not None:
+            sgk = round(gross * v["sgk_employee_rate"], 2)
+            rows.append((fill(g("r_sgk"), rate=pct(v["sgk_employee_rate"])), ("−" + tl(sgk), "num", False)))
+        if v["unemployment_employee_rate"] is not None:
+            unemp = round(gross * v["unemployment_employee_rate"], 2)
+            rows.append((fill(g("r_unemp"), rate=pct(v["unemployment_employee_rate"])), ("−" + tl(unemp), "num", False)))
+        rows.append((g("r_tax"), (g("r_tax_val"), "num", False)))
+        net = v["minimum_wage_net_monthly"]
+        if net is None and sgk is not None and unemp is not None:
+            net = round(gross - sgk - unemp, 2)
+        rows.append((g("r_net"), (tl(net), "num strong", False)))
+        if net:
+            rows.append((g("r_daily"), (tl(net / 30), "num", False)))
+        rows.append((g("r_hourly"), (tl(gross / 225), "num", False)))
+        if all(v[k] is not None for k in ("sgk_employer_rate", "unemployment_employer_rate")):
+            inc = v["sgk_employer_incentive_rate"] or 0
+            cost = gross * (1 + v["sgk_employer_rate"] - inc + v["unemployment_employer_rate"])
+            rows.append((g("r_cost"), (tl(cost), "num", False)))
+        parts.append(f"<h2>{esc(fill(g('current_heading'), y=y))}</h2>")
+        parts.append(table("", [T["js.param"], T["js.value"]], rows))
+        parts.append(f'<p class="muted">{esc(T["js.sources"])}: {sources_html(es)}. '
+                     f'{esc(fill(T["guide.common.checked"], date=date_tr(last_checked(es))))}</p>')
+    return "\n".join(parts), last_checked([gross_e])
+
+
+def guide_emekli(data, year, T):
+    prev = str(int(year) - 1)
+    g = lambda k: T[f"guide.emekli.{k}"]
+    parts = []
+    ssk = entry(data, year, "retiree", "ssk_bagkur_increase_rate_jan")
+    mem = entry(data, year, "retiree", "civil_servant_retiree_increase_rate_jan")
+    if usable(ssk):
+        txt = fill(g("announced"), year=year, ssk=pct(ssk["value"]),
+                   memur=pct(mem["value"]) if usable(mem) else T["js.not_announced"].lower())
+        parts.append(lead_box(esc(txt)))
+    else:
+        parts.append(lead_box(esc(fill(g("pending"), year=year, prev=prev)) + " " + esc(T["guide.common.no_estimate"]), "wait"))
+
+    keys = ["ssk_bagkur_increase_rate_jan", "ssk_bagkur_increase_rate_jul", "civil_servant_retiree_increase_rate_jan",
+            "civil_servant_retiree_increase_rate_jul", "minimum_pension_monthly", "holiday_bonus_amount"]
+    years = [prev, str(year)]
+    rows, all_e = [], []
+    for k in keys:
+        cells = [T[f"params.{k}"]]
+        for y in years:
+            e = entry(data, y, "retiree", k)
+            all_e.append(e)
+            if usable(e):
+                cells.append((pct(e["value"]) if e.get("unit") == "rate" else tl(e["value"]), "num strong", False))
+            else:
+                cells.append((T["js.not_announced"], "num", False))
+        rows.append(tuple(cells))
+    parts.append(f"<h2>{esc(fill(g('table_heading'), prev=prev, year=year))}</h2>")
+    parts.append(table("", [T["js.param"], prev, year], rows))
+    parts.append(f'<p class="muted">{esc(T["js.sources"])}: {sources_html(all_e)}. '
+                 f'{esc(fill(T["guide.common.checked"], date=date_tr(last_checked(all_e))))}</p>')
+
+    # Örnek: en son açıklanan SSK zammı
+    for y, k, label in ((year, "ssk_bagkur_increase_rate_jul", "Temmuz"), (year, "ssk_bagkur_increase_rate_jan", "Ocak"),
+                        (prev, "ssk_bagkur_increase_rate_jul", "Temmuz"), (prev, "ssk_bagkur_increase_rate_jan", "Ocak")):
+        r = val(data, y, "retiree", k)
+        if r is not None:
+            parts.append(f"<h2>{esc(T['common.example'])}</h2>")
+            parts.append(f'<p class="example">{esc(fill(g("example"), period=f"{label} {y}", rate=pct(r), new=tl(20000 * (1 + r))))}</p>')
+            break
+    return "\n".join(parts), last_checked(all_e)
+
+
+def rent_months(data):
+    out = {}
+    for y, secs in data.get("years", {}).items():
+        e = (secs.get("rent") or {}).get("cpi_12m_average_change")
+        if e and isinstance(e.get("value"), dict):
+            for k, v in e["value"].items():
+                if isinstance(v, (int, float)):
+                    m = (e.get("months") or {}).get(k) or {}
+                    out[k] = {"rate": v, "status": m.get("status", e.get("status")), "sources": m.get("sources") or [],
+                              "last_checked": m.get("last_checked") or e.get("last_checked")}
+    return out
+
+
+def guide_kira(data, year, T):
+    g = lambda k: T[f"guide.kira.{k}"]
+    months = rent_months(data)
+    parts = []
+    keys = sorted(months)
+    if keys:
+        k = keys[-1]
+        dy, dm = (int(x) for x in k.split("-"))
+        ry, rm = (dy + 1, 1) if dm == 12 else (dy, dm + 1)
+        r = months[k]["rate"]
+        parts.append(lead_box(esc(fill(g("latest"), month=f"{MONTHS[rm - 1]} {ry}", rate=pct(r), rent=tl(20000 * (1 + r))))))
+
+    def year_rows(y):
+        rows, any_rate = [], False
+        for rm in range(1, 13):
+            dy, dm = (y - 1, 12) if rm == 1 else (y, rm - 1)
+            k = f"{dy}-{dm:02d}"
+            m = months.get(k)
+            if m:
+                any_rate = True
+                src = ", ".join(f'<a href="{esc(s["url"])}" rel="nofollow noopener" target="_blank">{esc(s["name"])}</a>'
+                                for s in m["sources"])
+                rows.append((f"{MONTHS[rm - 1]} {y}", (pct(m["rate"]), "num strong", False),
+                             f"{MONTHS[dm - 1]} {dy}", (src or "–", "src", True)))
+            else:
+                rows.append((f"{MONTHS[rm - 1]} {y}", (fill(g("on_date"), date=f"3 {MONTHS[rm - 1]} {y}"), "num", False),
+                             f"{MONTHS[dm - 1]} {dy}", "–"))
+        return rows, any_rate
+
+    head = [T["kira.col_renewal"], T["kira.col_rate"], T["kira.col_data"], T["kira.col_sources"]]
+    rows, _ = year_rows(int(year))
+    parts.append(f"<h2>{esc(fill(g('table_heading'), year=year))}</h2>")
+    parts.append(table("", head, rows))
+    prev_rows, any_prev = year_rows(int(year) - 1)
+    if any_prev:
+        parts.append(f"<h2>{esc(fill(g('table_heading'), year=int(year) - 1))}</h2>")
+        parts.append(table("", head, prev_rows))
+    lc = last_checked(list(months.values()))
+    if lc:
+        parts.append(f'<p class="muted">{esc(fill(T["guide.common.checked"], date=date_tr(lc)))}</p>')
+    return "\n".join(parts), lc
+
+
+GUIDES = {"asgari": guide_asgari, "emekli": guide_emekli, "kira": guide_kira}
+TOOL = {"asgari": ("maas", "/maas-hesaplama/"), "emekli": ("emekli", "/emekli-maas-zammi-hesaplama/"),
+        "kira": ("kira", "/kira-artis-hesaplama/")}
+
+
+def render_guide(kind, data, year, T):
+    return GUIDES[kind](data, year, T)

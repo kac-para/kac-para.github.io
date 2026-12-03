@@ -224,9 +224,24 @@ td.src { font-size: .85rem; }
 .link-list a { display: inline-flex; min-height: 40px; align-items: center; padding: .35rem .85rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: .93rem; }
 .link-list a:hover { border-color: var(--accent-2); color: var(--accent-2); }
 
+/* ---------- Rehber sayfaları ---------- */
+.guide-answer { font-size: 1.08rem; padding: 1rem 1.1rem; border-radius: 12px; border-left: 5px solid var(--c); background: var(--cbg); margin: 1.5rem 0 0; }
+.guide-answer.wait { background: var(--warn-bg); color: var(--warn-text); border-left-color: var(--c-amber); }
+.guide-cta { margin: 1.5rem 0; }
+.btn-inline { width: auto; text-decoration: none; }
+
+/* ---------- Çerez izni ---------- */
+.consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 20; max-width: 640px; margin: 0 auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow-hover); }
+.consent p { margin: 0 0 .75rem; font-size: .93rem; }
+.consent-actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+.btn-accept { background: var(--accent); color: #fff; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.link-btn[hidden] { display: none; }
+
 /* Yazdırma / PDF: yalnızca içerik */
 @media print {
-  .site-header, .theme-toggle, .chips, .no-print, .form-panel .btn, .link-list, .faq, .crumbs { display: none !important; }
+  .site-header, .theme-toggle, .chips, .no-print, .consent, .guide-cta, .form-panel .btn, .link-list, .faq, .crumbs { display: none !important; }
   .tool-layout { display: block; } .panel { box-shadow: none; border-color: #999; margin-bottom: 1rem; } .result-panel { min-height: 0; }
   body { background: #fff; color: #000; font-size: 12pt; }
   .hero { background: none; }

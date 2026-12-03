@@ -84,9 +84,9 @@
     "holiday_bonus_amount": "Bayram ikramiyesi (her bayram)"
   },
   "home": {
-    "title": "Maaş, Asgari Ücret, Kira Artışı ve Emlakçı Komisyonu Hesaplama | {site_name}",
-    "description": "Asgari ücret ve brüt maaşınızın net karşılığını, kira artış oranını, emlakçı hizmet bedeli + KDV ve tapu harcını, kurye kazancını ve emekli zammını saniyeler içinde hesaplayın. Kaynak bağlantılarıyla.",
-    "eyebrow": "2026 · 2027 oranlarıyla",
+    "title": "{yil} Maaş, Asgari Ücret, Kira Artışı ve Emekli Zammı Hesaplama | {site_name}",
+    "description": "{yil} ve {onceki} oranlarıyla asgari ücret ve brüt maaşınızın net karşılığını, kira artış oranını, emlakçı hizmet bedeli + KDV ve tapu harcını, kurye kazancını ve emekli zammını saniyeler içinde hesaplayın. Kaynak bağlantılarıyla.",
+    "eyebrow": "{onceki} · {yil} oranlarıyla",
     "h1_a": "Maaşın, kiran, tapun:",
     "h1_b": "Kaç para, saniyede gör.",
     "lead": "Asgari ücretle eline geçen net maaşı, yeni kira tutarını ve ev alırken ödeyeceğin emlakçı komisyonu + KDV'yi hesapla. Açılır pencere yok, her rakamın kaynağı yanında.",
@@ -105,7 +105,7 @@
     "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir."
   },
   "chips": {
-    "a": "Asgari ücret net hesaplama",
+    "a": "Asgari ücret net hesaplama", "y1": "{yil} asgari ücret", "y2": "Ocak {yil} emekli zammı", "y3": "{yil} kira artış oranları",
     "b": "Brütten nete maaş",
     "c": "Netten brüte maaş",
     "d": "Kira artış oranı",
@@ -138,9 +138,9 @@
     }
   },
   "maas": {
-    "title": "Maaş Hesaplama 2026-2027: Brütten Nete, Netten Brüte, Asgari Ücret | {site_name}",
+    "title": "Maaş Hesaplama {yil}: Brütten Nete, Netten Brüte, Asgari Ücret | {site_name}",
     "description": "Brüt maaştan net maaşı veya netten brütü hesaplayın: SGK primi, işsizlik sigortası, gelir vergisi dilimi, damga vergisi, asgari ücret istisnası ve işveren maliyeti 12 aylık tabloda.",
-    "h1": "Maaş ve Asgari Ücret Hesaplama",
+    "h1": "Maaş ve Asgari Ücret Hesaplama {onceki}-{yil}",
     "lead": "Brüt maaşının eline net kaç para geçtiğini, hangi ay hangi vergi dilimine girdiğini ve işverene toplam maliyetini 12 aylık tabloda gör. Netten brüte de hesaplar.",
     "basis": "Girdiğim tutar",
     "basis_gross": "Brüt maaş",
@@ -184,9 +184,9 @@
     ]
   },
   "kira": {
-    "title": "Kira Artış Oranı Hesaplama 2026-2027: Güncel TÜFE Kira Zammı | {site_name}",
+    "title": "Kira Artış Oranı Hesaplama {yil}: Güncel TÜFE Kira Zammı | {site_name}",
     "description": "Kira artış oranını ve yeni kira tutarını hesaplayın. Her ayın TÜFE 12 aylık ortalama kira zam oranı, açıklandığı gün kaynaklarıyla güncellenir.",
-    "h1": "Kira Artış Hesaplama",
+    "h1": "Kira Artış Hesaplama {onceki}-{yil}",
     "lead": "Kira sözleşmen hangi ay yenileniyor? O aya ait yasal kira artış oranını ve yeni kiranı saniyede gör. Ev sahibi ve kiracı için aynı oran geçerlidir.",
     "current": "Şu anki aylık kira",
     "period": "Sözleşmenin yenilendiği ay",
@@ -221,9 +221,9 @@
     ]
   },
   "ev": {
-    "title": "Tapu Harcı ve Emlakçı Komisyonu Hesaplama 2026-2027 (KDV Dahil) | {site_name}",
+    "title": "Tapu Harcı ve Emlakçı Komisyonu Hesaplama {yil} (KDV Dahil) | {site_name}",
     "description": "Ev alırken veya satarken ödenecek tapu harcını, emlakçı hizmet bedelini (komisyon), KDV'sini ve döner sermayeyi alıcı ve satıcı için ayrı ayrı hesaplayın.",
-    "h1": "Ev Alım-Satım Masrafı ve Emlakçı Komisyonu Hesaplama",
+    "h1": "Ev Alım-Satım Masrafı ve Emlakçı Komisyonu Hesaplama {yil}",
     "lead": "Tapu harcı, emlakçı hizmet bedeli ve KDV'si dahil, ev alırken ve satarken cebinden kaç para çıkacağını alıcı ve satıcı için ayrı ayrı gör.",
     "price": "Satış bedeli (tapuda beyan edilen)",
     "price_help": "Tapu harcı, tapuda beyan edilen satış bedeli üzerinden alınır.",
@@ -262,9 +262,9 @@
     ]
   },
   "kurye": {
-    "title": "Kurye Kazanç Hesaplama 2026-2027: Moto Kurye Net Kazanç | {site_name}",
+    "title": "Kurye Kazanç Hesaplama {yil}: Moto Kurye Net Kazanç | {site_name}",
     "description": "Moto kurye olarak paket ve km ücretinden platform komisyonu, benzin, bakım, vergi ve Bağ-Kur primi düşülünce ay sonunda cebinize kalan net kazancı hesaplayın.",
-    "h1": "Kurye Kazanç Hesaplama",
+    "h1": "Kurye Kazanç Hesaplama {yil}",
     "lead": "Paket başı ve km başı ücretinden yakıt, bakım, komisyon, vergi ve Bağ-Kur'u düş; ay sonunda cebine net kaç para kaldığını ve paket başı gerçek kazancını gör.",
     "packages": "Aylık paket sayısı",
     "per_package": "Paket başı ücret",
@@ -312,9 +312,9 @@
     ]
   },
   "emekli": {
-    "title": "Emekli Maaş Zammı Hesaplama 2026-2027: SSK, Bağ-Kur, Memur Emeklisi | {site_name}",
+    "title": "Emekli Maaş Zammı Hesaplama {yil}: SSK, Bağ-Kur, Memur Emeklisi | {site_name}",
     "description": "SSK, Bağ-Kur ve memur emeklisinin Ocak ve Temmuz zam oranına göre yeni maaşını, en düşük emekli aylığını ve bayram ikramiyesini hesaplayın. Oranlar açıklandığı gün güncellenir.",
-    "h1": "Emekli Maaş Zammı Hesaplama",
+    "h1": "Emekli Maaş Zammı Hesaplama {onceki}-{yil}",
     "lead": "Emekli maaşına yapılan zammı ve yeni aylığını saniyede gör. SSK, Bağ-Kur ve memur emeklisi için Ocak ve Temmuz zam oranları, en düşük emekli aylığı ve bayram ikramiyesi dahil.",
     "type": "Emeklilik türü",
     "type_ssk": "SSK veya Bağ-Kur",
@@ -345,6 +345,81 @@
       {"q": "Memur emeklisinin zammı neden farklı?", "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve enflasyon farkını alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."},
       {"q": "Bayram ikramiyesi ne kadar?", "a": "Güncel bayram ikramiyesi tutarı oranlar tablosunda kaynağıyla yazar. Ramazan ve Kurban bayramından önce ayrı ayrı ödenir."}
     ]
+  },
+  "guide": {
+    "common": {
+      "no_estimate": "Bu sitede tahmin veya beklenti rakamı yayınlanmaz. Resmî tutar açıklandığı gün birden fazla kaynakla teyit edilip bu sayfaya otomatik eklenir.",
+      "checked": "Son kontrol: {date}.",
+      "related": "{yil} rehberleri"
+    },
+    "asgari": {
+      "short": "{yil} asgari ücret ne kadar?",
+      "title": "{yil} Asgari Ücret Ne Kadar? Net ve Brüt Asgari Ücret | {site_name}",
+      "description": "{yil} asgari ücreti ne kadar, açıklandı mı? Net ve brüt asgari ücret, SGK ve işsizlik kesintisi, günlük ve saatlik ücret ile işverene maliyeti kaynaklarıyla. Açıklandığı gün güncellenir.",
+      "h1": "{yil} Asgari Ücret Ne Kadar?",
+      "lead": "{yil} yılında geçerli net ve brüt asgari ücret, kesintileri, günlük ve saatlik karşılığı ve işverene maliyeti. Rakamlar resmî açıklamadan sonra, birden fazla kaynakla teyit edilerek yayınlanır.",
+      "announced": "{year} yılında brüt asgari ücret {gross}, net asgari ücret (eline geçen) {net} olarak belirlendi. Tutar {date} tarihinden itibaren geçerlidir.",
+      "pending": "{year} yılı asgari ücreti henüz açıklanmadı. Asgari Ücret Tespit Komisyonu genellikle Aralık ayında toplanır; yeni tutar 1 Ocak'tan itibaren geçerli olur.",
+      "current_heading": "{y} asgari ücreti ve kesintileri",
+      "r_gross": "Brüt asgari ücret",
+      "r_sgk": "SGK primi işçi payı ({rate})",
+      "r_unemp": "İşsizlik sigortası işçi payı ({rate})",
+      "r_tax": "Gelir vergisi ve damga vergisi",
+      "r_tax_val": "İstisna (0 TL)",
+      "r_net": "Net asgari ücret (eline geçen)",
+      "r_daily": "Günlük net (30 gün)",
+      "r_hourly": "Saatlik brüt (225 saat)",
+      "r_cost": "İşverene toplam maliyet (hazine teşvikiyle)",
+      "cta": "Kendi maaşının netini / brütünü hesapla",
+      "faq": [
+        {"q": "{yil} asgari ücret ne zaman açıklanacak?", "a": "Asgari ücret genellikle Aralık ayında, Asgari Ücret Tespit Komisyonu'nun toplantılarından sonra açıklanır ve 1 Ocak'tan itibaren geçerli olur. Açıklandığı gün bu sayfa otomatik güncellenir."},
+        {"q": "Asgari ücretten hangi kesintiler yapılır?", "a": "Brüt asgari ücretten SGK primi ve işsizlik sigortası işçi payı kesilir. Asgari ücret gelir vergisi ve damga vergisinden istisnadır. Güncel oranlar yukarıdaki tabloda kaynaklarıyla yazar."},
+        {"q": "Net asgari ücret ile brüt asgari ücret arasındaki fark nedir?", "a": "Brüt asgari ücret, kesintilerden önceki tutardır. Net asgari ücret ise SGK primi ve işsizlik sigortası düşüldükten sonra çalışanın hesabına yatan tutardır."},
+        {"q": "Asgari ücretin işverene maliyeti ne kadar?", "a": "İşveren brüt ücrete ek olarak SGK işveren payı ve işsizlik sigortası işveren payı öder. Hazine teşvikinden yararlanan işverenin SGK payı birkaç puan düşer. Tablodaki maliyet teşvikli tutardır."},
+        {"q": "Bu sayfadaki rakamlar tahmin mi?", "a": "Hayır. Bu sitede beklenti veya tahmin rakamı yayınlanmaz. Yalnızca resmî olarak açıklanmış ve birden fazla bağımsız kaynakla teyit edilmiş tutarlar gösterilir."}
+      ]
+    },
+    "emekli": {
+      "short": "Ocak {yil} emekli zammı",
+      "title": "Ocak {yil} Emekli Zammı: SSK, Bağ-Kur ve Memur Emeklisi Zam Oranı | {site_name}",
+      "description": "Ocak {yil} emekli zammı ne kadar oldu? SSK, Bağ-Kur ve memur emeklisinin zam oranı, en düşük emekli aylığı ve bayram ikramiyesi kaynaklarıyla. Kesinleştiği gün güncellenir.",
+      "h1": "Ocak {yil} Emekli Zammı",
+      "lead": "SSK, Bağ-Kur ve memur emeklilerinin Ocak {yil} zam oranı, en düşük emekli aylığı ve bayram ikramiyesi. {onceki} yılındaki oranlarla karşılaştırmalı tablo.",
+      "announced": "Ocak {year} döneminde SSK ve Bağ-Kur emeklilerinin aylığına {ssk}, memur emeklilerinin aylığına {memur} zam yapıldı.",
+      "pending": "Ocak {year} emekli zammı henüz kesinleşmedi. SSK ve Bağ-Kur emeklilerinin zammı Temmuz–Aralık {prev} dönemindeki altı aylık enflasyona göre belirlenir ve TÜİK'in 3 Ocak {year} tarihinde açıklayacağı Aralık enflasyonuyla kesinleşir. Memur emeklilerine ayrıca toplu sözleşme artışı eklenir.",
+      "table_heading": "{prev} ve {year} emekli zamları",
+      "example": "{period} döneminde SSK ve Bağ-Kur emeklisinin aylığına {rate} zam yapıldı: 20.000 TL alan bir emeklinin yeni aylığı {new} oldu.",
+      "cta": "Kendi emekli aylığını hesapla",
+      "faq": [
+        {"q": "Ocak {yil} emekli zammı ne zaman belli olacak?", "a": "Ocak zammı, TÜİK'in Aralık enflasyonunu açıkladığı 3 Ocak {yil} tarihinde kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahmin kullanmaz."},
+        {"q": "SSK ve Bağ-Kur emeklisinin zammı nasıl hesaplanır?", "a": "SSK ve Bağ-Kur emeklilerinin aylıkları, son altı aylık enflasyon (TÜFE) oranında artırılır. Ocak zammı Temmuz–Aralık, Temmuz zammı Ocak–Haziran enflasyonuna göre belirlenir."},
+        {"q": "Memur emeklisinin zammı neden farklı?", "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve altı aylık enflasyon farkını birlikte alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."},
+        {"q": "En düşük emekli aylığı ne kadar?", "a": "En düşük emekli aylığı kanunla belirlenir. Güncel tutar yukarıdaki tabloda kaynağıyla yazar; yeni bir düzenleme Resmî Gazete'de yayımlandığında otomatik güncellenir."}
+      ]
+    },
+    "kira": {
+      "short": "{yil} kira artış oranları",
+      "title": "{yil} Kira Artış Oranı: Ay Ay Kira Zammı Tablosu | {site_name}",
+      "description": "{yil} kira artış oranları ay ay: Ocak, Şubat, Mart ve diğer aylarda yenilenen kira sözleşmeleri için yasal azami kira zammı (TÜFE 12 aylık ortalama). Açıklandığı gün güncellenir.",
+      "h1": "{yil} Kira Artış Oranları (Ay Ay)",
+      "lead": "{yil} yılında her ay yenilenen kira sözleşmeleri için yasal azami kira artış oranı. Her ayın oranı, TÜİK'in açıkladığı gün kaynaklarıyla eklenir.",
+      "latest": "Açıklanan son oran: {month} ayında yenilenen kira sözleşmeleri için kira artışı en fazla {rate} olabilir. 20.000 TL kira ödeyen kiracının yeni kirası en fazla {rent} olur.",
+      "table_heading": "{year} yılı aylık kira artış oranları",
+      "on_date": "{date} açıklanacak",
+      "cta": "Yeni kiranı hesapla",
+      "faq": [
+        {"q": "Kira artış oranı ne zaman açıklanır?", "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için yasal üst sınır olur."},
+        {"q": "Ocak {yil} kira artış oranı hangi veriye göre belirlenir?", "a": "Ocak {yil}'de yenilenen sözleşmelerde, 3 Ocak {yil}'de açıklanan Aralık {onceki} TÜFE 12 aylık ortalaması uygulanır."},
+        {"q": "Kira artışında yüzde 25 sınırı devam ediyor mu?", "a": "Hayır. Konut kiralarında uygulanan geçici yüzde 25 sınırı 1 Temmuz 2024'te sona erdi. Artık konut ve iş yerlerinde TÜFE 12 aylık ortalaması geçerlidir."},
+        {"q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?", "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."}
+      ]
+    }
+  },
+  "consent": {
+    "text": "Sitenin nasıl kullanıldığını ölçmek ve reklam göstermek için çerez kullanmak istiyoruz. Kabul etmezsen yalnızca zorunlu ayarlar (tema seçimi) kaydedilir.",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "more": "Çerez tercihleri"
   },
   "footer": {
     "rights": "Bilgilendirme amaçlıdır.",

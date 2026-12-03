@@ -18,6 +18,9 @@
       </ul>
       <nav class="chips" aria-label="{{t:home.popular}}">
         <span class="chips-label">{{t:home.popular}}:</span>
+        <a href="{{base}}/{{guide_year}}-asgari-ucret/">{{t:chips.y1}}</a>
+        <a href="{{base}}/{{guide_year}}-emekli-zammi/">{{t:chips.y2}}</a>
+        <a href="{{base}}/{{guide_year}}-kira-artis-orani/">{{t:chips.y3}}</a>
         <a href="{{base}}/maas-hesaplama/">{{t:chips.a}}</a>
         <a href="{{base}}/maas-hesaplama/">{{t:chips.b}}</a>
         <a href="{{base}}/maas-hesaplama/">{{t:chips.c}}</a>
@@ -80,6 +83,8 @@
     <p>{{t:home.about_kurye}}</p>
     <h3><a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:tools.emekli.name}}</a></h3>
     <p>{{t:home.about_emekli}}</p>
+    <h2>{{t:guide.common.related}}</h2>
+    {{> guide-links}}
   </section>
 </main>
 {{> footer}}
