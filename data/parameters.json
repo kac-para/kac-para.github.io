@@ -70,6 +70,15 @@
           "status": "needs_verification",
           "note": "İşverenin SGK payından düşülen teşvik indirimi (puan, oran olarak). Teşvik yoksa 0."
         },
+        "sgk_ceiling_multiplier": {
+          "value": null,
+          "unit": "factor",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK prime esas kazanç üst sınırının brüt asgari ücretin kaç katı olduğu (kanundaki kat sayı). Doldurulunca tavan otomatik hesaplanır."
+        },
         "unemployment_employer_rate": {
           "value": null,
           "unit": "rate",
@@ -86,7 +95,7 @@
           "effective_date": null,
           "last_checked": null,
           "status": "needs_verification",
-          "note": "SGK prime esas kazanç aylık üst sınırı."
+          "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier."
         },
         "stamp_tax_rate": {
           "value": null,
@@ -128,7 +137,8 @@
           "effective_date": null,
           "last_checked": null,
           "status": "needs_verification",
-          "note": "TÜİK TÜFE 12 aylık ortalamalara göre değişim oranı, her ay için ondalık oran (örnek biçim: yüzde 40 ise 0.40)."
+          "note": "TÜFE 12 aylık ortalamalara göre değişim (kira artış üst sınırı), her ay için ondalık oran. Otomatik: haberlerden ayrı ayrı; her ayın kaynağı 'months' içinde.",
+          "months": {}
         },
         "residential_rent_increase_cap_rate": {
           "value": null,
@@ -223,6 +233,24 @@
           "last_checked": null,
           "status": "needs_verification",
           "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
+        },
+        "fuel_price_gasoline_istanbul": {
+          "value": null,
+          "unit": "TL/litre",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
+        },
+        "fuel_price_diesel_istanbul": {
+          "value": null,
+          "unit": "TL/litre",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
         }
       },
       "retiree": {
@@ -338,6 +366,15 @@
           "status": "needs_verification",
           "note": "İşverenin SGK payından düşülen teşvik indirimi. Teşvik yoksa 0."
         },
+        "sgk_ceiling_multiplier": {
+          "value": null,
+          "unit": "factor",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK prime esas kazanç üst sınırının brüt asgari ücretin kaç katı olduğu (kanundaki kat sayı). Doldurulunca tavan otomatik hesaplanır."
+        },
         "unemployment_employer_rate": {
           "value": null,
           "unit": "rate",
@@ -354,7 +391,7 @@
           "effective_date": null,
           "last_checked": null,
           "status": "needs_verification",
-          "note": "SGK prime esas kazanç aylık üst sınırı."
+          "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier."
         },
         "stamp_tax_rate": {
           "value": null,
@@ -396,7 +433,8 @@
           "effective_date": null,
           "last_checked": null,
           "status": "needs_verification",
-          "note": "TÜİK TÜFE 12 aylık ortalamalara göre değişim oranı, her ay için ondalık oran."
+          "note": "TÜFE 12 aylık ortalamalara göre değişim (kira artış üst sınırı), her ay için ondalık oran. Otomatik: haberlerden ayrı ayrı; her ayın kaynağı 'months' içinde.",
+          "months": {}
         },
         "residential_rent_increase_cap_rate": {
           "value": null,
@@ -491,6 +529,24 @@
           "last_checked": null,
           "status": "needs_verification",
           "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
+        },
+        "fuel_price_gasoline_istanbul": {
+          "value": null,
+          "unit": "TL/litre",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
+        },
+        "fuel_price_diesel_istanbul": {
+          "value": null,
+          "unit": "TL/litre",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
         }
       },
       "retiree": {

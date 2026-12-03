@@ -1,8 +1,9 @@
 {
-  "_aciklama": "Otomatik güncellemenin okuduğu kaynaklar. official=true olanlar resmî kurumdur. Kaynak eklemek/çıkarmak için bu listeyi düzenleyin.",
+  "_aciklama": "Otomatik güncellemenin okuduğu kaynaklar. official=true olanlar resmî kurumdur. follow: sayfadaki bu kelimeleri içeren bağlantılar da okunur. watch: Resmî Gazete'de nadir değişen oranlarla ilgili düzenleme çıkarsa bildirim açılır. Akaryakıt kaynakları tools/fuel.py içindedir.",
   "sources": [
-    { "name": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr/", "type": "html", "official": true },
-    { "name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "type": "html", "official": true },
+    { "name": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr/", "type": "html", "official": true, "follow": ["asgari ücret"] },
+    { "name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "type": "html", "official": true, "watch": true,
+      "follow": ["gelir vergisi genel tebliğ", "harçlar", "asgari ücret", "taşınmaz ticareti", "bayram ikramiye", "aylık bağlama oran"] },
     { "name": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "type": "feed", "official": false },
     { "name": "TRT Haber Ekonomi", "url": "https://www.trthaber.com/ekonomi_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },
     { "name": "TRT Haber Manşet", "url": "https://www.trthaber.com/manset_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },

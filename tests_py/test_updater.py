@@ -9,15 +9,24 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from extract import RULES, Finding, decide, extract, parse_amounts, tr_lower  # noqa: E402
-from update_data import apply_decisions, collect, parse_feed  # noqa: E402
+from extract import (RULES, Finding, decide, extract, parse_amounts, parse_brackets,  # noqa: E402
+                     tariff_year, tr_lower, watch_hits)
+from fuel import decide_fuel, parse_opet, parse_po  # noqa: E402
+import evds  # noqa: E402
+from update_data import apply_decisions, collect, collect_evds, context_year, derive, parse_feed  # noqa: E402
 
-MW = RULES[0]
+RULE = {r.name: r for r in RULES}
+MW = RULE["Asgari ücret"]
 TODAY = datetime.date(2026, 12, 20)
 
 
 def ex(text, year=2027, ctx=None):
-    return [(k, v) for k, v, _ in extract(text, MW, year, ctx)]
+    return [(k, v) for k, v, *_ in extract(text, MW, year, ctx)]
+
+
+def exr(rule_name, text, year, pub):
+    """(etiket, değer, ay) listesi"""
+    return [(k, v, sub) for k, v, _, sub in extract(text, RULE[rule_name], year, context_year(pub), pub)]
 
 
 class ExtractTests(unittest.TestCase):
@@ -106,7 +115,7 @@ def make_data(gross_2026=33030.0, rates=(0.14, 0.01)):
 
     def salary(g):
         return {"minimum_wage_gross_monthly": p(g), "minimum_wage_net_monthly": p(),
-                "sgk_employee_rate": p(rates[0]), "unemployment_employee_rate": p(rates[1])}
+                "sgk_employee_rate": p(rates[0], "verified"), "unemployment_employee_rate": p(rates[1], "verified")}
     return {"years": {"2026": {"salary": salary(gross_2026)}, "2027": {"salary": salary(None)}}}
 
 
@@ -184,12 +193,212 @@ class CollectTests(unittest.TestCase):
                 raise OSError("bağlantı yok")
             return RSS
 
-        findings, status = collect(sources, [2027], TODAY, fake)
+        findings, status, watch = collect(sources, [2027], TODAY, fake)
+        self.assertEqual(watch, [])
         self.assertEqual({f.value for _, f in findings}, {40000})   # "bekleniyor" alınmadı
         self.assertEqual({f.source for _, f in findings}, {"X", "Y"})
         self.assertFalse(status[3]["ok"])
         d = decide([f for _, f in findings])[0]
         self.assertIsNone(d.value)  # yalnızca 2 bağımsız kaynak: yetmez
+
+
+class RentCpiTests(unittest.TestCase):
+    PUB = datetime.date(2026, 12, 3)
+
+    def test_kira_artis_orani_ay_ile(self):
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", "Kasım ayı kira artış oranı yüzde 34,88 oldu.", 2026, self.PUB)
+        self.assertEqual(got, [("value", 0.3488, "2026-11")])
+
+    def test_ocakta_aciklanan_aralik_gecen_yila_yazilir(self):
+        pub = datetime.date(2027, 1, 5)
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", "Aralık ayı kira artış oranı %33,10 olarak belli oldu.", 2026, pub)
+        self.assertEqual(got, [("value", 0.331, "2026-12")])
+
+    def test_yillik_enflasyon_karismaz(self):
+        text = "Kasım ayında yıllık enflasyon yüzde 30,1 oldu, 12 aylık ortalamalara göre artış yüzde 34,88 oldu."
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", text, 2026, self.PUB)
+        self.assertEqual(got, [("value", 0.3488, "2026-11")])
+
+    def test_baska_ay_gecen_cumle_alinmaz(self):
+        text = "Ekim ve Kasım ayı kira artış oranı yüzde 34,88 oldu."
+        self.assertEqual(exr("Kira artış oranı (TÜFE 12 aylık ortalama)", text, 2026, self.PUB), [])
+
+    def test_gercek_haber_kalibi_ay_adi_yok(self):
+        # 3 Aralık 2026'da Habertürk'te geçen kalıp (rakam testte değiştirildi)
+        text = "12 aylık enflasyon ortalamasının baz alındığı tavan zam oranı yüzde 31,50 oldu"
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", text, 2026, self.PUB)
+        self.assertEqual(got, [("value", 0.315, "2026-11")])
+
+    def test_uygulama_ayi_adiyla_yazilan(self):
+        text = "Aralık ayı kira zam oranı yüzde 31,50 oldu."
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", text, 2026, self.PUB)
+        self.assertEqual(got, [("value", 0.315, "2026-11")])
+
+    def test_ayin_3unden_once_onceki_ay(self):
+        got = exr("Kira artış oranı (TÜFE 12 aylık ortalama)", "Kira artış oranı yüzde 33 oldu.", 2026, datetime.date(2026, 12, 2))
+        self.assertEqual(got, [("value", 0.33, "2026-10")])
+
+    def test_ay_ay_ayri_yazilir(self):
+        data = {"years": {"2026": {"rent": {"cpi_12m_average_change": {
+            "value": {"2026-10": None, "2026-11": None}, "status": "needs_verification", "source_url": None, "last_checked": None}}}}}
+        f = lambda v, s: Finding(param="cpi_12m_average_change", section="rent", value=v, source=s, url="https://x/" + s,
+                                 official=False, sentence="t", subkey="2026-11", grows_yearly=False)
+        r = report()
+        self.assertTrue(apply_decisions(data, "2026", decide([f(0.3488, "A"), f(0.3488, "B"), f(0.3488, "C")]), TODAY, r))
+        e = data["years"]["2026"]["rent"]["cpi_12m_average_change"]
+        self.assertEqual(e["value"]["2026-11"], 0.3488)
+        self.assertIsNone(e["value"]["2026-10"])
+        self.assertEqual(e["months"]["2026-11"]["status"], "announced")
+        self.assertEqual(e["status"], "announced")
+
+
+class RetireeTests(unittest.TestCase):
+    def test_ssk_ocak_zammi(self):
+        got = exr("Emekli zammı", "SSK ve Bağ-Kur emeklilerinin Ocak zammı yüzde 16,67 oldu.", 2027, datetime.date(2027, 1, 3))
+        self.assertEqual(got, [("ssk_jan", 0.1667, None)])
+
+    def test_memur_emeklisi_temmuz(self):
+        got = exr("Emekli zammı", "2027 Temmuz memur emeklisi zammı yüzde 11,2 olarak belli oldu.", 2027, datetime.date(2027, 7, 3))
+        self.assertEqual(got, [("civil_jul", 0.112, None)])
+
+    def test_ssk_ve_memur_ayni_cumlede_alinmaz(self):
+        text = "Ocak zammı SSK emeklisine yüzde 16 ve memur emeklisine yüzde 11 oldu."
+        self.assertEqual(exr("Emekli zammı", text, 2027, datetime.date(2027, 1, 3)), [])
+
+    def test_beklenen_emekli_zammi_alinmaz(self):
+        text = "SSK ve Bağ-Kur emeklilerine Ocak'ta yüzde 17 zam yapılması bekleniyor, açıklandı."
+        self.assertEqual(exr("Emekli zammı", text, 2027, datetime.date(2026, 12, 20)), [])
+
+    def test_ara_donem_zammi_alinmaz(self):
+        text = "Temmuz-kasım aylarını kapsayan 5 aylık dönemde SSK ve Bağ-Kur emeklisinin zam oranı yüzde 12,10 oldu."
+        self.assertEqual(exr("Emekli zammı", text, 2027, datetime.date(2026, 12, 3)), [])
+
+    def test_bayram_ikramiyesi(self):
+        got = exr("Bayram ikramiyesi", "2027 bayram ikramiyesi 5.000 TL olarak belirlendi.", 2027, datetime.date(2027, 3, 1))
+        self.assertEqual(got, [("value", 5000, None)])
+
+    def test_en_dusuk_emekli_ayligi(self):
+        got = exr("En düşük emekli aylığı", "2027 en düşük emekli aylığı 20.000 lira oldu.", 2027, datetime.date(2027, 1, 10))
+        self.assertEqual(got, [("value", 20000, None)])
+
+
+# Kendi içinde tutarlı, UYDURMA bir tarife metni (gerçek rakamlar değildir)
+TARIFF = ("2027 yılında elde edilen gelirlere uygulanacak tarife: 100.000 TL'ye kadar %15, "
+          "250.000 TL'nin 100.000 TL'si için 15.000 TL (ücret gelirlerinde 300.000 TL'nin 100.000 TL'si için 15.000 TL), fazlası %20, "
+          "900.000 TL'nin 250.000 TL'si için 45.000 TL (ücret gelirlerinde 1.000.000 TL'nin 300.000 TL'si için 55.000 TL), fazlası %27, "
+          "3.000.000 TL'nin 900.000 TL'si için 220.500 TL (ücret gelirlerinde 3.000.000 TL'nin 1.000.000 TL'si için 244.000 TL), fazlası %35, "
+          "3.000.000 TL'den fazlasının 3.000.000 TL'si için 955.500 TL (ücret gelirlerinde 3.000.000 TL'den fazlasının 3.000.000 TL'si için 944.000 TL), fazlası %40")
+
+
+class BracketTests(unittest.TestCase):
+    def test_ucret_tarifesi_okunur(self):
+        self.assertEqual(parse_brackets(TARIFF), (
+            (100000, 0.15), (300000, 0.20), (1000000, 0.27), (3000000, 0.35), (None, 0.40)))
+        self.assertEqual(tariff_year(TARIFF), 2027)
+
+    def test_tutmayan_vergi_tutari_reddedilir(self):
+        bozuk = TARIFF.replace("55.000 TL)", "56.000 TL)")
+        self.assertIsNone(parse_brackets(bozuk))
+
+    def test_tarife_yoksa_bos(self):
+        self.assertIsNone(parse_brackets("Gelir vergisi dilimleri belli oldu."))
+
+    def test_tarife_sadece_resmi_kaynaktan(self):
+        src_news = {"name": "Haber", "url": "u", "type": "html", "official": False}
+        src_rg = {"name": "Resmî Gazete", "url": "u", "type": "html", "official": True}
+        f_news, _, _ = collect([src_news], [2027], TODAY, lambda u: TARIFF)
+        f_rg, _, _ = collect([src_rg], [2027], TODAY, lambda u: TARIFF)
+        self.assertFalse(any(f.param == "income_tax_brackets_wage" for _, f in f_news))
+        self.assertTrue(any(f.param == "income_tax_brackets_wage" for _, f in f_rg))
+        d = decide([f for _, f in f_rg])[0]
+        self.assertEqual(d.status, "verified")
+
+    def test_resmi_gazete_alarm(self):
+        self.assertEqual(watch_hits("Harçlar Kanunu Genel Tebliği (Sıra No: 99)"), ["Tapu harcı oranı / döner sermaye"])
+        self.assertEqual(watch_hits("Bugün yayımlanan atama kararları"), [])
+
+
+class DeriveTests(unittest.TestCase):
+    def test_sgk_tavani_hesaplanir(self):
+        def p(v, st):
+            return {"value": v, "status": st, "source_url": "https://x", "effective_date": None, "last_checked": None}
+        data = {"years": {"2027": {"salary": {
+            "minimum_wage_gross_monthly": p(40000, "verified"), "sgk_ceiling_multiplier": p(9, "verified"),
+            "sgk_ceiling_monthly": p(None, "needs_verification")}}}}
+        self.assertTrue(derive(data, "2027", TODAY, report()))
+        c = data["years"]["2027"]["salary"]["sgk_ceiling_monthly"]
+        self.assertEqual((c["value"], c["status"]), (360000, "verified"))
+
+    def test_kat_sayi_yoksa_dokunmaz(self):
+        data = {"years": {"2027": {"salary": {
+            "minimum_wage_gross_monthly": {"value": 40000, "status": "verified"},
+            "sgk_ceiling_multiplier": {"value": None, "status": "needs_verification"},
+            "sgk_ceiling_monthly": {"value": None, "status": "needs_verification"}}}}}
+        self.assertFalse(derive(data, "2027", TODAY, report()))
+
+
+OPET = '[{"districtName":"A","prices":[{"productName":"Kurşunsuz Benzin 95","amount":72.49},{"productName":"Motorin UltraForce","amount":91.22}]},' \
+       '{"districtName":"B","prices":[{"productName":"Kurşunsuz Benzin 95","amount":72.61},{"productName":"Motorin UltraForce","amount":91.30}]}]'
+PO = ('<tr class="price-row" data-disctrict-id="1" data-disctrict-name="ISTANBUL (AVRUPA)"><td>ISTANBUL (AVRUPA)</td>'
+      '<td><span class="with-tax">72.70</span><span class="without-tax">60.59</span></td>'
+      '<td><span class="with-tax">91.50</span><span class="without-tax">76.25</span></td></tr>'
+      '<tr class="price-row" data-disctrict-name="ANKARA"><td><span class="with-tax">71.00</span></td><td><span class="with-tax">90.00</span></td></tr>')
+
+
+class FuelTests(unittest.TestCase):
+    def test_sayfalar_okunur(self):
+        self.assertEqual(parse_opet(OPET), {"gasoline": 72.55, "diesel": 91.26})
+        self.assertEqual(parse_po(PO), {"gasoline": 72.70, "diesel": 91.50})
+
+    def test_iki_sirket_yakinsa_ortalama(self):
+        q = {"gasoline": [{"name": "O", "url": "u", "value": 72.55}, {"name": "P", "url": "u", "value": 72.70}]}
+        value, _, problem = decide_fuel(q)["gasoline"]
+        self.assertEqual((value, problem), (72.62, None))
+
+    def test_cok_farkliysa_alinmaz(self):
+        q = {"gasoline": [{"name": "O", "url": "u", "value": 72.55}, {"name": "P", "url": "u", "value": 7.27 * 10 * 1.2}]}
+        value, _, problem = decide_fuel(q)["gasoline"]
+        self.assertIsNone(value)
+        self.assertIn("çok farklı", problem)
+
+    def test_tek_sirket_yetmez(self):
+        value, _, problem = decide_fuel({"gasoline": [{"name": "O", "url": "u", "value": 72.55}]})["gasoline"]
+        self.assertIsNone(value)
+
+
+class EvdsTests(unittest.TestCase):
+    """Uydurma endeks: her ay %2 artar (gerçek veri değildir)."""
+
+    def index(self):
+        idx, v = {}, 100.0
+        for y in range(2024, 2028):
+            for m in range(1, 13):
+                idx[f"{y}-{m:02d}"] = v
+                v *= 1.02
+        return idx
+
+    def test_evds_cevabi_okunur(self):
+        body = '{"items":[{"Tarih":"2026-11","TP_FG_J0":"3500.12"},{"Tarih":"2026-12","TP_FG_J0":null}]}'
+        self.assertEqual(evds.parse_index(body), {"2026-11": 3500.12})
+
+    def test_12_aylik_ortalama_ve_6_aylik_degisim(self):
+        idx = self.index()
+        self.assertAlmostEqual(evds.avg12_change(idx, 2026, 11), round(1.02 ** 12 - 1, 4))
+        self.assertAlmostEqual(evds.six_month_change(idx, 2026, 12), round(1.02 ** 6 - 1, 4))
+        self.assertIsNone(evds.avg12_change({}, 2026, 11))
+
+    def test_anahtar_yoksa_atlanir(self):
+        found, status = collect_evds([2026, 2027], api_key="")
+        self.assertEqual(found, [])
+
+    def test_anahtarla_resmi_bulgu(self):
+        idx = {k: v for k, v in self.index().items() if k <= "2026-11"}
+        found, status = collect_evds([2026, 2027], api_key="test", index_fetcher=lambda a, b, k: idx)
+        params = {(y, f.param, f.subkey) for y, f in found}
+        self.assertIn((2026, "cpi_12m_average_change", "2026-11"), params)
+        self.assertNotIn((2026, "cpi_12m_average_change", "2026-12"), params)   # henüz yok
+        self.assertIn((2026, "ssk_bagkur_increase_rate_jul", None), params)
+        self.assertTrue(all(f.official for _, f in found))
 
 
 if __name__ == "__main__":
