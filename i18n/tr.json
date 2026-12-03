@@ -546,5 +546,12 @@
     "choice_p": "Sayfanın en altındaki \"Çerez tercihleri\" bağlantısıyla izninizi istediğiniz zaman değiştirebilirsiniz. Tarayıcınızın ayarlarından çerezleri silebilir veya engelleyebilirsiniz.",
     "links_h": "Dış bağlantılar",
     "links_p": "Oranların kaynağı olarak verdiğimiz dış sitelerin kendi gizlilik politikaları vardır; bu sitelerin içeriğinden ve uygulamalarından sorumlu değiliz."
+  },
+  "notfound": {
+    "title": "Sayfa bulunamadı | {site_name}",
+    "description": "Aradığınız sayfa bulunamadı. Kaç Para hesaplama araçlarına buradan ulaşabilirsiniz.",
+    "h1": "Bu sayfa bulunamadı",
+    "lead": "Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Aşağıdaki hesaplama araçlarından birini seçebilirsin.",
+    "home": "Ana sayfaya dön"
   }
 }

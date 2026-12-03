@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<meta name="robots" content="noindex">
+</head>
+<body>
+{{> header}}
+<main id="main">
+<section class="hero hero-tool">
+  <div class="container">
+    <h1>{{t:notfound.h1}}</h1>
+    <p class="lead">{{t:notfound.lead}}</p>
+    <p><a class="btn btn-primary btn-inline" href="{{base}}/">{{t:notfound.home}}</a></p>
+  </div>
+</section>
+<section class="container prose">
+  <h2>{{t:home.tools_heading}}</h2>
+  {{> tool-links}}
+  <h2>{{t:guide.common.related}}</h2>
+  {{> guide-links}}
+</section>
+</main>
+{{> footer}}
+</body>
+</html>

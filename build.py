@@ -214,13 +214,16 @@ def build():
             "build_date": today,
             "base": base_path,
         }
+        if page.get("file"):
+            (DIST / page["file"]).write_text(render(tpl, ctx, T, partials), encoding="utf-8")
+            continue
         out_dir = DIST / page["path"].strip("/")
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(render(tpl, ctx, T, partials), encoding="utf-8")
 
     urls = "\n".join(
         f"  <url><loc>{html.escape(base + p['path'])}</loc><lastmod>{lastmods[p['path']]}</lastmod></url>"
-        for p in site["pages"]
+        for p in site["pages"] if not p.get("file")
     )
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
