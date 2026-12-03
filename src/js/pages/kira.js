@@ -6,23 +6,34 @@ const form = $('#calc');
 const out = $('#result');
 let last = null;
 
-const { data } = await boot();
+const { data, defaultYear } = await boot();
 const months = mergeMonths(data);
 const keys = Object.keys(months).sort();
 
-// Yenileme ayı = veri ayı + 1. Seçenekler: verisi olan aylar + bir sonraki ay (açıklanmayı bekleyen)
+// Yenileme ayı = veri ayı + 1. Seçenekler: verisi olan ilk aydan, varsayılan yılın (ör. 2027) Aralık ayına kadar.
+// Oranı henüz açıklanmamış aylar "(açıklanınca)" diye gösterilir; seçilince ne zaman açıklanacağı yazar.
 const renewal = (key) => { const [y, m] = key.split('-').map(Number); return m === 12 ? [y + 1, 1] : [y, m + 1]; };
-const options = keys.map(renewal);
-if (options.length) {
-  const [ly, lm] = options[options.length - 1];
-  options.push(lm === 12 ? [ly + 1, 1] : [ly, lm + 1]);
+const options = [];
+if (keys.length) {
+  let [y, m] = renewal(keys[0]);
+  const lastYear = Math.max(Number(defaultYear) || 0, renewal(keys[keys.length - 1])[0]);
+  while (y < lastYear || (y === lastYear && m <= 12)) {
+    options.push([y, m]);
+    [y, m] = m === 12 ? [y + 1, 1] : [y, m + 1];
+  }
 }
-for (const [y, m] of options.slice().reverse()) {
-  form.donem.append(el('option', { value: `${y}-${String(m).padStart(2, '0')}` }, `${monthName(m)} ${y}`));
+const hasRate = ([y, m]) => rentRateFor(Object.fromEntries(keys.map((k) => [k, months[k].rate])), y, m).rate !== null;
+let latest = null;
+for (const opt of options.slice().reverse()) {
+  const [y, m] = opt;
+  const value = `${y}-${String(m).padStart(2, '0')}`;
+  const ok = hasRate(opt);
+  if (ok && !latest) latest = value;
+  form.donem.append(el('option', { value }, ok ? `${monthName(m)} ${y}` : t('js.year_pending', { year: `${monthName(m)} ${y}` })));
 }
 readQuery(form);
-// Varsayılan: en son açıklanmış ay (listenin ilki henüz açıklanmamış olan ay)
-if (!new URLSearchParams(location.search).get('donem') && options.length > 1) form.donem.selectedIndex = 1;
+// Varsayılan: oranı açıklanmış en son ay
+if (!new URLSearchParams(location.search).get('donem') && latest) form.donem.value = latest;
 
 function run(save = true) {
   const [y, m] = form.donem.value.split('-').map(Number);
@@ -31,7 +42,7 @@ function run(save = true) {
   const custom = parseNum(form.oran.value);
   if (rate === null) {
     const [dy, dm] = key.split('-').map(Number);
-    return showError(out, t('kira.not_yet', { month: `${monthName(m)} ${y}`, data: `${monthName(dm)} ${dy}` }));
+    return showError(out, t('kira.not_yet', { month: `${monthName(m)} ${y}`, data: `${monthName(dm)} ${dy}`, date: `3 ${monthName(m)} ${y}` }));
   }
   if (!(current > 0)) return showError(out, t('js.err_amount'));
   let r;

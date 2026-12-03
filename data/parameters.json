@@ -305,11 +305,11 @@
             "2026-08": 0.3179,
             "2026-09": 0.3149,
             "2026-10": 0.3123,
-            "2026-11": null,
+            "2026-11": 0.3113,
             "2026-12": null
           },
           "unit": "rate_by_month",
-          "source_url": "https://paratic.com/kasim-2026-kira-artis-orani-belli-oldu-yuzde-31-23/",
+          "source_url": "https://paratic.com/aralik-2026-kira-artis-orani-belli-oldu-yuzde-31-13/",
           "effective_date": null,
           "last_checked": "2026-12-03",
           "status": "announced",
@@ -482,6 +482,28 @@
                 {
                   "name": "Ekonomist",
                   "url": "https://www.ekonomist.com.tr/emlak/kasim-2026-kira-artis-orani-belli-oldu-kiralara-ne-kadar-zam-yapilacak--80486"
+                }
+              ]
+            },
+            "2026-11": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Paratic",
+                  "url": "https://paratic.com/aralik-2026-kira-artis-orani-belli-oldu-yuzde-31-13/"
+                },
+                {
+                  "name": "Sözcü",
+                  "url": "https://www.sozcu.com.tr/kira-artis-orani-hesaplama-aralik-ayi-kira-artis-zam-orani-yuzde-kac-oldu-tefe-tufe-kira-artisi-p386322"
+                },
+                {
+                  "name": "Takvim",
+                  "url": "https://www.takvim.com.tr/ekonomi/2026/12/03/aralik-ayi-kira-artis-orani-belli-oldu"
+                },
+                {
+                  "name": "Vatan",
+                  "url": "https://www.gazetevatan.com/galeri/kira-zam-orani-nasil-hesaplanir-2026-aralik-ayi-kira-artis-orani-yuzde-kac-oldu-2471841"
                 }
               ]
             }

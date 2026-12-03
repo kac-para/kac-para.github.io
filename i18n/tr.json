@@ -194,7 +194,7 @@
     "custom": "Anlaştığınız oran (isteğe bağlı)",
     "custom_ph": "Boş = yasal üst sınır",
     "custom_help": "Yasal sınırdan daha düşük bir artışta anlaştıysanız yazın.",
-    "not_yet": "{month} için oran, {data} enflasyonu açıklanınca (genellikle ayın 3'ünde) burada otomatik görünecek.",
+    "not_yet": "{month} kira artış oranı henüz açıklanmadı. Oran, {data} enflasyonunun açıklanacağı {date} tarihinde burada otomatik görünecek; tahmin rakamı kullanılmaz.",
     "r_new": "Yeni aylık kira",
     "r_increase": "Aylık artış",
     "r_rate": "{month} yasal üst sınır",
