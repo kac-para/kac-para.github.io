@@ -1,0 +1,554 @@
+{
+  "_meta": {
+    "aciklama": "Sitedeki TÜM oranlar ve limitler bu dosyadadır. Bir değeri resmî kaynaktan doğruladığınızda: value, source_url, effective_date, last_checked alanlarını doldurun ve status'u 'verified' yapın.",
+    "birimler": "rate = ondalık oran (örnek: yüzde 15 için 0.15 yazılır). TL = Türk lirası tutarı. Tarihler YYYY-AA-GG biçimindedir.",
+    "status_degerleri": [
+      "verified",
+      "announced",
+      "needs_verification"
+    ],
+    "status_aciklama": {
+      "verified": "Resmî kaynakla doğrulandı.",
+      "announced": "Birden fazla haber kuruluşu aynı rakamı veriyor; resmî yayın bekleniyor (sitede etiketle gösterilir).",
+      "needs_verification": "Henüz bulunamadı veya doğrulanmadı; hesaplamada kullanılmaz."
+    }
+  },
+  "years": {
+    "2026": {
+      "salary": {
+        "minimum_wage_gross_monthly": {
+          "value": 33030,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Kullanıcının verdiği golden test değeri. Resmî kaynak bağlantısı eklenip doğrulanmalı."
+        },
+        "minimum_wage_net_monthly": {
+          "value": 28075.5,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Kullanıcının verdiği golden test değeri. Kaynak bağlantısı eklenmeli."
+        },
+        "sgk_employee_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK işçi payı oranı."
+        },
+        "unemployment_employee_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşsizlik sigortası işçi payı oranı."
+        },
+        "sgk_employer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK işveren payı oranı (teşvik indirimi uygulanmadan önceki toplam)."
+        },
+        "sgk_employer_incentive_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşverenin SGK payından düşülen teşvik indirimi (puan, oran olarak). Teşvik yoksa 0."
+        },
+        "unemployment_employer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşsizlik sigortası işveren payı oranı."
+        },
+        "sgk_ceiling_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK prime esas kazanç aylık üst sınırı."
+        },
+        "stamp_tax_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Ücretlerde damga vergisi oranı."
+        },
+        "income_tax_brackets_wage": {
+          "value": null,
+          "unit": "brackets",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Ücret gelirleri için gelir vergisi tarifesi. Biçim: [{\"up_to\": <dilim üst sınırı TL>, \"rate\": <oran>}, ..., {\"up_to\": null, \"rate\": <son dilim oranı>}]. Son dilimde up_to null olmalı."
+        }
+      },
+      "rent": {
+        "cpi_12m_average_change": {
+          "value": {
+            "2026-01": null,
+            "2026-02": null,
+            "2026-03": null,
+            "2026-04": null,
+            "2026-05": null,
+            "2026-06": null,
+            "2026-07": null,
+            "2026-08": null,
+            "2026-09": null,
+            "2026-10": null,
+            "2026-11": null,
+            "2026-12": null
+          },
+          "unit": "rate_by_month",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "TÜİK TÜFE 12 aylık ortalamalara göre değişim oranı, her ay için ondalık oran (örnek biçim: yüzde 40 ise 0.40)."
+        },
+        "residential_rent_increase_cap_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Konut kiraları için ayrı bir yasal üst sınır varsa oranı. Yoksa null bırakıp yine de doğrulayın ve status'u verified yapın."
+        }
+      },
+      "property": {
+        "title_deed_fee_rate_buyer": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu harcı alıcı oranı."
+        },
+        "title_deed_fee_rate_seller": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu harcı satıcı oranı."
+        },
+        "revolving_fund_fee_amount": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu döner sermaye hizmet bedeli (işlem başına, il/ilçeye göre değişebilir; varsayılan tutar)."
+        },
+        "agent_commission_cap_total_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Emlakçı hizmet bedelinin satış bedeline göre yasal toplam üst sınırı (KDV hariç)."
+        },
+        "agent_commission_buyer_share": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Toplam hizmet bedelinin alıcıya düşen payı (örnek biçim: yarı yarıya ise 0.5). Satıcı payı = 1 - bu değer."
+        },
+        "agent_commission_vat_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Emlakçı hizmet bedeline uygulanan KDV oranı."
+        }
+      },
+      "courier": {
+        "esnaf_exemption_annual_limit": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Esnaf muafiyetinden yararlanan kuryeler için yıllık hasılat (kazanç) sınırı."
+        },
+        "esnaf_exemption_withholding_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Esnaf muafiyetindeki kuryenin ödemesinden platformun kestiği gelir vergisi stopajı oranı."
+        },
+        "bagkur_monthly_premium_min": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
+        }
+      },
+      "retiree": {
+        "ssk_bagkur_increase_rate_jan": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SSK ve Bağ-Kur emeklilerinin Ocak ayı aylık artış oranı."
+        },
+        "ssk_bagkur_increase_rate_jul": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SSK ve Bağ-Kur emeklilerinin Temmuz ayı aylık artış oranı."
+        },
+        "civil_servant_retiree_increase_rate_jan": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Memur emeklilerinin Ocak ayı toplam artış oranı (toplu sözleşme + enflasyon farkı)."
+        },
+        "civil_servant_retiree_increase_rate_jul": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Memur emeklilerinin Temmuz ayı toplam artış oranı."
+        },
+        "minimum_pension_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Yasal en düşük emekli aylığı tutarı (varsa)."
+        },
+        "holiday_bonus_amount": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bayram ikramiyesi tutarı (her bayram için)."
+        }
+      }
+    },
+    "2027": {
+      "salary": {
+        "minimum_wage_gross_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "2027 brüt asgari ücret. Resmî açıklama sonrası girilecek."
+        },
+        "minimum_wage_net_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Net asgari ücret. Brüt ile çapraz kontrol için; otomatik güncellenir."
+        },
+        "sgk_employee_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK işçi payı oranı."
+        },
+        "unemployment_employee_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşsizlik sigortası işçi payı oranı."
+        },
+        "sgk_employer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK işveren payı oranı (teşvik indirimi uygulanmadan önceki toplam)."
+        },
+        "sgk_employer_incentive_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşverenin SGK payından düşülen teşvik indirimi. Teşvik yoksa 0."
+        },
+        "unemployment_employer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İşsizlik sigortası işveren payı oranı."
+        },
+        "sgk_ceiling_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SGK prime esas kazanç aylık üst sınırı."
+        },
+        "stamp_tax_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Ücretlerde damga vergisi oranı."
+        },
+        "income_tax_brackets_wage": {
+          "value": null,
+          "unit": "brackets",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Ücret gelirleri için 2027 gelir vergisi tarifesi. Biçim 2026 ile aynı."
+        }
+      },
+      "rent": {
+        "cpi_12m_average_change": {
+          "value": {
+            "2027-01": null,
+            "2027-02": null,
+            "2027-03": null,
+            "2027-04": null,
+            "2027-05": null,
+            "2027-06": null,
+            "2027-07": null,
+            "2027-08": null,
+            "2027-09": null,
+            "2027-10": null,
+            "2027-11": null,
+            "2027-12": null
+          },
+          "unit": "rate_by_month",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "TÜİK TÜFE 12 aylık ortalamalara göre değişim oranı, her ay için ondalık oran."
+        },
+        "residential_rent_increase_cap_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Konut kiraları için ayrı bir yasal üst sınır varsa oranı; yoksa null."
+        }
+      },
+      "property": {
+        "title_deed_fee_rate_buyer": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu harcı alıcı oranı."
+        },
+        "title_deed_fee_rate_seller": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu harcı satıcı oranı."
+        },
+        "revolving_fund_fee_amount": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tapu döner sermaye hizmet bedeli (2027, yeniden değerleme sonrası)."
+        },
+        "agent_commission_cap_total_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Emlakçı hizmet bedeli yasal toplam üst sınırı (KDV hariç)."
+        },
+        "agent_commission_buyer_share": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Toplam hizmet bedelinin alıcıya düşen payı. Satıcı payı = 1 - bu değer."
+        },
+        "agent_commission_vat_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Emlakçı hizmet bedeline uygulanan KDV oranı."
+        }
+      },
+      "courier": {
+        "esnaf_exemption_annual_limit": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Esnaf muafiyetinden yararlanan kuryeler için yıllık hasılat (kazanç) sınırı."
+        },
+        "esnaf_exemption_withholding_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Esnaf muafiyetindeki kuryenin ödemesinden platformun kestiği gelir vergisi stopajı oranı."
+        },
+        "bagkur_monthly_premium_min": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
+        }
+      },
+      "retiree": {
+        "ssk_bagkur_increase_rate_jan": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SSK ve Bağ-Kur emeklilerinin Ocak ayı aylık artış oranı."
+        },
+        "ssk_bagkur_increase_rate_jul": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "SSK ve Bağ-Kur emeklilerinin Temmuz ayı aylık artış oranı."
+        },
+        "civil_servant_retiree_increase_rate_jan": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Memur emeklilerinin Ocak ayı toplam artış oranı (toplu sözleşme + enflasyon farkı)."
+        },
+        "civil_servant_retiree_increase_rate_jul": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Memur emeklilerinin Temmuz ayı toplam artış oranı."
+        },
+        "minimum_pension_monthly": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Yasal en düşük emekli aylığı tutarı (varsa)."
+        },
+        "holiday_bonus_amount": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bayram ikramiyesi tutarı (her bayram için)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Testler</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+  li { margin: .25rem 0; } .pass { color: #137333; } .fail { color: #b3261e; font-weight: 600; } .skip { color: #8a6d00; }
+  #summary { font-size: 1.25rem; font-weight: 700; }
+  small { display: block; color: #555; }
+</style>
+</head>
+<body>
+<h1>Hesaplama testleri</h1>
+<p id="summary">Çalışıyor…</p>
+<ul id="list"></ul>
+<script type="module">
+  import { createSuite } from './harness.js';
+  import registerSalary from './salary.test.js';
+
+  const [fixture, realData] = await Promise.all([
+    fetch('./fixtures/params-test.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('/data/parameters.json', { cache: 'no-cache' }).then((r) => r.json()),
+  ]);
+  const suite = createSuite();
+  registerSalary(suite.test, { fixture, realData });
+  const results = await suite.run();
+
+  const icon = { pass: '✔', fail: '✘', skip: '–' };
+  const list = document.getElementById('list');
+  for (const r of results) {
+    const li = document.createElement('li');
+    li.className = r.status;
+    li.textContent = `${icon[r.status]} ${r.name}`;
+    if (r.message) { const s = document.createElement('small'); s.textContent = r.message; li.append(s); }
+    list.append(li);
+  }
+  const n = (s) => results.filter((r) => r.status === s).length;
+  const summary = document.getElementById('summary');
+  summary.textContent = `${n('pass')} geçti, ${n('fail')} başarısız, ${n('skip')} atlandı`;
+  summary.className = n('fail') ? 'fail' : 'pass';
+  window.__TEST_RESULTS__ = results;
+</script>
+</body>
+</html>

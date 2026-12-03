@@ -1,0 +1,98 @@
+# Kaç Eder: verileri kaynaklardan kontrol eder, testleri çalıştırır ve siteyi yayınlar.
+# Bilgisayarınız kapalıyken GitHub'ın sunucularında çalışır.
+name: Veri güncelle ve yayınla
+
+on:
+  schedule:
+    # Saatler UTC'dir (Türkiye saati = UTC+3).
+    - cron: "*/15 * 15-31 12 *"   # 15-31 Aralık: 15 dakikada bir (asgari ücret dönemi)
+    - cron: "*/15 * 1-10 1 *"     # 1-10 Ocak: 15 dakikada bir
+    - cron: "7 * * * *"           # diğer zamanlar: saatte bir
+  push:
+    branches: [main]
+  workflow_dispatch: {}           # GitHub'da elle "Run workflow" düğmesi
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: guncelle-yayinla
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Kaynakları oku ve parametreleri güncelle
+        id: veri
+        run: |
+          set +e
+          python tools/update_data.py --write
+          code=$?
+          echo "kod=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
+          exit 0
+
+      - name: Testler (Python)
+        run: python -m unittest discover -s tests_py
+
+      - name: Testler (hesaplama)
+        run: node tests/run-node.mjs
+
+      - name: Değişen veriyi kaydet
+        run: |
+          git config user.name "kac-eder-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/parameters.json
+          # Günlük kaydı yalnızca günde bir kez (03:xx UTC) kaydedilir; depo "aktif" kalır
+          if [ "$(date -u +%H)" = "03" ]; then git add data/update-log.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Veri güncellemesi $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Çelişki varsa bildirim aç
+        if: steps.veri.outputs.kod == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          acik=$(gh issue list --label veri-celiskisi --state open --json number --jq 'length')
+          if [ "$acik" = "0" ]; then
+            gh label create veri-celiskisi --color d93f0b --force
+            gh issue create --label veri-celiskisi \
+              --title "Kaynaklar çelişiyor: veri güncellenmedi" \
+              --body "Otomatik güncelleme kaynaklar arasında çelişki buldu ve hiçbir değeri değiştirmedi. Ayrıntılar: data/update-log.json ve bu çalışmanın kaydı: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+
+      - name: Siteyi üret
+        env:
+          SITE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python build.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  yayinla:
+    needs: guncelle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

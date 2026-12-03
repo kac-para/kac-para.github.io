@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{{t:home.eyebrow}}</span>
+      <h1>{{t:home.h1_a}} <span class="grad">{{t:home.h1_b}}</span></h1>
+      <p class="lead">{{t:home.lead}}</p>
+      <ul class="points">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.a}}</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.b}}</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.c}}</li>
+      </ul>
+      <nav class="chips" aria-label="{{t:home.popular}}">
+        <span class="chips-label">{{t:home.popular}}:</span>
+        <a href="#arac-maas">{{t:chips.a}}</a>
+        <a href="#arac-maas">{{t:chips.b}}</a>
+        <a href="#arac-maas">{{t:chips.c}}</a>
+        <a href="#arac-kira">{{t:chips.d}}</a>
+        <a href="#arac-ev">{{t:chips.e}}</a>
+        <a href="#arac-ev">{{t:chips.f}}</a>
+        <a href="#arac-kurye">{{t:chips.g}}</a>
+        <a href="#arac-emekli">{{t:chips.h}}</a>
+        <a href="#arac-emekli">{{t:chips.i}}</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">{{t:home.tools_heading}}</h2>
+    <ul class="tool-grid">
+      <li class="tool-card is-soon c-teal" id="arac-maas">
+        <span class="tool-icon" aria-hidden="true">₺</span>
+        <h3>{{t:tools.maas.name}}</h3>
+        <p>{{t:tools.maas.desc}}</p>
+        <span class="badge">{{t:common.soon}}</span>
+      </li>
+      <li class="tool-card is-soon c-amber" id="arac-kira">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        <h3>{{t:tools.kira.name}}</h3>
+        <p>{{t:tools.kira.desc}}</p>
+        <span class="badge">{{t:common.soon}}</span>
+      </li>
+      <li class="tool-card is-soon c-coral" id="arac-ev">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 3.9-5H21v3h-2v3h-3v-3h-5.1A4 4 0 0 1 7 14z"/></svg></span>
+        <h3>{{t:tools.ev.name}}</h3>
+        <p>{{t:tools.ev.desc}}</p>
+        <span class="badge">{{t:common.soon}}</span>
+      </li>
+      <li class="tool-card is-soon c-violet" id="arac-kurye">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7h-3M13 10l2-4h3"/></svg></span>
+        <h3>{{t:tools.kurye.name}}</h3>
+        <p>{{t:tools.kurye.desc}}</p>
+        <span class="badge">{{t:common.soon}}</span>
+      </li>
+      <li class="tool-card is-soon c-blue" id="arac-emekli">
+        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <h3>{{t:tools.emekli.name}}</h3>
+        <p>{{t:tools.emekli.desc}}</p>
+        <span class="badge">{{t:common.soon}}</span>
+      </li>
+    </ul>
+    <p class="muted">{{t:common.params_note}}</p>
+  </section>
+
+  <section class="container about" aria-labelledby="about-heading">
+    <h2 id="about-heading">{{t:home.about_heading}}</h2>
+    <h3>{{t:tools.maas.name}}</h3>
+    <p>{{t:home.about_maas}}</p>
+    <h3>{{t:tools.kira.name}}</h3>
+    <p>{{t:home.about_kira}}</p>
+    <h3>{{t:tools.ev.name}}</h3>
+    <p>{{t:home.about_ev}}</p>
+    <h3>{{t:tools.kurye.name}}</h3>
+    <p>{{t:home.about_kurye}}</p>
+    <h3>{{t:tools.emekli.name}}</h3>
+    <p>{{t:home.about_emekli}}</p>
+  </section>
+</main>
+{{> footer}}
+</body>
+</html>

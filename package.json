@@ -1,0 +1,9 @@
+{
+  "name": "kac-eder",
+  "private": true,
+  "type": "module",
+  "description": "Node.js yalnızca testler için; site Node gerektirmez.",
+  "scripts": {
+    "test": "node tests/run-node.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{page_description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{page_description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Temayı sayfa çizilmeden önce uygula (yanıp sönmeyi önler)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<meta name="base-path" content="{{base}}">
+<link rel="stylesheet" href="{{base}}/css/style.css?v={{version}}">
+<script type="module" src="{{base}}/js/app.js?v={{version}}"></script>

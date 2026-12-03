@@ -1,0 +1,16 @@
+{
+  "_UYARI": "YALNIZCA TEST İÇİNDİR. Bu oranlar gerçek değildir ve sitede kullanılmaz. Golden testteki toplam yüzde 15 işçi kesintisi, kullanıcının verdiği 33.030 -> 28.075,50 çiftinden türetilmiştir; 0.14 / 0.01 ayrımı bir test varsayımıdır. Dilimler, tavan, damga ve işveren oranları uydurma test değerleridir.",
+  "minimum_wage_gross_monthly": 33030,
+  "sgk_employee_rate": 0.14,
+  "unemployment_employee_rate": 0.01,
+  "sgk_ceiling_monthly": 100000,
+  "stamp_tax_rate": 0.01,
+  "income_tax_brackets_wage": [
+    { "up_to": 100000, "rate": 0.10 },
+    { "up_to": 300000, "rate": 0.20 },
+    { "up_to": null, "rate": 0.30 }
+  ],
+  "sgk_employer_rate": 0.20,
+  "sgk_employer_incentive_rate": 0.05,
+  "unemployment_employer_rate": 0.02
+}

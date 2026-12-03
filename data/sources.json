@@ -1,0 +1,13 @@
+{
+  "_aciklama": "Otomatik güncellemenin okuduğu kaynaklar. official=true olanlar resmî kurumdur. Kaynak eklemek/çıkarmak için bu listeyi düzenleyin.",
+  "sources": [
+    { "name": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr/", "type": "html", "official": true },
+    { "name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "type": "html", "official": true },
+    { "name": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "type": "feed", "official": false },
+    { "name": "TRT Haber Ekonomi", "url": "https://www.trthaber.com/ekonomi_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },
+    { "name": "TRT Haber Manşet", "url": "https://www.trthaber.com/manset_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },
+    { "name": "Habertürk", "url": "https://www.haberturk.com/rss/ekonomi.xml", "type": "feed", "official": false },
+    { "name": "NTV", "url": "https://www.ntv.com.tr/ekonomi.rss", "type": "feed", "official": false },
+    { "name": "Hürriyet", "url": "https://www.hurriyet.com.tr/rss/ekonomi", "type": "feed", "official": false }
+  ]
+}

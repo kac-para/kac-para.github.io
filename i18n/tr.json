@@ -1,0 +1,78 @@
+{
+  "site": {
+    "name": "Kaç Eder",
+    "tagline": "Hızlı, sade ve şeffaf hesaplama araçları",
+    "skip": "İçeriğe geç"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "tools": "Araçlar"
+  },
+  "theme": {
+    "toggle": "Açık / koyu tema"
+  },
+  "common": {
+    "soon": "Yakında",
+    "open": "Hesapla",
+    "disclaimer": "Bu sitedeki sonuçlar yalnızca bilgilendirme amaçlıdır; resmî belge, vergi, hukuk veya mali müşavirlik danışmanlığı yerine geçmez. Kesin tutarlar için ilgili kurumlara veya bir uzmana danışın.",
+    "params_note": "Tüm oranlar resmî kaynak bağlantılarıyla birlikte tek bir ayar dosyasında tutulur ve her sayfada gösterilir."
+  },
+  "home": {
+    "title": "Maaş, Asgari Ücret, Kira Artışı ve Emlakçı Komisyonu Hesaplama | {site_name}",
+    "description": "Asgari ücret ve brüt maaşınızın net karşılığını, kira artış oranını, emlakçı hizmet bedeli + KDV ve tapu harcını saniyeler içinde hesaplayın. 2026 ve 2027 oranları, kaynak bağlantılarıyla.",
+    "eyebrow": "2026 · 2027 oranlarıyla",
+    "h1_a": "Maaşın, kiran, tapun:",
+    "h1_b": "Kaç eder, saniyede gör.",
+    "lead": "Asgari ücretle eline geçen net maaşı, yeni kira tutarını ve ev alırken ödeyeceğin emlakçı komisyonu + KDV'yi hesapla. Açılır pencere yok, her rakamın kaynağı yanında.",
+    "points": {
+      "a": "Açılır pencere yok, hızlı açılır",
+      "b": "Sonucu WhatsApp'ta paylaş",
+      "c": "Tek tıkla PDF olarak kaydet"
+    },
+    "popular": "Sık arananlar",
+    "tools_heading": "Hesaplama araçları",
+    "about_heading": "Bu sitede neyi, nasıl hesaplarsın?",
+    "about_maas": "Maaş hesaplama aracı, işçinin brüt maaşından SGK primi, işsizlik sigortası, gelir vergisi ve damga vergisi kesintilerini düşerek eline geçen net maaşı bulur. Asgari ücret istisnası ve yıl içinde değişen vergi dilimi de hesaba katılır. İstersen netten brüte de hesaplayabilir, işverenin toplam maliyetini görebilirsin.",
+    "about_kira": "Kira artış hesaplama aracı, kontrat yenileme ayına ait TÜFE 12 aylık ortalama değişim oranını kullanarak yasal azami kira artışını ve yeni kira tutarını gösterir.",
+    "about_ev": "Ev alım-satım masraf aracı; tapu harcını, döner sermaye bedelini, emlakçı hizmet bedelini (emlakçı komisyonu) ve buna eklenen KDV'yi alıcı ve satıcı için ayrı ayrı hesaplar.",
+    "about_kurye": "Kurye kazanç aracı; paket ve kilometre ücretinden platform komisyonunu, yakıt ve bakım giderini, stopajı ve Bağ-Kur primini düşerek moto kuryenin ay sonunda cebine kalan net kazancı gösterir.",
+    "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir."
+  },
+  "chips": {
+    "a": "Asgari ücret net hesaplama",
+    "b": "Brütten nete maaş",
+    "c": "Netten brüte maaş",
+    "d": "Kira artış oranı",
+    "e": "Emlakçı komisyonu + KDV",
+    "f": "Tapu harcı hesaplama",
+    "g": "Kurye kazanç hesaplama",
+    "h": "Emekli maaş zammı hesaplama",
+    "i": "Bayram ikramiyesi"
+  },
+  "tools": {
+    "maas": {
+      "name": "Maaş ve Asgari Ücret Hesaplama",
+      "desc": "Eline geçen net maaş, SGK ve vergi kesintileri, netten brüte ve işveren maliyeti."
+    },
+    "kira": {
+      "name": "Kira Artış Hesaplama",
+      "desc": "TÜFE 12 aylık ortalamasına göre yasal kira artış oranı ve yeni kira."
+    },
+    "ev": {
+      "name": "Ev Alım-Satım Masrafı ve Emlakçı Komisyonu",
+      "desc": "Tapu harcı, döner sermaye, emlakçı hizmet bedeli ve KDV'si."
+    },
+    "kurye": {
+      "name": "Kurye Kazanç Hesaplama",
+      "desc": "Paket ve km ücretinden yakıt, komisyon, stopaj ve Bağ-Kur düşülünce cebine kalan net kazanç."
+    },
+    "emekli": {
+      "name": "Emekli Maaş Zammı Hesaplama",
+      "desc": "SSK, Bağ-Kur ve memur emeklisi için zam oranı, yeni aylık ve bayram ikramiyesi."
+    }
+  },
+  "footer": {
+    "rights": "Bilgilendirme amaçlıdır.",
+    "updated": "Son derleme"
+  }
+}

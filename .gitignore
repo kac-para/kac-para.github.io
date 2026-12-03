@@ -1,0 +1,7 @@
+# Üretilen site (GitHub her seferinde yeniden üretir)
+dist/
+__pycache__/
+*.pyc
+# Yerel ayarlar
+.claude/
+.env
