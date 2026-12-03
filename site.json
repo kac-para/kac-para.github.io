@@ -1,4 +1,4 @@
-﻿{
+{
   "_aciklama": "Site ayarları. base_url'i alan adınızı aldığınızda değiştirin (GitHub'da SITE_BASE_URL kullanılır). default_year = sayfalar açıldığında seçili gelen yıl; o yılın oranları henüz yoksa en son hazır yıl seçilir. 'pages' listesindeki her sayfa sitemap.xml'e eklenir.",
   "base_url": "https://kacpara.online",
   "lang": "tr",
