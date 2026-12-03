@@ -273,6 +273,12 @@ class RetireeTests(unittest.TestCase):
         text = "Temmuz-kasım aylarını kapsayan 5 aylık dönemde SSK ve Bağ-Kur emeklisinin zam oranı yüzde 12,10 oldu."
         self.assertEqual(exr("Emekli zammı", text, 2027, datetime.date(2026, 12, 3)), [])
 
+    def test_ara_donem_yaziyla_alinmaz(self):
+        # Gerçek CNN Türk cümlesi (3 Aralık 2026): "beş aylık" yazıyla
+        text = ("Kasım ayında aylık enflasyonun yüzde 1,11 olarak gerçekleşmesiyle SSK ve Bağ-Kur "
+                "emeklilerinin beş aylık zam oranı yüzde 9,49'a yükseldi.")
+        self.assertEqual(exr("Emekli zammı", text, 2027, datetime.date(2026, 12, 3)), [])
+
     def test_bayram_ikramiyesi(self):
         got = exr("Bayram ikramiyesi", "2027 bayram ikramiyesi 5.000 TL olarak belirlendi.", 2027, datetime.date(2027, 3, 1))
         self.assertEqual(got, [("value", 5000, None)])

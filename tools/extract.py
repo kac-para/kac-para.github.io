@@ -152,7 +152,9 @@ RULES = [
         name="Emekli zammı", section="retiree", kind="percent", topic=["emekli"],
         require_any=["zam", "artış"], clause_topic=["zam", "artış"], choose=choose_retiree,
         # Ara dönem rakamları (ör. "5 aylık zam oranı") kesin zam değildir
-        reject_extra=["1 aylık", "2 aylık", "3 aylık", "4 aylık", "5 aylık", "şu ana kadar", "birikim", "kesinleşecek"],
+        reject_extra=["1 aylık", "2 aylık", "3 aylık", "4 aylık", "5 aylık",
+                      "bir aylık", "iki aylık", "üç aylık", "dört aylık", "beş aylık",
+                      "şu ana kadar", "birikim", "kesinleşecek"],
         params={
             "ssk_jan": "ssk_bagkur_increase_rate_jan", "ssk_jul": "ssk_bagkur_increase_rate_jul",
             "civil_jan": "civil_servant_retiree_increase_rate_jan", "civil_jul": "civil_servant_retiree_increase_rate_jul",

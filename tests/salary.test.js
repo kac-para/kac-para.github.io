@@ -98,9 +98,9 @@ export default function register(test, ctx) {
     assertEqual(errors.length, 0, errors.join(' | '));
   });
 
-  test('GOLDEN (gerçek dosya): 2026 değerleri doğrulandıysa 33.030 → 28.075,50', () => {
+  test('GOLDEN (gerçek dosya): 2026 değerleriyle 33.030 → 28.075,50', () => {
     const s = getSection(ctx.realData, '2026', 'salary');
-    const pending = REQUIRED_EMPLOYEE.filter((k) => s.unverified.includes(k));
+    const pending = REQUIRED_EMPLOYEE.filter((k) => s.unverified.includes(k) && !s.announced.includes(k));
     if (pending.length) skip('2026 maaş parametreleri henüz doğrulanmadı: ' + pending.join(', '));
     const r = calculateSalaryYear(s.values, { basis: 'gross', amounts: GOLDEN_2026.gross });
     for (const m of r.months) assertClose(m.net, GOLDEN_2026.net, 0.001, `Ay ${m.month}:`);

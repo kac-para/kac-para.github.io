@@ -19,191 +19,608 @@
         "minimum_wage_gross_monthly": {
           "value": 33030,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Kullanıcının verdiği golden test değeri. Resmî kaynak bağlantısı eklenip doğrulanmalı."
+          "source_url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "2026 brüt asgari ücret. SGK 2026/2 genelgesindeki tutarlarla tutarlı.",
+          "sources": [
+            {
+              "name": "SGK 2026/2 Genelgesi (İSMMMO kopyası)",
+              "url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf"
+            },
+            {
+              "name": "Alomaliye: 2026 prime esas kazanç",
+              "url": "https://www.alomaliye.com/2026/01/14/sgk-prime-esas-kazanc-miktarlari/"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "minimum_wage_net_monthly": {
           "value": 28075.5,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Kullanıcının verdiği golden test değeri. Kaynak bağlantısı eklenmeli."
+          "source_url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "2026 net asgari ücret (brüt − %14 SGK − %1 işsizlik; vergi istisnalı).",
+          "sources": [
+            {
+              "name": "SGK 2026/2 Genelgesi (İSMMMO kopyası)",
+              "url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf"
+            },
+            {
+              "name": "Alomaliye: 2026 prime esas kazanç",
+              "url": "https://www.alomaliye.com/2026/01/14/sgk-prime-esas-kazanc-miktarlari/"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "sgk_employee_rate": {
-          "value": null,
+          "value": 0.14,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK işçi payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SGK işçi payı (%9 MYÖ + %5 GSS). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "unemployment_employee_rate": {
-          "value": null,
+          "value": 0.01,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşsizlik sigortası işçi payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "İşsizlik sigortası işçi payı. Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_employer_rate": {
-          "value": null,
+          "value": 0.2175,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK işveren payı oranı (teşvik indirimi uygulanmadan önceki toplam)."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SGK işveren payı: %12 MYÖ (7566 s. Kanunla 2026'da %11'den %12'ye) + %7,5 GSS + %2,25 kısa vadeli. Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "EY Sosyal Güvenlik Sirküleri 2026/1",
+              "url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_employer_incentive_rate": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşverenin SGK payından düşülen teşvik indirimi (puan, oran olarak). Teşvik yoksa 0."
+          "source_url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Hazine teşviki: imalat dışı işyerlerinde 2026'dan itibaren 2 puan (imalatta 5 puan). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "EY Sosyal Güvenlik Sirküleri 2026/1",
+              "url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_ceiling_multiplier": {
-          "value": null,
+          "value": 9,
           "unit": "factor",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK prime esas kazanç üst sınırının brüt asgari ücretin kaç katı olduğu (kanundaki kat sayı). Doldurulunca tavan otomatik hesaplanır."
+          "source_url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "PEK üst sınırı 2026'dan itibaren asgari ücretin 9 katı (önce 7,5). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "SGK 2026/2 Genelgesi (İSMMMO kopyası)",
+              "url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf"
+            },
+            {
+              "name": "Alomaliye: 2026 prime esas kazanç",
+              "url": "https://www.alomaliye.com/2026/01/14/sgk-prime-esas-kazanc-miktarlari/"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "unemployment_employer_rate": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşsizlik sigortası işveren payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "İşsizlik sigortası işveren payı. Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_ceiling_monthly": {
-          "value": null,
+          "value": 297270,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier."
+          "source_url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Aylık PEK üst sınırı = 33.030 x 9. Otomatik: brüt asgari ücret x kat sayı.",
+          "sources": [
+            {
+              "name": "SGK 2026/2 Genelgesi (İSMMMO kopyası)",
+              "url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf"
+            },
+            {
+              "name": "Alomaliye: 2026 prime esas kazanç",
+              "url": "https://www.alomaliye.com/2026/01/14/sgk-prime-esas-kazanc-miktarlari/"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "stamp_tax_rate": {
-          "value": null,
+          "value": 0.00759,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Ücretlerde damga vergisi oranı."
+          "source_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.488.pdf",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Ücretlerde damga vergisi binde 7,59 (488 s. Kanun, (1) sayılı tablo).",
+          "sources": [
+            {
+              "name": "488 sayılı Damga Vergisi Kanunu (mevzuat.gov.tr)",
+              "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.488.pdf"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "income_tax_brackets_wage": {
-          "value": null,
+          "value": [
+            {
+              "up_to": 190000,
+              "rate": 0.15
+            },
+            {
+              "up_to": 400000,
+              "rate": 0.2
+            },
+            {
+              "up_to": 1500000,
+              "rate": 0.27
+            },
+            {
+              "up_to": 5300000,
+              "rate": 0.35
+            },
+            {
+              "up_to": null,
+              "rate": 0.4
+            }
+          ],
           "unit": "brackets",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Ücret gelirleri için gelir vergisi tarifesi. Biçim: [{\"up_to\": <dilim üst sınırı TL>, \"rate\": <oran>}, ..., {\"up_to\": null, \"rate\": <son dilim oranı>}]. Son dilimde up_to null olmalı."
+          "source_url": "https://www.alomaliye.com/2025/12/31/gelir-vergisi-genel-tebligi-seri-no-332-gvk-332/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Ücret gelirleri tarifesi (332 Seri No.lu GV Genel Tebliği, RG 31.12.2025 5. mük.). Kontrol: 1.000.000 TL için 232.500 TL, 5.300.000 TL için 1.697.500 TL ile tutarlı.",
+          "sources": [
+            {
+              "name": "Alomaliye: 332 Seri No.lu GV Genel Tebliği",
+              "url": "https://www.alomaliye.com/2025/12/31/gelir-vergisi-genel-tebligi-seri-no-332-gvk-332/"
+            },
+            {
+              "name": "PwC Vergi Bülteni 2026/02",
+              "url": "https://www.pwc.com.tr/tr/hizmetlerimiz/vergi/bultenler/2026/2026-yili-bazi-gelir-vergisi-rakamlari.html"
+            },
+            {
+              "name": "KPMG: 2026 gelir vergisi dilimleri",
+              "url": "https://kpmgvergi.com/yayinlar/mali-bultenler/vergi/2026-yili-gelir-vergisi-dilimleri-ile-dikkate-alinacak-bazi-had-ve-tutarlar-belirlendi/3351"
+            },
+            {
+              "name": "Forbes Türkiye: 2026 gelir vergisi tarifesi",
+              "url": "https://www.forbes.com.tr/ekonomi/2026-yili-gelir-vergisi-tarifesi-ve-istisna-tutarlari-belirlendi"
+            }
+          ]
         }
       },
       "rent": {
         "cpi_12m_average_change": {
           "value": {
-            "2026-01": null,
-            "2026-02": null,
-            "2026-03": null,
-            "2026-04": null,
-            "2026-05": null,
-            "2026-06": null,
-            "2026-07": null,
-            "2026-08": null,
-            "2026-09": null,
-            "2026-10": null,
+            "2025-12": 0.3488,
+            "2026-01": 0.3398,
+            "2026-02": 0.3339,
+            "2026-03": 0.3282,
+            "2026-04": 0.3243,
+            "2026-05": 0.3224,
+            "2026-06": 0.3203,
+            "2026-07": 0.319,
+            "2026-08": 0.3179,
+            "2026-09": 0.3149,
+            "2026-10": 0.3123,
             "2026-11": null,
             "2026-12": null
           },
           "unit": "rate_by_month",
-          "source_url": null,
+          "source_url": "https://paratic.com/kasim-2026-kira-artis-orani-belli-oldu-yuzde-31-23/",
           "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "TÜFE 12 aylık ortalamalara göre değişim (kira artış üst sınırı), her ay için ondalık oran. Otomatik: haberlerden ayrı ayrı; her ayın kaynağı 'months' içinde.",
-          "months": {}
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Anahtar = TÜFE veri ayı. Ör. 2026-10 (Ekim verisi, 3 Kasım'da açıklanır) Kasım ayında yenilenen kiralara uygulanır. Yeni aylar otomatik eklenir.",
+          "months": {
+            "2025-12": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Evrensel",
+                  "url": "https://www.evrensel.net/haber/5968738/kira-zamminda-yeni-oran-subat-ayinda-uygulanacak-tavan-netlesti"
+                },
+                {
+                  "name": "Capital",
+                  "url": "https://www.capital.com.tr/haberler/tum-haberler/kira-artis-orani-ocak-2026-belli-oldu-iste-ocak-kira-zammi-hesaplama-ornegi"
+                },
+                {
+                  "name": "Hesapkurdu",
+                  "url": "https://www.hesapkurdu.com/konut-kredisi/h/kira-artisi-hesaplama"
+                }
+              ]
+            },
+            "2026-01": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Capital",
+                  "url": "https://www.capital.com.tr/haberler/tum-haberler/2026-subat-kira-artis-orani-aciklandi"
+                },
+                {
+                  "name": "CNBC-e",
+                  "url": "https://www.cnbce.com/gayrimenkul/subat-ayi-kira-artis-orani-belli-oldu-subat-kira-artis-orani-2026-is-yeri-kira-zam-orani-subat-kira-zam-orani-g24234"
+                },
+                {
+                  "name": "Emlakjet",
+                  "url": "https://www.emlakjet.com/blog/subat-2026-kira-artis-orani-belli-oldu"
+                }
+              ]
+            },
+            "2026-02": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Al Ain",
+                  "url": "https://tr.al-ain.com/article/mart-2026-kira-artis-orani-yuzde-33-39-oldu"
+                },
+                {
+                  "name": "CNBC-e",
+                  "url": "https://www.cnbce.com/gayrimenkul/mart-ayi-kira-artis-orani-belli-oldu-mart-kira-artis-orani-2026-mart-kira-zam-orani-2026-mart-kira-artisi-hesaplama-ev-ve-is-yeri-kira-zammi-ne-kadar-oldu-g26037"
+                },
+                {
+                  "name": "Hesapkurdu",
+                  "url": "https://www.hesapkurdu.com/konut-kredisi/h/kira-artisi-hesaplama"
+                }
+              ]
+            },
+            "2026-03": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Hesapkurdu",
+                  "url": "https://www.hesapkurdu.com/konut-kredisi/h/kira-artisi-hesaplama"
+                }
+              ]
+            },
+            "2026-04": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Hesapkurdu",
+                  "url": "https://www.hesapkurdu.com/konut-kredisi/h/kira-artisi-hesaplama"
+                },
+                {
+                  "name": "Allianz",
+                  "url": "https://www.allianz.com.tr/tr_TR/seninle-guzel/kira-artis-orani.html"
+                }
+              ]
+            },
+            "2026-05": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Hesapkurdu",
+                  "url": "https://www.hesapkurdu.com/konut-kredisi/h/kira-artisi-hesaplama"
+                },
+                {
+                  "name": "Allianz",
+                  "url": "https://www.allianz.com.tr/tr_TR/seninle-guzel/kira-artis-orani.html"
+                }
+              ]
+            },
+            "2026-06": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Allianz",
+                  "url": "https://www.allianz.com.tr/tr_TR/seninle-guzel/kira-artis-orani.html"
+                }
+              ]
+            },
+            "2026-07": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Milli Gazete",
+                  "url": "https://www.milligazete.com.tr/kasim-kira-artis-orani-2026-tufe-12-aylik-ortalama-ve-zam-hesaplamasi"
+                },
+                {
+                  "name": "Euronews",
+                  "url": "https://tr.euronews.com/business/2026/09/03/eylul-2026-kira-artis-orani-kiracilar-yeni-orani-bekliyor"
+                }
+              ]
+            },
+            "2026-08": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Euronews",
+                  "url": "https://tr.euronews.com/business/2026/09/03/eylul-2026-kira-artis-orani-kiracilar-yeni-orani-bekliyor"
+                },
+                {
+                  "name": "Dünya",
+                  "url": "https://dunya.com/ekonomi/eylul-ayi-kira-artis-orani-netlesti-haberi-838577"
+                },
+                {
+                  "name": "Halk TV",
+                  "url": "https://halktv.com.tr/ekonomi/son-dakika-eylul-ayi-kira-artis-orani-belli-oldu-1052788h"
+                }
+              ]
+            },
+            "2026-09": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Hürriyet Bigpara",
+                  "url": "https://bigpara.hurriyet.com.tr/haberler/konut-haberleri/ekim-ayi-kira-artis-orani-belli-oldu_ID102258830/"
+                },
+                {
+                  "name": "Gerçek Gündem",
+                  "url": "https://www.gercekgundem.com/ekonomi/milyonlarca-kiraciyi-ilgilendiriyor-ekim-ayi-kira-zam-orani-aciklandi-579896"
+                },
+                {
+                  "name": "CNBC-e",
+                  "url": "https://www.cnbce.com/gayrimenkul/ekim-ayi-kira-zam-orani-belli-oldu-milyonlarca-kiraciyi-ilgilendiriyor-g38705"
+                }
+              ]
+            },
+            "2026-10": {
+              "status": "announced",
+              "last_checked": "2026-12-03",
+              "sources": [
+                {
+                  "name": "Paratic",
+                  "url": "https://paratic.com/kasim-2026-kira-artis-orani-belli-oldu-yuzde-31-23/"
+                },
+                {
+                  "name": "Muhasebenews",
+                  "url": "https://www.muhasebenews.com/?p=171533"
+                },
+                {
+                  "name": "Ekonomist",
+                  "url": "https://www.ekonomist.com.tr/emlak/kasim-2026-kira-artis-orani-belli-oldu-kiralara-ne-kadar-zam-yapilacak--80486"
+                }
+              ]
+            }
+          }
         },
         "residential_rent_increase_cap_rate": {
           "value": null,
           "unit": "rate",
-          "source_url": null,
+          "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
           "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Konut kiraları için ayrı bir yasal üst sınır varsa oranı. Yoksa null bırakıp yine de doğrulayın ve status'u verified yapın."
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Konut için ayrıca %25 sınırı 1 Temmuz 2024'te sona erdi; 2026'da yalnızca TBK 344 (12 aylık TÜFE ortalaması) sınırı geçerli."
         }
       },
       "property": {
         "title_deed_fee_rate_buyer": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Tapu harcı alıcı oranı."
+          "source_url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Tapu harcı alıcı payı binde 20 (492 s. Harçlar Kanunu). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Milliyet: 2026 tapu harcı",
+              "url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059"
+            },
+            {
+              "name": "Türkiye Sigorta: tapu harcı hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/tapu-harci-hesaplama"
+            },
+            {
+              "name": "Av. Kazım Ceylan: tapu harcı",
+              "url": "https://www.kazimceylan.av.tr/tapu-harci-hesaplama"
+            }
+          ]
         },
         "title_deed_fee_rate_seller": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Tapu harcı satıcı oranı."
+          "source_url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Tapu harcı satıcı payı binde 20 (492 s. Harçlar Kanunu). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Milliyet: 2026 tapu harcı",
+              "url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059"
+            },
+            {
+              "name": "Türkiye Sigorta: tapu harcı hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/tapu-harci-hesaplama"
+            },
+            {
+              "name": "Av. Kazım Ceylan: tapu harcı",
+              "url": "https://www.kazimceylan.av.tr/tapu-harci-hesaplama"
+            }
+          ]
         },
         "revolving_fund_fee_amount": {
           "value": null,
           "unit": "TL",
           "source_url": null,
           "effective_date": null,
-          "last_checked": null,
+          "last_checked": "2026-12-03",
           "status": "needs_verification",
-          "note": "Tapu döner sermaye hizmet bedeli (işlem başına, il/ilçeye göre değişebilir; varsayılan tutar)."
+          "note": "Kaynaklar farklı tutarlar veriyor (il/ilçe katsayısına göre değişir). Tutarlar uyuşana kadar hesaplamada 'tapu müdürlüğüne sorun' yazılır."
         },
         "agent_commission_cap_total_rate": {
-          "value": null,
+          "value": 0.04,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Emlakçı hizmet bedelinin satış bedeline göre yasal toplam üst sınırı (KDV hariç)."
+          "source_url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Taşınmaz Ticareti Hakkında Yönetmelik m.20: satış bedelinin KDV hariç %4'ü (alıcı ve satıcı toplamı). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            },
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            }
+          ]
         },
         "agent_commission_buyer_share": {
-          "value": null,
+          "value": 0.5,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Toplam hizmet bedelinin alıcıya düşen payı (örnek biçim: yarı yarıya ise 0.5). Satıcı payı = 1 - bu değer."
+          "source_url": "https://www.harbiyehukuk.com/?p=1002583",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Aksi kararlaştırılmadıkça alıcı ve satıcı eşit öder (%2 + KDV). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            },
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            }
+          ]
         },
         "agent_commission_vat_rate": {
-          "value": null,
+          "value": 0.2,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Emlakçı hizmet bedeline uygulanan KDV oranı."
+          "source_url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Emlakçı hizmet bedeline %20 KDV. Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            },
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            }
+          ]
         }
       },
       "courier": {
@@ -212,27 +629,41 @@
           "unit": "TL",
           "source_url": null,
           "effective_date": null,
-          "last_checked": null,
+          "last_checked": "2026-12-03",
           "status": "needs_verification",
-          "note": "Esnaf muafiyetinden yararlanan kuryeler için yıllık hasılat (kazanç) sınırı."
+          "note": "Esnaf muafiyetinden yararlanan kuryeler için yıllık hasılat (kazanç) sınırı. Kaynaklar çelişiyor (motorlu kuryenin esnaf muafiyeti kapsamı tartışmalı; Kasım 2026'da yeni vergi paketi gündemde). Netleşince eklenecek."
         },
         "esnaf_exemption_withholding_rate": {
           "value": null,
           "unit": "rate",
           "source_url": null,
           "effective_date": null,
-          "last_checked": null,
+          "last_checked": "2026-12-03",
           "status": "needs_verification",
-          "note": "Esnaf muafiyetindeki kuryenin ödemesinden platformun kestiği gelir vergisi stopajı oranı."
+          "note": "Esnaf muafiyetindeki kuryenin ödemesinden platformun kestiği gelir vergisi stopajı oranı. Kaynaklar çelişiyor (motorlu kuryenin esnaf muafiyeti kapsamı tartışmalı; Kasım 2026'da yeni vergi paketi gündemde). Netleşince eklenecek."
         },
         "bagkur_monthly_premium_min": {
-          "value": null,
+          "value": 11808.23,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
+          "source_url": "https://vergimerkezi.com.tr/kurye-vergi-levhasi",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "4/b en düşük prim: 33.030 x %35,75 = 11.808,23 TL (5 puan indirimle 10.156,73 TL). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Vergi Merkezi: kurye ve Bağ-Kur 2026",
+              "url": "https://vergimerkezi.com.tr/kurye-vergi-levhasi"
+            },
+            {
+              "name": "Politikam: 2026 Bağ-Kur primi",
+              "url": "https://www.politikam.com/2026-bag-kur-ve-istege-bagli-sigorta-primi-ne-kadar-oldu-iste-kurusu-kurusuna-yeni-hesaplama-tablosu"
+            },
+            {
+              "name": "Alomaliye: 4/b 5 puan prim indirimi 2026",
+              "url": "https://www.alomaliye.com/2026/08/18/4-b-bag-kur-5-puan-prim-indirimi-2026/"
+            }
+          ]
         },
         "fuel_price_gasoline_istanbul": {
           "value": 72.54,
@@ -281,58 +712,142 @@
       },
       "retiree": {
         "ssk_bagkur_increase_rate_jan": {
-          "value": null,
+          "value": 0.1219,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SSK ve Bağ-Kur emeklilerinin Ocak ayı aylık artış oranı."
+          "source_url": "https://www.haberturk.com/zamli-emekli-maaslari-belli-oldu-2026-ocak-ssk-ve-bag-kur-emekli-maasina-yuzde-kac-zam-geldi-ve-en-dusuk-emekli-maasi-ne-kadar-oldu-3851013",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SSK ve Bağ-Kur emeklileri Ocak 2026 artışı (2025 2. yarı TÜFE). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Habertürk: 2026 Ocak emekli zammı",
+              "url": "https://www.haberturk.com/zamli-emekli-maaslari-belli-oldu-2026-ocak-ssk-ve-bag-kur-emekli-maasina-yuzde-kac-zam-geldi-ve-en-dusuk-emekli-maasi-ne-kadar-oldu-3851013"
+            },
+            {
+              "name": "Posta: Ocak 2026 emekli maaş tablosu",
+              "url": "https://www.posta.com.tr/galeri/emekli-maasi-zammi-net-aylik-tablosu-5-ocak-2026-guncel-yeni-emekli-maas-zammi-ne-kadar-oldu-bu-ay-kac-lira-yatacak-en-dusuk-ssk-2952392"
+            },
+            {
+              "name": "Milliyet Uzmanpara: memur ve emeklinin zammı",
+              "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/memur-ve-emeklinin-yeni-zammi-belli-oldu-7515573"
+            }
+          ]
         },
         "ssk_bagkur_increase_rate_jul": {
-          "value": null,
+          "value": 0.1776,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SSK ve Bağ-Kur emeklilerinin Temmuz ayı aylık artış oranı."
+          "source_url": "https://uzmanpara.milliyet.com.tr/uzmanpara/emekli-maas-zammi-temmuz-2026-belli-oldu-zamli-ssk-bag-kur-ve-emekli-sandigi-maas-tablosu-6-aylik-enflasyon-farkina-gore-emekli-7617787",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SSK ve Bağ-Kur emeklileri Temmuz 2026 artışı (2026 ilk 6 ay TÜFE). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Milliyet Uzmanpara: Temmuz 2026 emekli zammı",
+              "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/emekli-maas-zammi-temmuz-2026-belli-oldu-zamli-ssk-bag-kur-ve-emekli-sandigi-maas-tablosu-6-aylik-enflasyon-farkina-gore-emekli-7617787"
+            },
+            {
+              "name": "Ensonhaber: 2026 Temmuz emekli zammı",
+              "url": "https://www.ensonhaber.com/2026-temmuz-emekli-maasi-zammi-belli-oldu-h1547039"
+            },
+            {
+              "name": "GZT: Temmuz 2026 emekli zammı",
+              "url": "https://www.gzt.com/ekonomi/emekli-zammi-son-dakika-temmuz-2026-emekli-maas-zammi-kac-tl-en-dusuk-emekli-maasi-ne-kadar-oldu-emekli-sandigi-ssk-bag-kur-4a4b-4c-emekli-maas-tablosu-4237963"
+            }
+          ]
         },
         "civil_servant_retiree_increase_rate_jan": {
-          "value": null,
+          "value": 0.186,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Memur emeklilerinin Ocak ayı toplam artış oranı (toplu sözleşme + enflasyon farkı)."
+          "source_url": "https://uzmanpara.milliyet.com.tr/uzmanpara/memur-ve-emeklinin-yeni-zammi-belli-oldu-7515573",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Memur emeklileri Ocak 2026 artışı (toplu sözleşme + enflasyon farkı). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Milliyet Uzmanpara: memur ve emeklinin zammı",
+              "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/memur-ve-emeklinin-yeni-zammi-belli-oldu-7515573"
+            },
+            {
+              "name": "Habertürk: 2026 Ocak emekli zammı",
+              "url": "https://www.haberturk.com/zamli-emekli-maaslari-belli-oldu-2026-ocak-ssk-ve-bag-kur-emekli-maasina-yuzde-kac-zam-geldi-ve-en-dusuk-emekli-maasi-ne-kadar-oldu-3851013"
+            },
+            {
+              "name": "Posta: Ocak 2026 emekli maaş tablosu",
+              "url": "https://www.posta.com.tr/galeri/emekli-maasi-zammi-net-aylik-tablosu-5-ocak-2026-guncel-yeni-emekli-maas-zammi-ne-kadar-oldu-bu-ay-kac-lira-yatacak-en-dusuk-ssk-2952392"
+            }
+          ]
         },
         "civil_servant_retiree_increase_rate_jul": {
-          "value": null,
+          "value": 0.1351,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Memur emeklilerinin Temmuz ayı toplam artış oranı."
+          "source_url": "https://uzmanpara.milliyet.com.tr/uzmanpara/galeri/kesinlesen-memur-maas-zammi-2026-temmuz-yeni-zamli-memur-maas-tablosu-belli-oldu-memur-ve-memur-emeklisi-maas-zam-farklari-ne-zaman-7617557",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Memur emeklileri Temmuz 2026 artışı: %7 toplu sözleşme ve %6,08 enflasyon farkı (1,07 x 1,0608 = 1,1351). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Milliyet Uzmanpara: kesinleşen memur zammı Temmuz 2026",
+              "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/galeri/kesinlesen-memur-maas-zammi-2026-temmuz-yeni-zamli-memur-maas-tablosu-belli-oldu-memur-ve-memur-emeklisi-maas-zam-farklari-ne-zaman-7617557"
+            },
+            {
+              "name": "Yeni Ankara: memur zammı Temmuz 2026",
+              "url": "https://www.yeniankara.com.tr/guncel/emekli-ve-memur-zammi-temmuz-2026-resmen-kesinlesti-174806"
+            },
+            {
+              "name": "Ulusal: memur ve emekli zamları kesinleşti",
+              "url": "https://www.ulusal.com.tr/ekonomi/memur-ve-emekli-maas-zamlari-kesinlesti-zamli-emekli-maaslari-ne-zaman-yatacak-15099651"
+            }
+          ]
         },
         "minimum_pension_monthly": {
-          "value": null,
+          "value": 23552,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Yasal en düşük emekli aylığı tutarı (varsa)."
+          "source_url": "https://www.ntv.com.tr/turkiye/en-dusuk-emekli-ayligi-duzenlemesi-resmi-gazetede-yayimlandi-1735319",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "En düşük emekli aylığı Temmuz 2026'dan itibaren 23.552 TL (Ocak-Haziran 2026: 20.000 TL). Kanun Resmî Gazete'de yayımlandı.",
+          "sources": [
+            {
+              "name": "NTV: En düşük emekli aylığı 23.552 TL (Resmî Gazete)",
+              "url": "https://www.ntv.com.tr/turkiye/en-dusuk-emekli-ayligi-duzenlemesi-resmi-gazetede-yayimlandi-1735319"
+            },
+            {
+              "name": "Bloomberg HT: en düşük emekli aylığı Resmî Gazete'de",
+              "url": "https://www.bloomberght.com/en-dusuk-emekli-ayligina-zam-resmi-gazete-de-yayimlandi-3784313"
+            },
+            {
+              "name": "BirGün: en düşük emekli aylığı 23.552 TL",
+              "url": "https://www.birgun.net/haber/resmi-gazete-de-yayimlandi-en-dusuk-emekli-ayligi-23-bin-552-liraya-cikti-726609"
+            }
+          ]
         },
         "holiday_bonus_amount": {
-          "value": null,
+          "value": 4000,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Bayram ikramiyesi tutarı (her bayram için)."
+          "source_url": "https://www.haberturk.com/emekli-bayram-ikramiyesi-odeme-takvimi-aciklandi-2026-emekli-bayram-ikramiyesi-ne-zaman-yatacak-ssk-bag-kur-kurban-bayrami-ikramiyesi-ne-kadar-3884004",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "2026 Ramazan ve Kurban bayramı ikramiyesi (her biri). Birden fazla bağımsız kaynakla karşılaştırıldı.",
+          "sources": [
+            {
+              "name": "Habertürk: 2026 bayram ikramiyesi",
+              "url": "https://www.haberturk.com/emekli-bayram-ikramiyesi-odeme-takvimi-aciklandi-2026-emekli-bayram-ikramiyesi-ne-zaman-yatacak-ssk-bag-kur-kurban-bayrami-ikramiyesi-ne-kadar-3884004"
+            },
+            {
+              "name": "Sözcü: Kurban Bayramı emekli ikramiyesi",
+              "url": "https://www.sozcu.com.tr/kurban-bayrami-emekli-ikramiyesinde-tum-detaylar-ortaya-cikti-p313084"
+            },
+            {
+              "name": "Milliyet Uzmanpara: bayram ikramiyesi 2026",
+              "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/emekli-bayram-ikramiyesine-zam-var-mi-2026-kurban-bayrami-emekli-ikramiyesi-ne-kadar-ne-zaman-yatacak-7574490"
+            }
+          ]
         }
       }
     },
@@ -357,58 +872,142 @@
           "note": "Net asgari ücret. Brüt ile çapraz kontrol için; otomatik güncellenir."
         },
         "sgk_employee_rate": {
-          "value": null,
+          "value": 0.14,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK işçi payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SGK işçi payı (%9 MYÖ + %5 GSS). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "unemployment_employee_rate": {
-          "value": null,
+          "value": 0.01,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşsizlik sigortası işçi payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "İşsizlik sigortası işçi payı. Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_employer_rate": {
-          "value": null,
+          "value": 0.2175,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK işveren payı oranı (teşvik indirimi uygulanmadan önceki toplam)."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "SGK işveren payı: %12 MYÖ (7566 s. Kanunla 2026'da %11'den %12'ye) + %7,5 GSS + %2,25 kısa vadeli. Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "EY Sosyal Güvenlik Sirküleri 2026/1",
+              "url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_employer_incentive_rate": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşverenin SGK payından düşülen teşvik indirimi. Teşvik yoksa 0."
+          "source_url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Hazine teşviki: imalat dışı işyerlerinde 2026'dan itibaren 2 puan (imalatta 5 puan). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "EY Sosyal Güvenlik Sirküleri 2026/1",
+              "url": "https://www.ey.com/tr_tr/services/tax/sosyal-guvenlikte-gundem/sirkuler/2026/sirkuler-no-1"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_ceiling_multiplier": {
-          "value": null,
+          "value": 9,
           "unit": "factor",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK prime esas kazanç üst sınırının brüt asgari ücretin kaç katı olduğu (kanundaki kat sayı). Doldurulunca tavan otomatik hesaplanır."
+          "source_url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "PEK üst sınırı 2026'dan itibaren asgari ücretin 9 katı (önce 7,5). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "SGK 2026/2 Genelgesi (İSMMMO kopyası)",
+              "url": "https://www.ismmmo.org.tr/dosya/5846/Mevzuat-Dosya/09012026-2026-2-prime-esas-kazanclar.pdf"
+            },
+            {
+              "name": "Alomaliye: 2026 prime esas kazanç",
+              "url": "https://www.alomaliye.com/2026/01/14/sgk-prime-esas-kazanc-miktarlari/"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "unemployment_employer_rate": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İşsizlik sigortası işveren payı oranı."
+          "source_url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "İşsizlik sigortası işveren payı. Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            },
+            {
+              "name": "KPMG: SGK prim oranları",
+              "url": "https://kpmgvergi.com/pratik-bilgiler/4/2"
+            },
+            {
+              "name": "Alomaliye: 2025-2026 SGK prim oranları tablosu",
+              "url": "https://www.alomaliye.com/2025/12/21/2025-2026-isveren-tesvik-ve-sgk-prim-oranlari-karsilastirma-tablosu/"
+            }
+          ]
         },
         "sgk_ceiling_monthly": {
           "value": null,
@@ -420,13 +1019,23 @@
           "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier."
         },
         "stamp_tax_rate": {
-          "value": null,
+          "value": 0.00759,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Ücretlerde damga vergisi oranı."
+          "source_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.488.pdf",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Ücretlerde damga vergisi binde 7,59 (488 s. Kanun, (1) sayılı tablo). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "488 sayılı Damga Vergisi Kanunu (mevzuat.gov.tr)",
+              "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.488.pdf"
+            },
+            {
+              "name": "Alomaliye: SGK Primleri Rehberi 2026",
+              "url": "https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/"
+            }
+          ]
         },
         "income_tax_brackets_wage": {
           "value": null,
@@ -465,31 +1074,59 @@
         "residential_rent_increase_cap_rate": {
           "value": null,
           "unit": "rate",
-          "source_url": null,
+          "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
           "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Konut kiraları için ayrı bir yasal üst sınır varsa oranı; yoksa null."
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Konut için ayrıca %25 sınırı 1 Temmuz 2024'te sona erdi; 2026'da yalnızca TBK 344 (12 aylık TÜFE ortalaması) sınırı geçerli."
         }
       },
       "property": {
         "title_deed_fee_rate_buyer": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Tapu harcı alıcı oranı."
+          "source_url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Tapu harcı alıcı payı binde 20 (492 s. Harçlar Kanunu). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Milliyet: 2026 tapu harcı",
+              "url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059"
+            },
+            {
+              "name": "Türkiye Sigorta: tapu harcı hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/tapu-harci-hesaplama"
+            },
+            {
+              "name": "Av. Kazım Ceylan: tapu harcı",
+              "url": "https://www.kazimceylan.av.tr/tapu-harci-hesaplama"
+            }
+          ]
         },
         "title_deed_fee_rate_seller": {
-          "value": null,
+          "value": 0.02,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Tapu harcı satıcı oranı."
+          "source_url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Tapu harcı satıcı payı binde 20 (492 s. Harçlar Kanunu). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Milliyet: 2026 tapu harcı",
+              "url": "https://www.milliyet.com.tr/emlak/tapu-devir-ucreti-nedir-2026-tapu-harci-masrafi-ne-kadar-oldu-6515059"
+            },
+            {
+              "name": "Türkiye Sigorta: tapu harcı hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/tapu-harci-hesaplama"
+            },
+            {
+              "name": "Av. Kazım Ceylan: tapu harcı",
+              "url": "https://www.kazimceylan.av.tr/tapu-harci-hesaplama"
+            }
+          ]
         },
         "revolving_fund_fee_amount": {
           "value": null,
@@ -501,31 +1138,73 @@
           "note": "Tapu döner sermaye hizmet bedeli (2027, yeniden değerleme sonrası)."
         },
         "agent_commission_cap_total_rate": {
-          "value": null,
+          "value": 0.04,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Emlakçı hizmet bedeli yasal toplam üst sınırı (KDV hariç)."
+          "source_url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Taşınmaz Ticareti Hakkında Yönetmelik m.20: satış bedelinin KDV hariç %4'ü (alıcı ve satıcı toplamı). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            },
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            }
+          ]
         },
         "agent_commission_buyer_share": {
-          "value": null,
+          "value": 0.5,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Toplam hizmet bedelinin alıcıya düşen payı. Satıcı payı = 1 - bu değer."
+          "source_url": "https://www.harbiyehukuk.com/?p=1002583",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Aksi kararlaştırılmadıkça alıcı ve satıcı eşit öder (%2 + KDV). Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            },
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            }
+          ]
         },
         "agent_commission_vat_rate": {
-          "value": null,
+          "value": 0.2,
           "unit": "rate",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Emlakçı hizmet bedeline uygulanan KDV oranı."
+          "source_url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-03",
+          "status": "announced",
+          "note": "Emlakçı hizmet bedeline %20 KDV. Kanuni oran; 2026'dan devam ediyor. Resmî Gazete'de değişiklik çıkarsa bildirim açılır.",
+          "sources": [
+            {
+              "name": "Türkiye Sigorta: emlakçı komisyonu hesaplama",
+              "url": "https://www.turkiyesigorta.com.tr/hesaplama-araclari/emlakci-komisyonu-hesaplama"
+            },
+            {
+              "name": "Harbiye Hukuk: emlakçı komisyonu yasal tavan",
+              "url": "https://www.harbiyehukuk.com/?p=1002583"
+            },
+            {
+              "name": "CNN Türk: Emlak komisyonlarına yüzde 4 sınırı",
+              "url": "https://www.cnnturk.com/ekonomi/turkiye/emlak-komisyonlarina-yuzde-4-siniri-800389"
+            }
+          ]
         }
       },
       "courier": {
