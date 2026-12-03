@@ -159,6 +159,17 @@ def build():
     data = load_json(ROOT / "data" / "parameters.json")
     default_year = str(site.get("default_year", today[:4]))
     ga_id = os.environ.get("GA_ID") or site.get("ga_id", "")
+    adsense = site.get("adsense_client", "")
+    adsense_head = ""
+    if adsense:
+        a = html.escape(adsense)
+        # Çerez izni yoksa kişiselleştirilmemiş reklam istenir; izin verilince kişiselleştirilmiş reklam açılır.
+        adsense_head = (
+            f'<meta name="google-adsense-account" content="{a}">\n'
+            "<script>(function(){var c=null;try{c=localStorage.getItem('consent')}catch(e){}"
+            "if(c!=='granted'){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}})();</script>\n"
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={a}" crossorigin="anonymous"></script>'
+        )
     lastmods = {}
 
     for page in site["pages"]:
@@ -194,6 +205,7 @@ def build():
             "i18n_json": json_for_html(i18n),
             "default_year": default_year,
             "ga_id": html.escape(ga_id),
+            "adsense_head": adsense_head,
             "lang": lang,
             "page_title": html.escape(T[page["title_key"]]),
             "page_description": html.escape(T[page["description_key"]]),
@@ -215,6 +227,9 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n",
         encoding="utf-8",
     )
+    if adsense:
+        (DIST / "ads.txt").write_text(
+            f"google.com, {adsense.replace('ca-pub-', 'pub-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     return len(site["pages"])
 

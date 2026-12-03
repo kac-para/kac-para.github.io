@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+<section class="hero hero-tool">
+  <div class="container">
+    <nav class="crumbs" aria-label="{{t:nav.crumbs}}"><a href="{{base}}/">{{t:nav.home}}</a> › <span>{{t:privacy.h1}}</span></nav>
+    <h1>{{t:privacy.h1}}</h1>
+    <p class="lead">{{t:privacy.lead}}</p>
+  </div>
+</section>
+<section class="container prose">
+  <h2>{{t:privacy.data_h}}</h2>
+  <p>{{t:privacy.data_p}}</p>
+  <h2>{{t:privacy.cookies_h}}</h2>
+  <p>{{t:privacy.cookies_p}}</p>
+  <h2>{{t:privacy.ads_h}}</h2>
+  <p>{{t:privacy.ads_p}} <a href="https://policies.google.com/technologies/ads?hl=tr" rel="nofollow noopener" target="_blank">{{t:privacy.ads_link}}</a></p>
+  <h2>{{t:privacy.analytics_h}}</h2>
+  <p>{{t:privacy.analytics_p}}</p>
+  <h2>{{t:privacy.choice_h}}</h2>
+  <p>{{t:privacy.choice_p}}</p>
+  <h2>{{t:privacy.links_h}}</h2>
+  <p>{{t:privacy.links_p}}</p>
+  <p class="muted">{{t:footer.updated}}: {{build_date}}</p>
+</section>
+</main>
+{{> footer}}
+</body>
+</html>

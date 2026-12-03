@@ -105,7 +105,10 @@
     "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir."
   },
   "chips": {
-    "a": "Asgari ücret net hesaplama", "y1": "{yil} asgari ücret", "y2": "Ocak {yil} emekli zammı", "y3": "{yil} kira artış oranları",
+    "a": "Asgari ücret net hesaplama",
+    "y1": "{yil} asgari ücret",
+    "y2": "Ocak {yil} emekli zammı",
+    "y3": "{yil} kira artış oranları",
     "b": "Brütten nete maaş",
     "c": "Netten brüte maaş",
     "d": "Kira artış oranı",
@@ -176,11 +179,26 @@
       "Netten brüte hesapta, istenen net tutarı kuruşu kuruşuna veren brüt maaş her ay ayrı ayrı aranır."
     ],
     "faq": [
-      {"q": "Asgari ücretli eline net ne kadar alır?", "a": "Asgari ücretli için gelir vergisi ve damga vergisi istisnası uygulandığından brüt asgari ücretten yalnızca SGK primi (yüzde 14) ve işsizlik sigortası (yüzde 1) kesilir. Güncel net tutar yukarıdaki hesaplayıcıda ve oranlar tablosunda yazar."},
-      {"q": "Neden yılın son aylarında net maaşım düşüyor?", "a": "Gelir vergisi kümülatif hesaplanır. Yıl içinde biriken matrahınız bir sonraki vergi dilimine geçtiğinde o aydan itibaren daha yüksek oranda vergi ödersiniz ve net maaş azalır."},
-      {"q": "Brütten nete ve netten brüte hesap arasındaki fark nedir?", "a": "Brütten nete hesapta sözleşmedeki brüt maaşınızdan kesintileri düşeriz. Netten brüte hesapta ise elinize her ay aynı net tutarın geçmesi için işverenin ödemesi gereken brüt maaşı buluruz."},
-      {"q": "İşveren maliyeti nedir?", "a": "İşverenin bir çalışan için ödediği toplam tutardır: brüt maaş, SGK işveren payı ve işsizlik sigortası işveren payı. Hazine teşvikinden yararlanan işverenin SGK payı birkaç puan düşer."},
-      {"q": "SGK tavanı ne demek?", "a": "SGK primi, brüt maaşın belli bir üst sınıra kadar olan kısmından kesilir. Bu sınır brüt asgari ücretin kanunda yazan katı kadardır; tavanın üstündeki maaşlarda prim artmaz."}
+      {
+        "q": "Asgari ücretli eline net ne kadar alır?",
+        "a": "Asgari ücretli için gelir vergisi ve damga vergisi istisnası uygulandığından brüt asgari ücretten yalnızca SGK primi (yüzde 14) ve işsizlik sigortası (yüzde 1) kesilir. Güncel net tutar yukarıdaki hesaplayıcıda ve oranlar tablosunda yazar."
+      },
+      {
+        "q": "Neden yılın son aylarında net maaşım düşüyor?",
+        "a": "Gelir vergisi kümülatif hesaplanır. Yıl içinde biriken matrahınız bir sonraki vergi dilimine geçtiğinde o aydan itibaren daha yüksek oranda vergi ödersiniz ve net maaş azalır."
+      },
+      {
+        "q": "Brütten nete ve netten brüte hesap arasındaki fark nedir?",
+        "a": "Brütten nete hesapta sözleşmedeki brüt maaşınızdan kesintileri düşeriz. Netten brüte hesapta ise elinize her ay aynı net tutarın geçmesi için işverenin ödemesi gereken brüt maaşı buluruz."
+      },
+      {
+        "q": "İşveren maliyeti nedir?",
+        "a": "İşverenin bir çalışan için ödediği toplam tutardır: brüt maaş, SGK işveren payı ve işsizlik sigortası işveren payı. Hazine teşvikinden yararlanan işverenin SGK payı birkaç puan düşer."
+      },
+      {
+        "q": "SGK tavanı ne demek?",
+        "a": "SGK primi, brüt maaşın belli bir üst sınıra kadar olan kısmından kesilir. Bu sınır brüt asgari ücretin kanunda yazan katı kadardır; tavanın üstündeki maaşlarda prim artmaz."
+      }
     ]
   },
   "kira": {
@@ -214,10 +232,22 @@
       "Beş yılı dolduran sözleşmelerde hâkim kararıyla kira bedeli emsal kiralara göre yeniden belirlenebilir; bu hesap o durumu kapsamaz."
     ],
     "faq": [
-      {"q": "Kira artış oranı ne zaman açıklanır?", "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için üst sınır olur. Bu sayfa açıklandığı gün otomatik güncellenir."},
-      {"q": "Kira artışında yüzde 25 sınırı devam ediyor mu?", "a": "Hayır. Konut kiralarında uygulanan geçici yüzde 25 sınırı 1 Temmuz 2024'te sona erdi. Artık konut ve iş yerlerinde TÜFE 12 aylık ortalaması geçerlidir."},
-      {"q": "Yıllık enflasyon ile kira artış oranı aynı mı?", "a": "Hayır. Kira artışında yıllık enflasyon değil, son 12 ayın endeks ortalamalarına göre değişim (12 aylık ortalama) kullanılır. Bu iki oran farklı çıkabilir."},
-      {"q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?", "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."}
+      {
+        "q": "Kira artış oranı ne zaman açıklanır?",
+        "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için üst sınır olur. Bu sayfa açıklandığı gün otomatik güncellenir."
+      },
+      {
+        "q": "Kira artışında yüzde 25 sınırı devam ediyor mu?",
+        "a": "Hayır. Konut kiralarında uygulanan geçici yüzde 25 sınırı 1 Temmuz 2024'te sona erdi. Artık konut ve iş yerlerinde TÜFE 12 aylık ortalaması geçerlidir."
+      },
+      {
+        "q": "Yıllık enflasyon ile kira artış oranı aynı mı?",
+        "a": "Hayır. Kira artışında yıllık enflasyon değil, son 12 ayın endeks ortalamalarına göre değişim (12 aylık ortalama) kullanılır. Bu iki oran farklı çıkabilir."
+      },
+      {
+        "q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?",
+        "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."
+      }
     ]
   },
   "ev": {
@@ -255,10 +285,22 @@
       "Satıcının eline geçen = satış bedeli − satıcının tapu harcı − satıcının hizmet bedeli ve KDV'si."
     ],
     "faq": [
-      {"q": "Tapu harcını kim öder?", "a": "Kanuna göre tapu harcı alıcı ve satıcıdan ayrı ayrı alınır. Taraflar kendi aralarında harcın tamamını birinin ödemesi konusunda anlaşabilir; bu hesaplayıcı yasal paylaşımı gösterir."},
-      {"q": "Emlakçı komisyonu en fazla ne kadar olabilir?", "a": "Satışta emlakçı hizmet bedeli, satış bedelinin KDV hariç yüzde 4'ünü geçemez ve aksi kararlaştırılmadıkça alıcı ile satıcı yarı yarıya öder; buna ayrıca KDV eklenir. Güncel oran sayfadaki tabloda kaynağıyla yazar."},
-      {"q": "Emlakçı hizmet bedeline KDV eklenir mi?", "a": "Evet. Hizmet bedeli KDV'ye tabidir; KDV, her tarafın ödediği hizmet bedeli üzerinden ayrıca hesaplanır."},
-      {"q": "Döner sermaye ücreti nedir?", "a": "Tapu müdürlüğünün işlem başına aldığı hizmet bedelidir. Her yıl yeniden belirlenir ve ilçe katsayısına göre değişir; kesin tutarı e-Devlet'teki tapu randevu ekranında görebilirsiniz."}
+      {
+        "q": "Tapu harcını kim öder?",
+        "a": "Kanuna göre tapu harcı alıcı ve satıcıdan ayrı ayrı alınır. Taraflar kendi aralarında harcın tamamını birinin ödemesi konusunda anlaşabilir; bu hesaplayıcı yasal paylaşımı gösterir."
+      },
+      {
+        "q": "Emlakçı komisyonu en fazla ne kadar olabilir?",
+        "a": "Satışta emlakçı hizmet bedeli, satış bedelinin KDV hariç yüzde 4'ünü geçemez ve aksi kararlaştırılmadıkça alıcı ile satıcı yarı yarıya öder; buna ayrıca KDV eklenir. Güncel oran sayfadaki tabloda kaynağıyla yazar."
+      },
+      {
+        "q": "Emlakçı hizmet bedeline KDV eklenir mi?",
+        "a": "Evet. Hizmet bedeli KDV'ye tabidir; KDV, her tarafın ödediği hizmet bedeli üzerinden ayrıca hesaplanır."
+      },
+      {
+        "q": "Döner sermaye ücreti nedir?",
+        "a": "Tapu müdürlüğünün işlem başına aldığı hizmet bedelidir. Her yıl yeniden belirlenir ve ilçe katsayısına göre değişir; kesin tutarı e-Devlet'teki tapu randevu ekranında görebilirsiniz."
+      }
     ]
   },
   "kurye": {
@@ -306,9 +348,18 @@
       "Net = brüt − kesinti − vergi − yakıt − bakım ve diğer giderler − Bağ-Kur primi."
     ],
     "faq": [
-      {"q": "Moto kurye Bağ-Kur primi ne kadar?", "a": "Kendi adına çalışan kurye Bağ-Kur (4/b) sigortalısıdır ve en az asgari ücret üzerinden prim öder. Güncel en düşük prim tutarı sayfadaki oranlar tablosunda kaynağıyla yazar; primi zamanında ödeyenler 5 puanlık indirimden yararlanabilir."},
-      {"q": "Kurye kazancından vergi kesilir mi?", "a": "Çalışma şekline göre değişir: esnaf muafiyeti, basit usul veya şahıs şirketi (gerçek usul) için kurallar farklıdır. Size uygulanan oranı muhasebecinizden öğrenip forma yazabilirsiniz."},
-      {"q": "Paket başı gerçek kazancım neden düşük çıkıyor?", "a": "Paket ücretinden yakıt, bakım, telefon ve Bağ-Kur gibi giderler düşülünce paket başına kalan net tutar, ilan edilen ücretten belirgin şekilde düşük olabilir. Bu araç tam olarak bu farkı gösterir."}
+      {
+        "q": "Moto kurye Bağ-Kur primi ne kadar?",
+        "a": "Kendi adına çalışan kurye Bağ-Kur (4/b) sigortalısıdır ve en az asgari ücret üzerinden prim öder. Güncel en düşük prim tutarı sayfadaki oranlar tablosunda kaynağıyla yazar; primi zamanında ödeyenler 5 puanlık indirimden yararlanabilir."
+      },
+      {
+        "q": "Kurye kazancından vergi kesilir mi?",
+        "a": "Çalışma şekline göre değişir: esnaf muafiyeti, basit usul veya şahıs şirketi (gerçek usul) için kurallar farklıdır. Size uygulanan oranı muhasebecinizden öğrenip forma yazabilirsiniz."
+      },
+      {
+        "q": "Paket başı gerçek kazancım neden düşük çıkıyor?",
+        "a": "Paket ücretinden yakıt, bakım, telefon ve Bağ-Kur gibi giderler düşülünce paket başına kalan net tutar, ilan edilen ücretten belirgin şekilde düşük olabilir. Bu araç tam olarak bu farkı gösterir."
+      }
     ]
   },
   "emekli": {
@@ -340,10 +391,22 @@
       "Bayram ikramiyesi Ramazan ve Kurban bayramlarında ayrı ayrı ödenir; dul ve yetimler bağlanma oranlarına göre alır."
     ],
     "faq": [
-      {"q": "Emekli zammı ne zaman belli olur?", "a": "Ocak zammı Aralık enflasyonunun açıklandığı 3 Ocak'ta, Temmuz zammı Haziran enflasyonunun açıklandığı 3 Temmuz'da kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahminleri kullanmaz."},
-      {"q": "En düşük emekli aylığı ne kadar?", "a": "En düşük emekli aylığı kanunla belirlenir. Güncel tutar, yürürlük tarihi ve kaynağı sayfadaki oranlar tablosunda yazar."},
-      {"q": "Memur emeklisinin zammı neden farklı?", "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve enflasyon farkını alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."},
-      {"q": "Bayram ikramiyesi ne kadar?", "a": "Güncel bayram ikramiyesi tutarı oranlar tablosunda kaynağıyla yazar. Ramazan ve Kurban bayramından önce ayrı ayrı ödenir."}
+      {
+        "q": "Emekli zammı ne zaman belli olur?",
+        "a": "Ocak zammı Aralık enflasyonunun açıklandığı 3 Ocak'ta, Temmuz zammı Haziran enflasyonunun açıklandığı 3 Temmuz'da kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahminleri kullanmaz."
+      },
+      {
+        "q": "En düşük emekli aylığı ne kadar?",
+        "a": "En düşük emekli aylığı kanunla belirlenir. Güncel tutar, yürürlük tarihi ve kaynağı sayfadaki oranlar tablosunda yazar."
+      },
+      {
+        "q": "Memur emeklisinin zammı neden farklı?",
+        "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve enflasyon farkını alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."
+      },
+      {
+        "q": "Bayram ikramiyesi ne kadar?",
+        "a": "Güncel bayram ikramiyesi tutarı oranlar tablosunda kaynağıyla yazar. Ramazan ve Kurban bayramından önce ayrı ayrı ödenir."
+      }
     ]
   },
   "guide": {
@@ -372,11 +435,26 @@
       "r_cost": "İşverene toplam maliyet (hazine teşvikiyle)",
       "cta": "Kendi maaşının netini / brütünü hesapla",
       "faq": [
-        {"q": "{yil} asgari ücret ne zaman açıklanacak?", "a": "Asgari ücret genellikle Aralık ayında, Asgari Ücret Tespit Komisyonu'nun toplantılarından sonra açıklanır ve 1 Ocak'tan itibaren geçerli olur. Açıklandığı gün bu sayfa otomatik güncellenir."},
-        {"q": "Asgari ücretten hangi kesintiler yapılır?", "a": "Brüt asgari ücretten SGK primi ve işsizlik sigortası işçi payı kesilir. Asgari ücret gelir vergisi ve damga vergisinden istisnadır. Güncel oranlar yukarıdaki tabloda kaynaklarıyla yazar."},
-        {"q": "Net asgari ücret ile brüt asgari ücret arasındaki fark nedir?", "a": "Brüt asgari ücret, kesintilerden önceki tutardır. Net asgari ücret ise SGK primi ve işsizlik sigortası düşüldükten sonra çalışanın hesabına yatan tutardır."},
-        {"q": "Asgari ücretin işverene maliyeti ne kadar?", "a": "İşveren brüt ücrete ek olarak SGK işveren payı ve işsizlik sigortası işveren payı öder. Hazine teşvikinden yararlanan işverenin SGK payı birkaç puan düşer. Tablodaki maliyet teşvikli tutardır."},
-        {"q": "Bu sayfadaki rakamlar tahmin mi?", "a": "Hayır. Bu sitede beklenti veya tahmin rakamı yayınlanmaz. Yalnızca resmî olarak açıklanmış ve birden fazla bağımsız kaynakla teyit edilmiş tutarlar gösterilir."}
+        {
+          "q": "{yil} asgari ücret ne zaman açıklanacak?",
+          "a": "Asgari ücret genellikle Aralık ayında, Asgari Ücret Tespit Komisyonu'nun toplantılarından sonra açıklanır ve 1 Ocak'tan itibaren geçerli olur. Açıklandığı gün bu sayfa otomatik güncellenir."
+        },
+        {
+          "q": "Asgari ücretten hangi kesintiler yapılır?",
+          "a": "Brüt asgari ücretten SGK primi ve işsizlik sigortası işçi payı kesilir. Asgari ücret gelir vergisi ve damga vergisinden istisnadır. Güncel oranlar yukarıdaki tabloda kaynaklarıyla yazar."
+        },
+        {
+          "q": "Net asgari ücret ile brüt asgari ücret arasındaki fark nedir?",
+          "a": "Brüt asgari ücret, kesintilerden önceki tutardır. Net asgari ücret ise SGK primi ve işsizlik sigortası düşüldükten sonra çalışanın hesabına yatan tutardır."
+        },
+        {
+          "q": "Asgari ücretin işverene maliyeti ne kadar?",
+          "a": "İşveren brüt ücrete ek olarak SGK işveren payı ve işsizlik sigortası işveren payı öder. Hazine teşvikinden yararlanan işverenin SGK payı birkaç puan düşer. Tablodaki maliyet teşvikli tutardır."
+        },
+        {
+          "q": "Bu sayfadaki rakamlar tahmin mi?",
+          "a": "Hayır. Bu sitede beklenti veya tahmin rakamı yayınlanmaz. Yalnızca resmî olarak açıklanmış ve birden fazla bağımsız kaynakla teyit edilmiş tutarlar gösterilir."
+        }
       ]
     },
     "emekli": {
@@ -391,10 +469,22 @@
       "example": "{period} döneminde SSK ve Bağ-Kur emeklisinin aylığına {rate} zam yapıldı: 20.000 TL alan bir emeklinin yeni aylığı {new} oldu.",
       "cta": "Kendi emekli aylığını hesapla",
       "faq": [
-        {"q": "Ocak {yil} emekli zammı ne zaman belli olacak?", "a": "Ocak zammı, TÜİK'in Aralık enflasyonunu açıkladığı 3 Ocak {yil} tarihinde kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahmin kullanmaz."},
-        {"q": "SSK ve Bağ-Kur emeklisinin zammı nasıl hesaplanır?", "a": "SSK ve Bağ-Kur emeklilerinin aylıkları, son altı aylık enflasyon (TÜFE) oranında artırılır. Ocak zammı Temmuz–Aralık, Temmuz zammı Ocak–Haziran enflasyonuna göre belirlenir."},
-        {"q": "Memur emeklisinin zammı neden farklı?", "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve altı aylık enflasyon farkını birlikte alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."},
-        {"q": "En düşük emekli aylığı ne kadar?", "a": "En düşük emekli aylığı kanunla belirlenir. Güncel tutar yukarıdaki tabloda kaynağıyla yazar; yeni bir düzenleme Resmî Gazete'de yayımlandığında otomatik güncellenir."}
+        {
+          "q": "Ocak {yil} emekli zammı ne zaman belli olacak?",
+          "a": "Ocak zammı, TÜİK'in Aralık enflasyonunu açıkladığı 3 Ocak {yil} tarihinde kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahmin kullanmaz."
+        },
+        {
+          "q": "SSK ve Bağ-Kur emeklisinin zammı nasıl hesaplanır?",
+          "a": "SSK ve Bağ-Kur emeklilerinin aylıkları, son altı aylık enflasyon (TÜFE) oranında artırılır. Ocak zammı Temmuz–Aralık, Temmuz zammı Ocak–Haziran enflasyonuna göre belirlenir."
+        },
+        {
+          "q": "Memur emeklisinin zammı neden farklı?",
+          "a": "Memur emeklileri, memur maaşlarındaki toplu sözleşme artışını ve altı aylık enflasyon farkını birlikte alır. Bu nedenle oran SSK ve Bağ-Kur emeklilerinden farklı olur."
+        },
+        {
+          "q": "En düşük emekli aylığı ne kadar?",
+          "a": "En düşük emekli aylığı kanunla belirlenir. Güncel tutar yukarıdaki tabloda kaynağıyla yazar; yeni bir düzenleme Resmî Gazete'de yayımlandığında otomatik güncellenir."
+        }
       ]
     },
     "kira": {
@@ -408,10 +498,22 @@
       "on_date": "{date} açıklanacak",
       "cta": "Yeni kiranı hesapla",
       "faq": [
-        {"q": "Kira artış oranı ne zaman açıklanır?", "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için yasal üst sınır olur."},
-        {"q": "Ocak {yil} kira artış oranı hangi veriye göre belirlenir?", "a": "Ocak {yil}'de yenilenen sözleşmelerde, 3 Ocak {yil}'de açıklanan Aralık {onceki} TÜFE 12 aylık ortalaması uygulanır."},
-        {"q": "Kira artışında yüzde 25 sınırı devam ediyor mu?", "a": "Hayır. Konut kiralarında uygulanan geçici yüzde 25 sınırı 1 Temmuz 2024'te sona erdi. Artık konut ve iş yerlerinde TÜFE 12 aylık ortalaması geçerlidir."},
-        {"q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?", "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."}
+        {
+          "q": "Kira artış oranı ne zaman açıklanır?",
+          "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için yasal üst sınır olur."
+        },
+        {
+          "q": "Ocak {yil} kira artış oranı hangi veriye göre belirlenir?",
+          "a": "Ocak {yil}'de yenilenen sözleşmelerde, 3 Ocak {yil}'de açıklanan Aralık {onceki} TÜFE 12 aylık ortalaması uygulanır."
+        },
+        {
+          "q": "Kira artışında yüzde 25 sınırı devam ediyor mu?",
+          "a": "Hayır. Konut kiralarında uygulanan geçici yüzde 25 sınırı 1 Temmuz 2024'te sona erdi. Artık konut ve iş yerlerinde TÜFE 12 aylık ortalaması geçerlidir."
+        },
+        {
+          "q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?",
+          "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."
+        }
       ]
     }
   },
@@ -423,6 +525,26 @@
   },
   "footer": {
     "rights": "Bilgilendirme amaçlıdır.",
-    "updated": "Son derleme"
+    "updated": "Son derleme",
+    "privacy": "Gizlilik ve çerezler"
+  },
+  "privacy": {
+    "title": "Gizlilik ve Çerez Politikası | {site_name}",
+    "description": "Kaç Para'nın hangi verileri işlediği, çerezler, Google Analytics ve Google AdSense reklamları hakkında bilgi ve çerez tercihlerinizi nasıl değiştireceğiniz.",
+    "h1": "Gizlilik ve Çerez Politikası",
+    "lead": "Bu sayfa, sitemizi kullanırken hangi bilgilerin işlendiğini ve tercihlerinizi nasıl yönetebileceğinizi açıklar.",
+    "data_h": "Hesaplamalarda girdiğiniz bilgiler",
+    "data_p": "Hesaplayıcılara yazdığınız maaş, kira, fiyat gibi tutarlar yalnızca kendi tarayıcınızda hesaplanır; sunucumuza gönderilmez ve saklanmaz. Paylaş düğmesini kullandığınızda tutarlar yalnızca sizin paylaştığınız bağlantının içinde yer alır. Sitede üyelik, form veya kişisel bilgi toplama yoktur.",
+    "cookies_h": "Çerezler ve tarayıcı kayıtları",
+    "cookies_p": "Açık/koyu tema seçiminiz ve çerez tercihiniz tarayıcınızda saklanır; bunlar sitenin çalışması için gereklidir. Ölçüm ve reklam çerezleri yalnızca çerez kutusunda \"Kabul et\" seçtiğinizde kullanılır.",
+    "ads_h": "Reklamlar (Google AdSense)",
+    "ads_p": "Sitede Google AdSense reklamları gösterilebilir. Google ve iş ortakları, izin verdiyseniz ilgi alanlarınıza uygun reklam göstermek için çerez kullanabilir; izin vermediyseniz yalnızca kişiselleştirilmemiş reklam gösterilir. Google'ın reklamlarda verileri nasıl kullandığını öğrenmek için:",
+    "ads_link": "Google'ın reklam teknolojileri sayfası",
+    "analytics_h": "Ziyaret istatistikleri (Google Analytics)",
+    "analytics_p": "İzin verdiyseniz, sitenin nasıl kullanıldığını (ziyaret edilen sayfalar, cihaz türü, yaklaşık konum gibi) toplu olarak ölçmek için Google Analytics kullanılır. Bu bilgilerle kimliğiniz belirlenmez; yalnızca siteyi geliştirmek için kullanılır.",
+    "choice_h": "Tercihinizi değiştirme",
+    "choice_p": "Sayfanın en altındaki \"Çerez tercihleri\" bağlantısıyla izninizi istediğiniz zaman değiştirebilirsiniz. Tarayıcınızın ayarlarından çerezleri silebilir veya engelleyebilirsiniz.",
+    "links_h": "Dış bağlantılar",
+    "links_p": "Oranların kaynağı olarak verdiğimiz dış sitelerin kendi gizlilik politikaları vardır; bu sitelerin içeriğinden ve uygulamalarından sorumlu değiliz."
   }
 }

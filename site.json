@@ -1,9 +1,10 @@
 {
-  "_aciklama": "Site ayarları. base_url'i alan adınızı aldığınızda değiştirin (GitHub'da SITE_BASE_URL kullanılır). default_year = sayfalar açıldığında seçili gelen yıl ve başlıklardaki {yil}; o yılın oranları henüz yoksa hesaplayıcıda en son hazır yıl seçilir. 'pages' listesindeki her sayfa sitemap.xml'e eklenir. Yeni yıl rehberi eklemek için 'guide' sayfalarını yeni yılla kopyalayın. ga_id = Google Analytics ölçüm kimliği (G-XXXX); boşsa analiz ve çerez kutusu çıkmaz.",
+  "_aciklama": "Site ayarları. base_url'i alan adınızı aldığınızda değiştirin (GitHub'da SITE_BASE_URL kullanılır). default_year = sayfalar açıldığında seçili gelen yıl ve başlıklardaki {yil}; o yılın oranları henüz yoksa hesaplayıcıda en son hazır yıl seçilir. 'pages' listesindeki her sayfa sitemap.xml'e eklenir. Yeni yıl rehberi eklemek için 'guide' sayfalarını yeni yılla kopyalayın. ga_id = Google Analytics ölçüm kimliği (G-XXXX); boşsa analiz ve çerez kutusu çıkmaz. adsense_client = AdSense yayıncı kodu (ca-pub-...); doluysa reklam kodu ve ads.txt eklenir.",
   "base_url": "https://kacpara.online",
   "lang": "tr",
   "default_year": "2027",
   "ga_id": "G-B6CL5XBXKB",
+  "adsense_client": "ca-pub-2943282279194212",
   "pages": [
     { "path": "/", "template": "index.html", "title_key": "home.title", "description_key": "home.description" },
     { "path": "/maas-hesaplama/", "key": "maas", "template": "maas.html", "title_key": "maas.title", "description_key": "maas.description" },
@@ -13,6 +14,7 @@
     { "path": "/emekli-maas-zammi-hesaplama/", "key": "emekli", "template": "emekli.html", "title_key": "emekli.title", "description_key": "emekli.description" },
     { "path": "/2027-asgari-ucret/", "guide": "asgari", "year": "2027", "template": "guide.html", "title_key": "guide.asgari.title", "description_key": "guide.asgari.description" },
     { "path": "/2027-emekli-zammi/", "guide": "emekli", "year": "2027", "template": "guide.html", "title_key": "guide.emekli.title", "description_key": "guide.emekli.description" },
-    { "path": "/2027-kira-artis-orani/", "guide": "kira", "year": "2027", "template": "guide.html", "title_key": "guide.kira.title", "description_key": "guide.kira.description" }
+    { "path": "/2027-kira-artis-orani/", "guide": "kira", "year": "2027", "template": "guide.html", "title_key": "guide.kira.title", "description_key": "guide.kira.description" },
+    { "path": "/gizlilik/", "template": "privacy.html", "title_key": "privacy.title", "description_key": "privacy.description" }
   ]
 }
