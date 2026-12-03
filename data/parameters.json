@@ -235,22 +235,48 @@
           "note": "Bağ-Kur (4/b) aylık en düşük prim tutarı."
         },
         "fuel_price_gasoline_istanbul": {
-          "value": null,
+          "value": 72.54,
           "unit": "TL/litre",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
+          "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
+          "effective_date": "2026-12-03",
+          "last_checked": "2026-12-03",
+          "status": "verified",
+          "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
+          "quotes": [
+            {
+              "name": "Opet",
+              "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
+              "value": 72.49
+            },
+            {
+              "name": "Petrol Ofisi",
+              "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
+              "value": 72.6
+            }
+          ],
+          "auto_updated": "2026-12-03"
         },
         "fuel_price_diesel_istanbul": {
-          "value": null,
+          "value": 91.31,
           "unit": "TL/litre",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması."
+          "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
+          "effective_date": "2026-12-03",
+          "last_checked": "2026-12-03",
+          "status": "verified",
+          "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
+          "quotes": [
+            {
+              "name": "Opet",
+              "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
+              "value": 91.22
+            },
+            {
+              "name": "Petrol Ofisi",
+              "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
+              "value": 91.4
+            }
+          ],
+          "auto_updated": "2026-12-03"
         }
       },
       "retiree": {
