@@ -424,3 +424,32 @@ class EvdsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EnflasyonTablosuTest(unittest.TestCase):
+    HTML = ("<tr><td>01-2026</td><td>30.65</td><td>4.84</td></tr>"
+            "<tr><td>12-2025</td><td>30.89</td><td>0.89</td></tr>"
+            "<tr><td>12-2013</td><td>7.4</td><td>0.46</td></tr>")
+
+    def test_tablo_okunur(self):
+        import cpi_table
+        rows = cpi_table.parse_table(self.HTML)
+        self.assertEqual(rows["2025-12"], 0.3089)
+        self.assertEqual(rows["2013-12"], 0.074)
+        self.assertEqual(rows["2026-01"], 0.3065)
+
+    def test_yeni_yil_eklenir_kayitli_deger_degistirilmez(self):
+        import cpi_table
+        import datetime as dt
+        data = {"annual_december": {"2013": 0.074, "2025": 0.30}}
+        changed, updated, conflicts = cpi_table.apply_table(data, cpi_table.parse_table(self.HTML), dt.date(2026, 2, 5))
+        self.assertTrue(changed)
+        self.assertEqual(data["annual_december"]["2025"], 0.30)   # çelişen değer değişmedi
+        self.assertEqual(len(conflicts), 1)
+        self.assertEqual(data["latest"], {"month": "2026-01", "annual": 0.3065})
+
+    def test_bos_sayfa_hicbir_sey_degistirmez(self):
+        import cpi_table
+        import datetime as dt
+        data = {"annual_december": {"2025": 0.3089}}
+        self.assertEqual(cpi_table.apply_table(data, {}, dt.date(2026, 2, 5))[0], False)

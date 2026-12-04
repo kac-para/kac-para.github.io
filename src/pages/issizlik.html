@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <label class="field"><span>{{t:issizlik.avg}}</span><span class="input-tl"><input name="ort" inputmode="decimal" autocomplete="off" value="40.000"></span>
+        <small>{{t:issizlik.avg_help}}</small></label>
+      <label class="field"><span>{{t:issizlik.days}}</span><input name="gun" inputmode="numeric" autocomplete="off" value="1080">
+        <small>{{t:issizlik.days_help}}</small></label>
+      <label class="check"><input type="checkbox" name="kesintisiz" checked> <span>{{t:issizlik.cond_120}}</span></label>
+      <label class="check"><input type="checkbox" name="kusursuz" checked> <span>{{t:issizlik.cond_fault}}</span></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

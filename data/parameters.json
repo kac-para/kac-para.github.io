@@ -919,6 +919,128 @@
             }
           ]
         }
+      },
+      "savings": {
+        "deposit_withholding_upto_6m": {
+          "value": 0.175,
+          "unit": "rate",
+          "source_url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Vadesiz, ihbarlı ve 6 aya kadar (6 ay dahil) vadeli TL mevduat. TL mevduat faizine uygulanan stopaj (11444 sayılı Cumhurbaşkanı Kararı, 20.06.2026 tarihli Resmî Gazete). 31.12.2026'ya kadar geçerli; yeni karar çıkmazsa site bu tarihten sonra oranı hazır getirmez.",
+          "sources": [
+            {
+              "name": "Yöntem YMM: TL mevduat stopaj oranlarının süresi uzatıldı (2026-041)",
+              "url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi"
+            },
+            {
+              "name": "Kardem YMM: GVK geçici 67. madde indirimli stopaj süresinin uzatılması",
+              "url": "https://www.kardemymm.com.tr/bulten-tr/bulten-2026-40-gvk-gecici-67-madde-kapsaminda-indirimli-stopaj-suresinin-uzatilmasi/"
+            },
+            {
+              "name": "Alomaliye: Stopaj oranları 2026 sonuna uzatıldı",
+              "url": "https://www.alomaliye.com/2026/06/20/devlet-tahvili-ve-kira-sertifikalarinda-stopaj-avantaji-2026-sonuna-uzatildi/"
+            }
+          ],
+          "valid_until": "2026-12-31"
+        },
+        "deposit_withholding_upto_1y": {
+          "value": 0.15,
+          "unit": "rate",
+          "source_url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "6 aydan uzun, 1 yıla kadar (1 yıl dahil) vadeli TL mevduat. TL mevduat faizine uygulanan stopaj (11444 sayılı Cumhurbaşkanı Kararı, 20.06.2026 tarihli Resmî Gazete). 31.12.2026'ya kadar geçerli; yeni karar çıkmazsa site bu tarihten sonra oranı hazır getirmez.",
+          "sources": [
+            {
+              "name": "Yöntem YMM: TL mevduat stopaj oranlarının süresi uzatıldı (2026-041)",
+              "url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi"
+            },
+            {
+              "name": "Kardem YMM: GVK geçici 67. madde indirimli stopaj süresinin uzatılması",
+              "url": "https://www.kardemymm.com.tr/bulten-tr/bulten-2026-40-gvk-gecici-67-madde-kapsaminda-indirimli-stopaj-suresinin-uzatilmasi/"
+            },
+            {
+              "name": "Alomaliye: Stopaj oranları 2026 sonuna uzatıldı",
+              "url": "https://www.alomaliye.com/2026/06/20/devlet-tahvili-ve-kira-sertifikalarinda-stopaj-avantaji-2026-sonuna-uzatildi/"
+            }
+          ],
+          "valid_until": "2026-12-31"
+        },
+        "deposit_withholding_over_1y": {
+          "value": 0.1,
+          "unit": "rate",
+          "source_url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "1 yıldan uzun vadeli TL mevduat. TL mevduat faizine uygulanan stopaj (11444 sayılı Cumhurbaşkanı Kararı, 20.06.2026 tarihli Resmî Gazete). 31.12.2026'ya kadar geçerli; yeni karar çıkmazsa site bu tarihten sonra oranı hazır getirmez.",
+          "sources": [
+            {
+              "name": "Yöntem YMM: TL mevduat stopaj oranlarının süresi uzatıldı (2026-041)",
+              "url": "https://www.yontemymm.com.tr/mali-aciklamalar/2026-041-tl-mevduat-hesaplarinda-uygulanan-stopaj-oranlarinin-suresi-uzatildi"
+            },
+            {
+              "name": "Kardem YMM: GVK geçici 67. madde indirimli stopaj süresinin uzatılması",
+              "url": "https://www.kardemymm.com.tr/bulten-tr/bulten-2026-40-gvk-gecici-67-madde-kapsaminda-indirimli-stopaj-suresinin-uzatilmasi/"
+            },
+            {
+              "name": "Alomaliye: Stopaj oranları 2026 sonuna uzatıldı",
+              "url": "https://www.alomaliye.com/2026/06/20/devlet-tahvili-ve-kira-sertifikalarinda-stopaj-avantaji-2026-sonuna-uzatildi/"
+            }
+          ],
+          "valid_until": "2026-12-31"
+        }
+      },
+      "loans": {
+        "loan_kkdf_consumer_rate": {
+          "value": 0.15,
+          "unit": "rate",
+          "source_url": "https://www.parasut.com/blog/kkdf-nedir-nasil-hesaplanir",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "İhtiyaç ve taşıt kredilerinde faiz tutarı üzerinden alınan Kaynak Kullanımını Destekleme Fonu kesintisi. Konut kredilerinde alınmaz.",
+          "sources": [
+            {
+              "name": "Paraşüt: KKDF nedir, nasıl hesaplanır",
+              "url": "https://www.parasut.com/blog/kkdf-nedir-nasil-hesaplanir"
+            },
+            {
+              "name": "Okredi: KKDF ve BSMV oranları (2026)",
+              "url": "https://okredi.com.tr/rehber/kkdf-bsmv-nedir-kredi-vergileri"
+            },
+            {
+              "name": "Kredi Kolay: Kredide KKDF ve BSMV ne kadar",
+              "url": "https://www.kredikolay.net/blog/bsmv-iadesi-alinir-mi"
+            }
+          ]
+        },
+        "loan_bsmv_consumer_rate": {
+          "value": 0.15,
+          "unit": "rate",
+          "source_url": "https://www.turmob.org.tr/ekutuphane/Read/7fea8441-b31e-46fa-91e7-cf9f96b4248c",
+          "effective_date": "2023-07-07",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Tüketici kredilerinde faiz tutarı üzerinden alınan Banka ve Sigorta Muameleleri Vergisi (7345 sayılı Cumhurbaşkanı Kararı). Konut kredilerinde alınmaz.",
+          "sources": [
+            {
+              "name": "TÜRMOB: Tüketici kredilerinde BSMV oranı yükseltildi (10.07.2023)",
+              "url": "https://www.turmob.org.tr/ekutuphane/Read/7fea8441-b31e-46fa-91e7-cf9f96b4248c"
+            },
+            {
+              "name": "Vergide Gündem: Tüketici kredilerinde BSMV %15'e yükseltildi",
+              "url": "https://www.vergidegundem.com/sirkuler/132185"
+            },
+            {
+              "name": "TİM: Tüketici kredilerinde BSMV %10'dan %15'e yükseltildi",
+              "url": "https://tim.org.tr/tr/tuketici-kredilerinde-banka-ve-sigorta-muameleleri-vergisi-bsmv-yuzde-10dan"
+            }
+          ]
+        }
       }
     },
     "2027": {
@@ -1398,6 +1520,60 @@
           "last_checked": null,
           "status": "needs_verification",
           "note": "1 Temmuz - 31 Aralık 2027 kıdem tazminatı tavanı. Otomatik eklenir."
+        }
+      },
+      "savings": {
+        "deposit_withholding_upto_6m": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Vadesiz, ihbarlı ve 6 aya kadar (6 ay dahil) vadeli TL mevduat.",
+          "sources": []
+        },
+        "deposit_withholding_upto_1y": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "6 aydan uzun, 1 yıla kadar (1 yıl dahil) vadeli TL mevduat.",
+          "sources": []
+        },
+        "deposit_withholding_over_1y": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "1 yıldan uzun vadeli TL mevduat.",
+          "sources": []
+        }
+      },
+      "loans": {
+        "loan_kkdf_consumer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "İhtiyaç ve taşıt kredilerinde faiz tutarı üzerinden alınan Kaynak Kullanımını Destekleme Fonu kesintisi.",
+          "sources": []
+        },
+        "loan_bsmv_consumer_rate": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Tüketici kredilerinde faiz tutarı üzerinden alınan Banka ve Sigorta Muameleleri Vergisi (7345 sayılı Cumhurbaşkanı Kararı).",
+          "sources": []
         }
       }
     }

@@ -1,23 +1,127 @@
 {
   "_aciklama": "Otomatik güncellemenin okuduğu kaynaklar. official=true olanlar resmî kurumdur. follow: sayfadaki bu kelimeleri içeren bağlantılar da okunur. watch: Resmî Gazete'de nadir değişen oranlarla ilgili düzenleme çıkarsa bildirim açılır. Akaryakıt kaynakları tools/fuel.py içindedir.",
   "sources": [
-    { "name": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr/", "type": "html", "official": true, "follow": ["asgari ücret"] },
-    { "name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "type": "html", "official": true, "watch": true,
-      "follow": ["gelir vergisi genel tebliğ", "harçlar", "asgari ücret", "taşınmaz ticareti", "bayram ikramiye", "aylık bağlama oran"] },
-    { "name": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "type": "feed", "official": false },
-    { "name": "TRT Haber Ekonomi", "url": "https://www.trthaber.com/ekonomi_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },
-    { "name": "TRT Haber Manşet", "url": "https://www.trthaber.com/manset_articles.rss", "type": "feed", "official": false, "group": "TRT Haber" },
-    { "name": "Habertürk", "url": "https://www.haberturk.com/rss/ekonomi.xml", "type": "feed", "official": false },
-    { "name": "NTV", "url": "https://www.ntv.com.tr/ekonomi.rss", "type": "feed", "official": false },
-    { "name": "Hürriyet", "url": "https://www.hurriyet.com.tr/rss/ekonomi", "type": "feed", "official": false, "group": "Demirören Medya" },
-    { "name": "Milliyet", "url": "https://www.milliyet.com.tr/rss/rssnew/ekonomirss.xml", "type": "feed", "official": false, "group": "Demirören Medya" },
-    { "name": "CNN Türk", "url": "https://www.cnnturk.com/feed/rss/ekonomi/news", "type": "feed", "official": false, "group": "Demirören Medya" },
-    { "name": "Sözcü", "url": "https://www.sozcu.com.tr/feeds-rss-category-ekonomi", "type": "feed", "official": false },
-    { "name": "Cumhuriyet", "url": "https://www.cumhuriyet.com.tr/rss/ekonomi", "type": "feed", "official": false },
-    { "name": "Bloomberg HT", "url": "https://www.bloomberght.com/rss", "type": "feed", "official": false },
-    { "name": "Dünya", "url": "https://www.dunya.com/rss?dunya", "type": "feed", "official": false },
-    { "name": "Ekonomim", "url": "https://www.ekonomim.com/export/rss", "type": "feed", "official": false },
-    { "name": "Yeni Akit", "url": "https://www.yeniakit.com.tr/rss/haber/ekonomi", "type": "feed", "official": false },
-    { "name": "Ensonhaber", "url": "https://www.ensonhaber.com/rss/ekonomi.xml", "type": "feed", "official": false }
+    {
+      "name": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "url": "https://www.csgb.gov.tr/",
+      "type": "html",
+      "official": true,
+      "follow": [
+        "asgari ücret"
+      ]
+    },
+    {
+      "name": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr/",
+      "type": "html",
+      "official": true,
+      "watch": true,
+      "follow": [
+        "gelir vergisi genel tebliğ",
+        "harçlar",
+        "asgari ücret",
+        "taşınmaz ticareti",
+        "bayram ikramiye",
+        "aylık bağlama oran",
+        "vergi kesintisi",
+        "banka ve sigorta muameleleri",
+        "kaynak kullanımını destekleme"
+      ]
+    },
+    {
+      "name": "Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "TRT Haber Ekonomi",
+      "url": "https://www.trthaber.com/ekonomi_articles.rss",
+      "type": "feed",
+      "official": false,
+      "group": "TRT Haber"
+    },
+    {
+      "name": "TRT Haber Manşet",
+      "url": "https://www.trthaber.com/manset_articles.rss",
+      "type": "feed",
+      "official": false,
+      "group": "TRT Haber"
+    },
+    {
+      "name": "Habertürk",
+      "url": "https://www.haberturk.com/rss/ekonomi.xml",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "NTV",
+      "url": "https://www.ntv.com.tr/ekonomi.rss",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/rss/ekonomi",
+      "type": "feed",
+      "official": false,
+      "group": "Demirören Medya"
+    },
+    {
+      "name": "Milliyet",
+      "url": "https://www.milliyet.com.tr/rss/rssnew/ekonomirss.xml",
+      "type": "feed",
+      "official": false,
+      "group": "Demirören Medya"
+    },
+    {
+      "name": "CNN Türk",
+      "url": "https://www.cnnturk.com/feed/rss/ekonomi/news",
+      "type": "feed",
+      "official": false,
+      "group": "Demirören Medya"
+    },
+    {
+      "name": "Sözcü",
+      "url": "https://www.sozcu.com.tr/feeds-rss-category-ekonomi",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Cumhuriyet",
+      "url": "https://www.cumhuriyet.com.tr/rss/ekonomi",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Bloomberg HT",
+      "url": "https://www.bloomberght.com/rss",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Dünya",
+      "url": "https://www.dunya.com/rss?dunya",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Ekonomim",
+      "url": "https://www.ekonomim.com/export/rss",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Yeni Akit",
+      "url": "https://www.yeniakit.com.tr/rss/haber/ekonomi",
+      "type": "feed",
+      "official": false
+    },
+    {
+      "name": "Ensonhaber",
+      "url": "https://www.ensonhaber.com/rss/ekonomi.xml",
+      "type": "feed",
+      "official": false
+    }
   ]
 }

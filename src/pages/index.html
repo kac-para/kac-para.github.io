@@ -6,96 +6,52 @@
 <body>
 {{> header}}
 <main id="main">
-  <section class="hero">
+  <section class="intro">
     <div class="container">
-      <span class="eyebrow">{{t:home.eyebrow}}</span>
-      <h1>{{t:home.h1_a}} <span class="grad">{{t:home.h1_b}}</span></h1>
+      <h1>{{t:home.h1}}</h1>
       <p class="lead">{{t:home.lead}}</p>
-      <ul class="points">
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.a}}</li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.b}}</li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t:home.points.c}}</li>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="tool-search" class="sr-only">{{t:home.search_label}}</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="tool-search" type="search" placeholder="{{t:home.search_ph}}" autocomplete="off" enterkeyhint="search">
+      </form>
+      <p class="muted search-empty" id="search-empty" hidden>{{t:home.search_empty}}</p>
+      <ul class="trust">
+        <li>{{t:home.trust_a}}</li>
+        <li>{{t:home.trust_b}}</li>
+        <li>{{t:home.trust_c}}</li>
       </ul>
-      <nav class="chips" aria-label="{{t:home.popular}}">
-        <span class="chips-label">{{t:home.popular}}:</span>
-        <a href="{{base}}/{{guide_year}}-asgari-ucret/">{{t:chips.y1}}</a>
-        <a href="{{base}}/{{guide_year}}-emekli-zammi/">{{t:chips.y2}}</a>
-        <a href="{{base}}/{{guide_year}}-kira-artis-orani/">{{t:chips.y3}}</a>
-        <a href="{{base}}/maas-hesaplama/">{{t:chips.a}}</a>
-        <a href="{{base}}/maas-hesaplama/">{{t:chips.b}}</a>
-        <a href="{{base}}/maas-hesaplama/">{{t:chips.c}}</a>
-        <a href="{{base}}/kira-artis-hesaplama/">{{t:chips.d}}</a>
-        <a href="{{base}}/ev-alim-satim-masraf-hesaplama/">{{t:chips.e}}</a>
-        <a href="{{base}}/ev-alim-satim-masraf-hesaplama/">{{t:chips.f}}</a>
-        <a href="{{base}}/kurye-kazanc-hesaplama/">{{t:chips.g}}</a>
-        <a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:chips.h}}</a>
-        <a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:chips.i}}</a>
-        <a href="{{base}}/kidem-tazminati-hesaplama/">{{t:chips.j}}</a>
-        <a href="{{base}}/kurye-kazanc-hesaplama/">{{t:chips.k}}</a>
-      </nav>
     </div>
   </section>
 
-  <section class="container" aria-labelledby="tools-heading">
-    <h2 id="tools-heading">{{t:home.tools_heading}}</h2>
-    <ul class="tool-grid">
-      <li class="tool-card c-teal" id="arac-maas">
-        <span class="tool-icon" aria-hidden="true">₺</span>
-        <h3><a href="{{base}}/maas-hesaplama/">{{t:tools.maas.name}}</a></h3>
-        <p>{{t:tools.maas.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-      <li class="tool-card c-amber" id="arac-kira">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-        <h3><a href="{{base}}/kira-artis-hesaplama/">{{t:tools.kira.name}}</a></h3>
-        <p>{{t:tools.kira.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-      <li class="tool-card c-coral" id="arac-ev">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 3.9-5H21v3h-2v3h-3v-3h-5.1A4 4 0 0 1 7 14z"/></svg></span>
-        <h3><a href="{{base}}/ev-alim-satim-masraf-hesaplama/">{{t:tools.ev.name}}</a></h3>
-        <p>{{t:tools.ev.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-      <li class="tool-card c-violet" id="arac-kurye">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7h-3M13 10l2-4h3"/></svg></span>
-        <h3><a href="{{base}}/kurye-kazanc-hesaplama/">{{t:tools.kurye.name}}</a></h3>
-        <p>{{t:tools.kurye.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-      <li class="tool-card c-blue" id="arac-emekli">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-        <h3><a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:tools.emekli.name}}</a></h3>
-        <p>{{t:tools.emekli.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-      <li class="tool-card c-teal" id="arac-kidem">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span>
-        <h3><a href="{{base}}/kidem-tazminati-hesaplama/">{{t:tools.kidem.name}}</a></h3>
-        <p>{{t:tools.kidem.desc}}</p>
-        <span class="badge">{{t:common.open}}</span>
-      </li>
-    </ul>
-    <p class="muted">{{t:common.params_note}}</p>
-  </section>
+  <div class="container">
+    <section id="saved-home" class="saved-home" aria-labelledby="saved-home-h" hidden>
+      <h2 id="saved-home-h">{{t:saved.home_title}}</h2>
+      <div id="saved-home-list" class="saved"></div>
+    </section>
+    <div class="cats">{{categories_html}}</div>
 
-  <section class="container about" aria-labelledby="about-heading">
-    <h2 id="about-heading">{{t:home.about_heading}}</h2>
-    <h3><a href="{{base}}/maas-hesaplama/">{{t:tools.maas.name}}</a></h3>
-    <p>{{t:home.about_maas}}</p>
-    <h3><a href="{{base}}/kira-artis-hesaplama/">{{t:tools.kira.name}}</a></h3>
-    <p>{{t:home.about_kira}}</p>
-    <h3><a href="{{base}}/ev-alim-satim-masraf-hesaplama/">{{t:tools.ev.name}}</a></h3>
-    <p>{{t:home.about_ev}}</p>
-    <h3><a href="{{base}}/kurye-kazanc-hesaplama/">{{t:tools.kurye.name}}</a></h3>
-    <p>{{t:home.about_kurye}}</p>
-    <h3><a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:tools.emekli.name}}</a></h3>
-    <p>{{t:home.about_emekli}}</p>
-    <h3><a href="{{base}}/kidem-tazminati-hesaplama/">{{t:tools.kidem.name}}</a></h3>
-    <p>{{t:home.about_kidem}}</p>
-    <h2>{{t:guide.common.related}}</h2>
-    {{> guide-links}}
-  </section>
+    <section aria-labelledby="guides-h">
+      <h2 id="guides-h">{{t:guide.common.related}}</h2>
+      {{> guide-links}}
+    </section>
+
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">{{t:home.about_heading}}</h2>
+      <p>{{t:home.about_intro}}</p>
+      <h3><a href="{{base}}/maas-hesaplama/">{{t:tools.maas.name}}</a></h3>
+      <p>{{t:home.about_maas}}</p>
+      <h3><a href="{{base}}/kidem-tazminati-hesaplama/">{{t:tools.kidem.name}}</a></h3>
+      <p>{{t:home.about_kidem}}</p>
+      <h3><a href="{{base}}/kredi-hesaplama/">{{t:tools.kredi.name}}</a></h3>
+      <p>{{t:home.about_kredi}}</p>
+      <h3><a href="{{base}}/kira-artis-hesaplama/">{{t:tools.kira.name}}</a></h3>
+      <p>{{t:home.about_kira}}</p>
+      <h3><a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:tools.emekli.name}}</a></h3>
+      <p>{{t:home.about_emekli}}</p>
+      <p class="muted">{{t:common.params_note}}</p>
+    </section>
+  </div>
 </main>
 {{> footer}}
 </body>

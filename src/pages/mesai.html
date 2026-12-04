@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <label class="field"><span>{{t:mesai.gross}}</span><span class="input-tl"><input name="brut" inputmode="decimal" autocomplete="off" value="45.000"></span></label>
+      <label class="field"><span>{{t:mesai.hours50}}</span><input name="saat50" inputmode="decimal" autocomplete="off" value="10">
+        <small>{{t:mesai.hours50_help}}</small></label>
+      <label class="field"><span>{{t:mesai.hours25}}</span><input name="saat25" inputmode="decimal" autocomplete="off" value="0">
+        <small>{{t:mesai.hours25_help}}</small></label>
+      <label class="field"><span>{{t:mesai.holiday}}</span><input name="bayram" inputmode="numeric" autocomplete="off" value="0">
+        <small>{{t:mesai.holiday_help}}</small></label>
+      <label class="field"><span>{{t:mesai.tax}}</span>
+        <select name="vergi"><option value="15">%15</option><option value="20">%20</option><option value="27">%27</option><option value="35">%35</option><option value="40">%40</option></select>
+        <small>{{t:mesai.tax_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

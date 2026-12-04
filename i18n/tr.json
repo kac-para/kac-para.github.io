@@ -7,7 +7,8 @@
   "nav": {
     "home": "Ana sayfa",
     "tools": "Araçlar",
-    "crumbs": "Sayfa yolu"
+    "crumbs": "Sayfa yolu",
+    "categories": "Hesaplama kategorileri"
   },
   "theme": {
     "toggle": "Açık / koyu tema"
@@ -49,7 +50,13 @@
     "err_amount": "Lütfen sıfırdan büyük bir tutar girin.",
     "announced_note": "Bazı rakamlar birden fazla haber kaynağıyla teyit edildi; resmî metinle farklılık çıkarsa otomatik düzeltilir.",
     "bracket": "{upto} TL'ye kadar {rate}",
-    "bracket_last": "fazlası {rate}"
+    "bracket_last": "fazlası {rate}",
+    "valid_until": "{date} tarihine kadar geçerli",
+    "law_only": "Bu hesapta yıla göre değişen bir oran kullanılmaz.",
+    "d_years": "{n} yıl",
+    "d_months": "{n} ay",
+    "d_days": "{n} gün",
+    "err_dates": "Lütfen tarihleri girin."
   },
   "params": {
     "minimum_wage_gross_monthly": "Brüt asgari ücret (aylık)",
@@ -83,70 +90,119 @@
     "minimum_pension_monthly": "En düşük emekli aylığı",
     "holiday_bonus_amount": "Bayram ikramiyesi (her bayram)",
     "severance_ceiling_jan": "Kıdem tazminatı tavanı (1 Ocak - 30 Haziran)",
-    "severance_ceiling_jul": "Kıdem tazminatı tavanı (1 Temmuz - 31 Aralık)"
+    "severance_ceiling_jul": "Kıdem tazminatı tavanı (1 Temmuz - 31 Aralık)",
+    "deposit_withholding_upto_6m": "Mevduat stopajı (vadesiz ve 6 aya kadar)",
+    "deposit_withholding_upto_1y": "Mevduat stopajı (1 yıla kadar)",
+    "deposit_withholding_over_1y": "Mevduat stopajı (1 yıldan uzun)",
+    "loan_kkdf_consumer_rate": "KKDF (ihtiyaç ve taşıt kredisi)",
+    "loan_bsmv_consumer_rate": "BSMV (ihtiyaç ve taşıt kredisi)"
   },
   "home": {
-    "title": "{yil} Maaş, Asgari Ücret, Kira Artışı ve Emekli Zammı Hesaplama | {site_name}",
-    "description": "{yil} ve {onceki} oranlarıyla asgari ücret ve brüt maaşınızın net karşılığını, kira artış oranını, emlakçı hizmet bedeli + KDV ve tapu harcını, kurye kazancını ve emekli zammını saniyeler içinde hesaplayın. Kaynak bağlantılarıyla.",
-    "eyebrow": "{onceki} · {yil} oranlarıyla",
-    "h1_a": "Maaşın, kiran, tapun:",
-    "h1_b": "Kaç para, saniyede gör.",
-    "lead": "Asgari ücretle eline geçen net maaşı, yeni kira tutarını ve ev alırken ödeyeceğin emlakçı komisyonu + KDV'yi hesapla. Açılır pencere yok, her rakamın kaynağı yanında.",
-    "points": {
-      "a": "Açılır pencere yok, hızlı açılır",
-      "b": "Sonucu WhatsApp'ta paylaş",
-      "c": "Tek tıkla PDF olarak kaydet"
-    },
-    "popular": "Sık arananlar",
-    "tools_heading": "Hesaplama araçları",
-    "about_heading": "Bu sitede neyi, nasıl hesaplarsın?",
+    "title": "Hesaplama Araçları {yil}: Maaş, Tazminat, Kredi, Kira ve Daha Fazlası | {site_name}",
+    "description": "Net maaş, kıdem ve ihbar tazminatı, işsizlik maaşı, kredi taksiti, mevduat faizi, kira artışı, enflasyon ve KDV hesaplama. {yil} rakamları resmî kaynaklarıyla birlikte.",
+    "lead": "Maaşından kiranın artışına, tazminattan kredi taksitine kadar sık sorulan hesaplar. Kullandığımız her rakamın nereden geldiği hesabın hemen altında yazar.",
+    "about_heading": "Bu sitedeki hesaplar nasıl yapılıyor?",
     "about_maas": "Maaş hesaplama aracı, işçinin brüt maaşından SGK primi, işsizlik sigortası, gelir vergisi ve damga vergisi kesintilerini düşerek eline geçen net maaşı bulur. Asgari ücret istisnası ve yıl içinde değişen vergi dilimi de hesaba katılır. İstersen netten brüte de hesaplayabilir, işverenin toplam maliyetini görebilirsin.",
     "about_kira": "Kira artış hesaplama aracı, kontrat yenileme ayına ait TÜFE 12 aylık ortalama değişim oranını kullanarak yasal azami kira artışını ve yeni kira tutarını gösterir.",
     "about_ev": "Ev alım-satım masraf aracı; tapu harcını, döner sermaye bedelini, emlakçı hizmet bedelini (emlakçı komisyonu) ve buna eklenen KDV'yi alıcı ve satıcı için ayrı ayrı hesaplar.",
     "about_kurye": "Kurye kazanç aracı; paket ve kilometre ücretinden platform komisyonunu, yakıt ve bakım giderini, vergiyi ve Bağ-Kur primini düşerek moto kuryenin ay sonunda cebine kalan net kazancı gösterir.",
     "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir.",
-    "about_kidem": "Kıdem tazminatı aracı; işe giriş ve çıkış tarihine, giydirilmiş brüt ücrete ve çıkış tarihindeki kıdem tazminatı tavanına göre brüt ve net kıdem tazminatını, istersen ihbar tazminatını da hesaplar. Kıdem tazminatından yalnızca damga vergisi kesilir."
-  },
-  "chips": {
-    "a": "Asgari ücret net hesaplama",
-    "y1": "{yil} asgari ücret",
-    "y2": "Ocak {yil} emekli zammı",
-    "y3": "{yil} kira artış oranları",
-    "b": "Brütten nete maaş",
-    "c": "Netten brüte maaş",
-    "d": "Kira artış oranı",
-    "e": "Emlakçı komisyonu + KDV",
-    "f": "Tapu harcı hesaplama",
-    "g": "Kurye kazanç hesaplama",
-    "h": "Emekli maaş zammı hesaplama",
-    "i": "Bayram ikramiyesi",
-    "j": "Kıdem tazminatı hesaplama",
-    "k": "Kurye saatlik kazanç"
+    "about_kidem": "Kıdem tazminatı aracı; işe giriş ve çıkış tarihine, giydirilmiş brüt ücrete ve çıkış tarihindeki kıdem tazminatı tavanına göre brüt ve net kıdem tazminatını, istersen ihbar tazminatını da hesaplar. Kıdem tazminatından yalnızca damga vergisi kesilir.",
+    "h1": "Paranla ilgili hesapları burada yap",
+    "search_label": "Hesaplama ara",
+    "search_ph": "Ne hesaplamak istiyorsun? Örn. kıdem, kredi, kira",
+    "search_empty": "Bu aramayla eşleşen bir hesaplama bulamadık. Farklı bir kelime dene.",
+    "trust_a": "Üyelik yok, ücretsiz",
+    "trust_b": "Rakamlar resmî kaynaklardan",
+    "trust_c": "Hesapların sadece senin cihazında kalır",
+    "about_intro": "Her araç, ilgili kanundaki formülü ve o dönem geçerli resmî rakamları kullanır. Asgari ücret, vergi dilimleri, kıdem tazminatı tavanı, kira artış oranı ve akaryakıt fiyatı gibi değerler açıklandıkça güncellenir; henüz açıklanmamış bir rakam için tahmin yürütmeyiz.",
+    "about_kredi": "Kredi aracı; çekeceğin tutar, aylık faiz oranı ve vadeye göre aylık taksiti ve ödeme planını çıkarır. İhtiyaç ve taşıt kredilerinde faize eklenen KKDF ve BSMV de hesaba katılır, konut kredisinde bu vergiler alınmaz."
   },
   "tools": {
     "maas": {
       "name": "Maaş ve Asgari Ücret Hesaplama",
-      "desc": "Eline geçen net maaş, SGK ve vergi kesintileri, netten brüte ve işveren maliyeti."
+      "desc": "Eline geçen net maaş, SGK ve vergi kesintileri, netten brüte ve işveren maliyeti.",
+      "keywords": "net brüt asgari ücret bordro sgk vergi işveren maliyeti"
     },
     "kira": {
       "name": "Kira Artış Hesaplama",
-      "desc": "TÜFE 12 aylık ortalamasına göre yasal kira artış oranı ve yeni kira."
+      "desc": "TÜFE 12 aylık ortalamasına göre yasal kira artış oranı ve yeni kira.",
+      "keywords": "tüfe kira zammı ev sahibi kiracı"
     },
     "ev": {
       "name": "Ev Alım-Satım Masrafı ve Emlakçı Komisyonu",
-      "desc": "Tapu harcı, döner sermaye, emlakçı hizmet bedeli ve KDV'si."
+      "desc": "Tapu harcı, döner sermaye, emlakçı hizmet bedeli ve KDV'si.",
+      "keywords": "tapu harcı emlakçı komisyonu ev satın alma döner sermaye"
     },
     "kurye": {
       "name": "Kurye Kazanç Hesaplama",
-      "desc": "Paket ve km ücretinden yakıt, komisyon, vergi ve Bağ-Kur düşülünce cebine kalan net kazanç."
+      "desc": "Paket ve km ücretinden yakıt, komisyon, vergi ve Bağ-Kur düşülünce cebine kalan net kazanç.",
+      "keywords": "moto kurye paket saatlik kazanç"
     },
     "emekli": {
       "name": "Emekli Maaş Zammı Hesaplama",
-      "desc": "SSK, Bağ-Kur ve memur emeklisi için zam oranı, yeni aylık ve bayram ikramiyesi."
+      "desc": "SSK, Bağ-Kur ve memur emeklisi için zam oranı, yeni aylık ve bayram ikramiyesi.",
+      "keywords": "ssk bağkur memur emekli maaşı zam ikramiye"
     },
     "kidem": {
-      "name": "Kıdem ve İhbar Tazminatı Hesaplama",
-      "desc": "Çalışma süren ve brüt maaşınla güncel tavana göre net kıdem tazminatı ve ihbar tazminatı."
+      "name": "Kıdem Tazminatı Hesaplama",
+      "desc": "Çalışma süren ve brüt maaşınla güncel tavana göre net kıdem tazminatı; istersen ihbar tazminatıyla birlikte.",
+      "keywords": "kıdem tazminatı tavan işten çıkarılma"
+    },
+    "issizlik": {
+      "name": "İşsizlik Maaşı Hesaplama",
+      "desc": "İşten çıkınca alacağın aylık işsizlik ödeneği ve kaç ay alacağın.",
+      "keywords": "işsizlik ödeneği işkur"
+    },
+    "ihbar": {
+      "name": "İhbar Tazminatı Hesaplama",
+      "desc": "Çalışma süresine göre ihbar süren ve ihbar tazminatının net tutarı.",
+      "keywords": "ihbar süresi işten çıkarılma istifa"
+    },
+    "mesai": {
+      "name": "Fazla Mesai Ücreti Hesaplama",
+      "desc": "Saatlik ücretin, %50 zamlı fazla mesai ve bayram çalışması ücreti.",
+      "keywords": "fazla çalışma saatlik ücret bayram mesaisi"
+    },
+    "izin": {
+      "name": "Yıllık İzin Hesaplama",
+      "desc": "Çalışma süren ve yaşına göre kanuni yıllık izin hakkın kaç gün.",
+      "keywords": "yıllık ücretli izin kaç gün"
+    },
+    "kredi": {
+      "name": "Kredi Hesaplama",
+      "desc": "İhtiyaç, taşıt ve konut kredisinde aylık taksit, toplam geri ödeme ve ödeme planı.",
+      "keywords": "kredi taksit faiz ihtiyaç kredisi konut kredisi taşıt kredisi kkdf bsmv"
+    },
+    "mevduat": {
+      "name": "Mevduat Faizi Hesaplama",
+      "desc": "Bankadaki paranın vade sonunda stopaj düşülmüş net faiz getirisi.",
+      "keywords": "faiz getirisi vadeli hesap stopaj 32 gün"
+    },
+    "enflasyon": {
+      "name": "Enflasyon Hesaplama",
+      "desc": "Geçmişteki paranın bugünkü karşılığı ve kaybedilen alım gücü.",
+      "keywords": "tüfe paranın değeri alım gücü"
+    },
+    "kdv": {
+      "name": "KDV Hesaplama",
+      "desc": "KDV dahil fiyattan KDV'yi ayır ya da KDV hariç fiyata ekle.",
+      "keywords": "katma değer vergisi kdv dahil hariç"
+    },
+    "yakit": {
+      "name": "Yakıt Masrafı Hesaplama",
+      "desc": "Gideceğin yolun benzin veya motorin masrafı, kişi başı tutar.",
+      "keywords": "benzin motorin yol masrafı 100 km yakıt tüketimi"
+    },
+    "yuzde": {
+      "name": "Yüzde ve İndirim Hesaplama",
+      "desc": "İndirimli fiyat, bir sayının yüzdesi ve iki fiyat arasındaki değişim oranı.",
+      "keywords": "yüzde hesaplama indirim oranı zam oranı"
+    },
+    "yas": {
+      "name": "Yaş Hesaplama",
+      "desc": "Doğum tarihine göre tam yaşın; yıl, ay ve gün olarak.",
+      "keywords": "kaç yaşındayım doğum tarihi"
     }
   },
   "maas": {
@@ -645,7 +701,9 @@
     "choice_h": "Tercihinizi değiştirme",
     "choice_p": "Sayfanın en altındaki \"Çerez tercihleri\" bağlantısıyla izninizi istediğiniz zaman değiştirebilirsiniz. Tarayıcınızın ayarlarından çerezleri silebilir veya engelleyebilirsiniz.",
     "links_h": "Dış bağlantılar",
-    "links_p": "Oranların kaynağı olarak verdiğimiz dış sitelerin kendi gizlilik politikaları vardır; bu sitelerin içeriğinden ve uygulamalarından sorumlu değiliz."
+    "links_p": "Oranların kaynağı olarak verdiğimiz dış sitelerin kendi gizlilik politikaları vardır; bu sitelerin içeriğinden ve uygulamalarından sorumlu değiliz.",
+    "saved_h": "Kaydettiğin hesaplamalar",
+    "saved_p": "\"Kaydet\" dediğin hesaplamalar ve bir sayfada en son girdiğin rakamlar, tekrar geldiğinde kolaylık olsun diye yalnızca kendi cihazındaki tarayıcıda (localStorage) saklanır. Bu bilgiler bize ya da başka bir yere gönderilmez. Ana sayfadaki \"Hepsini sil\" ile ya da tarayıcının site verilerini temizleyerek silebilirsin."
   },
   "notfound": {
     "title": "Sayfa bulunamadı | {site_name}",
@@ -653,5 +711,505 @@
     "h1": "Bu sayfa bulunamadı",
     "lead": "Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Aşağıdaki hesaplama araçlarından birini seçebilirsin.",
     "home": "Ana sayfaya dön"
+  },
+  "cat": {
+    "calisma": {
+      "name": "Maaş ve çalışma hayatı",
+      "desc": "Maaş, tazminat, işsizlik maaşı, fazla mesai, izin ve emekli zammı."
+    },
+    "finans": {
+      "name": "Kredi, faiz ve vergi",
+      "desc": "Kredi taksiti, mevduat getirisi, enflasyon ve KDV."
+    },
+    "ev": {
+      "name": "Ev ve kira",
+      "desc": "Kira artışı, tapu harcı ve emlakçı komisyonu."
+    },
+    "arac": {
+      "name": "Yol ve yakıt",
+      "desc": "Yakıt masrafı ve kurye kazancı."
+    },
+    "gunluk": {
+      "name": "Günlük hesaplar",
+      "desc": "Yüzde, indirim ve yaş hesaplama."
+    }
+  },
+  "saved": {
+    "save": "Kaydet",
+    "done": "Hesaplama kaydedildi. Bu cihazdan tekrar girdiğinde burada göreceksin.",
+    "failed": "Kaydedilemedi: tarayıcın kayıt yapmaya izin vermiyor (gizli sekme olabilir).",
+    "title": "Kaydettiğin hesaplamalar",
+    "home_title": "Kaydettiğin hesaplamalar",
+    "note": "Bu liste yalnızca bu cihazda, tarayıcında saklanır; kimseyle paylaşılmaz.",
+    "delete": "Bu kaydı sil",
+    "clear": "Hepsini sil"
+  },
+  "issizlik": {
+    "title": "İşsizlik Maaşı Hesaplama {yil}: Ne Kadar ve Kaç Ay Alırım? | {site_name}",
+    "description": "İşsizlik maaşı hesaplama: son 4 aylık brüt maaşına ve prim gününe göre aylık net işsizlik ödeneğini, kaç ay alacağını ve en yüksek tutarı hesapla. {yil} rakamlarıyla.",
+    "h1": "İşsizlik Maaşı Hesaplama {yil}",
+    "lead": "Son dört ayın ortalama brüt maaşını ve son üç yıldaki prim gününü yaz; ayda ne kadar işsizlik maaşı alacağını ve kaç ay süreceğini gör.",
+    "avg": "Son 4 ayın ortalama brüt maaşı",
+    "avg_help": "İşten çıkmadan önceki son dört ayın brüt maaşlarını toplayıp dörde böl. Bordronda \"brüt\" yazan tutar.",
+    "days": "Son 3 yılda ödenen prim günü",
+    "days_help": "e-Devlet'te \"SGK Tescil ve Hizmet Dökümü\"nden bakabilirsin. 600 günden azsa ödenek çıkmaz.",
+    "cond_120": "Son 120 gün kesintisiz çalıştım",
+    "cond_fault": "İşten kendi isteğim ve kusurum olmadan ayrıldım (işten çıkarılma, iş yeri kapanması, haklı nedenle fesih vb.)",
+    "r_net": "Aylık net işsizlik maaşı",
+    "r_months": "Ödeme süresi",
+    "r_total": "Toplam alacağın (net)",
+    "months_val": "{months} ay ({days} gün)",
+    "l_raw": "Ortalama brüt maaşın %40'ı",
+    "l_cap": "En yüksek tutar (brüt asgari ücretin %80'i)",
+    "l_gross": "Ödenecek brüt tutar",
+    "l_stamp": "Damga vergisi ({rate})",
+    "capped": "Ortalama maaşının %40'ı en yüksek tutarı geçtiği için en yüksek tutar ({cap}) uygulandı.",
+    "not_eligible_days": "Son 3 yılda en az 600 gün prim ödenmiş olması gerekiyor; bu yüzden işsizlik maaşı çıkmıyor.",
+    "not_eligible_cond": "İşsizlik maaşı için son 120 gün kesintisiz çalışmış ve işten kendi isteğin ve kusurun olmadan ayrılmış olman gerekiyor. Yukarıdaki iki kutuyu kontrol et.",
+    "apply_note": "İşten ayrıldıktan sonra 30 gün içinde e-Devlet'ten ya da İŞKUR'dan başvurmalısın. Geç başvurursan gecikilen gün kadar ödeme süren kısalır.",
+    "example": "{year} yılında brüt asgari ücret {min}. Bu yüzden en yüksek işsizlik maaşı brüt {cap}, damga vergisi düşülünce net {capnet}. Asgari ücretle çalışmış biri ise ayda net {lownet} alır.",
+    "share": "İşsizlik maaşım ayda net {net}, toplam {months} ay. Kaç Para ile hesapladım:",
+    "how_intro": "İşsizlik maaşının (işsizlik ödeneği) tutarı ve süresi 4447 sayılı İşsizlik Sigortası Kanunu'nda yazılıdır.",
+    "how": [
+      "Aylık brüt ödenek = son 4 ayın ortalama brüt kazancı × %40.",
+      "Bu tutar, o yılın brüt asgari ücretinin %80'ini geçemez; geçerse %80 ödenir.",
+      "Ödenekten gelir vergisi ve SGK primi kesilmez, yalnızca damga vergisi kesilir.",
+      "Süre son 3 yıldaki prim gününe bağlıdır: 600 gün → 180 gün (6 ay), 900 gün → 240 gün (8 ay), 1080 gün → 300 gün (10 ay)."
+    ],
+    "faq": [
+      {
+        "q": "İşsizlik maaşı almak için şartlar neler?",
+        "a": "İşten kendi isteğin ve kusurun olmadan ayrılmış olman, ayrılmadan önceki son 120 gün kesintisiz prim ödenmiş olması, son 3 yılda en az 600 gün prim ödenmiş olması ve ayrıldıktan sonraki 30 gün içinde İŞKUR'a başvurman gerekir."
+      },
+      {
+        "q": "İstifa edersem işsizlik maaşı alabilir miyim?",
+        "a": "Normal istifada alamazsın. Ancak maaşın ödenmemesi gibi kanundaki haklı nedenlerle iş sözleşmesini sen feshettiysen işsizlik maaşı alabilirsin."
+      },
+      {
+        "q": "İşsizlik maaşı en fazla ne kadar olur?",
+        "a": "Aylık brüt tutar, brüt asgari ücretin %80'ini geçemez. Güncel en yüksek tutar bu sayfanın örnek bölümünde ve oranlar tablosunda yazar."
+      },
+      {
+        "q": "İşsizlik maaşından kesinti yapılır mı?",
+        "a": "Yalnızca damga vergisi kesilir. Gelir vergisi ve SGK primi kesilmez."
+      }
+    ]
+  },
+  "ihbar": {
+    "title": "İhbar Tazminatı Hesaplama {yil}: Kaç Hafta, Ne Kadar? | {site_name}",
+    "description": "İhbar tazminatı hesaplama: işe giriş ve çıkış tarihine göre ihbar süreni (2, 4, 6, 8 hafta) ve brüt maaşınla gelir ve damga vergisi düşülmüş net ihbar tazminatını hesapla.",
+    "h1": "İhbar Tazminatı Hesaplama {yil}",
+    "lead": "İşe giriş ve çıkış tarihini, brüt maaşını yaz; kanuna göre kaç haftalık ihbar süren olduğunu ve vergiler düşülünce eline geçecek ihbar tazminatını gör.",
+    "r_net": "Net ihbar tazminatı",
+    "r_weeks": "İhbar süresi",
+    "r_service": "Çalışma süresi",
+    "weeks_val": "{weeks} hafta ({days} gün)",
+    "l_base": "Giydirilmiş brüt ücret",
+    "l_gross": "Brüt ihbar tazminatı ({days} günlük ücret)",
+    "l_tax": "Gelir vergisi ({rate})",
+    "l_stamp": "Damga vergisi ({rate})",
+    "tax": "Gelir vergisi dilimin",
+    "tax_help": "İhbar tazminatı o yılki diğer kazançlarınla birlikte vergilenir. Yıl içinde kazandığın toplam brüte göre dilimin değişir; bilmiyorsan bordrondaki son dilime bak.",
+    "example": "Aynı işyerinde 4 yıl çalışmış, brüt 40.000 TL maaş alan biri 8 haftalık (56 gün) ihbar süresine sahiptir: brüt ihbar tazminatı 74.666,67 TL olur. %15 vergi diliminde gelir ve damga vergisi düşülünce net {net} eder.",
+    "share": "İhbar tazminatım {weeks} hafta için net {net}. Kaç Para ile hesapladım:",
+    "how_intro": "İhbar süresi İş Kanunu'nun 17. maddesinde yazar. İşveren bu süreyi beklemeden ya da süreye ait ücreti peşin ödemeden iş sözleşmesini sona erdirirse ihbar tazminatı öder.",
+    "how": [
+      "Çalışma süresi 6 aydan azsa 2 hafta, 6 ay ile 1,5 yıl arası 4 hafta, 1,5 ile 3 yıl arası 6 hafta, 3 yıldan fazlaysa 8 hafta.",
+      "Günlük brüt ücret = (aylık brüt maaş + düzenli yan ödemeler) ÷ 30.",
+      "Brüt ihbar tazminatı = günlük brüt ücret × ihbar süresindeki gün sayısı.",
+      "Gelir vergisi (dilimine göre) ve damga vergisi kesilir; SGK primi kesilmez."
+    ],
+    "faq": [
+      {
+        "q": "İstifa edersem ihbar tazminatı alır mıyım?",
+        "a": "Hayır. İhbar tazminatını, bildirim süresine uymadan sözleşmeyi bitiren taraf öder. Sen istifa edip ihbar süresini beklemeden ayrılırsan işverene ihbar tazminatı ödemen gerekebilir."
+      },
+      {
+        "q": "İhbar tazminatından SGK primi kesilir mi?",
+        "a": "Kesilmez. İhbar tazminatından yalnızca gelir vergisi ve damga vergisi kesilir."
+      },
+      {
+        "q": "Kıdem ve ihbar tazminatı birlikte alınır mı?",
+        "a": "Evet, işveren seni bildirim süresi vermeden çıkardıysa ve kıdem şartlarını da sağlıyorsan ikisini birlikte alırsın. Kıdem tazminatını ayrı araçla hesaplayabilirsin."
+      }
+    ]
+  },
+  "mesai": {
+    "title": "Fazla Mesai Ücreti Hesaplama {yil}: Saatlik Ücret ve %50 Zam | {site_name}",
+    "description": "Fazla mesai hesaplama: brüt maaşından saatlik ücretini, %50 zamlı fazla mesai, %25 zamlı fazla sürelerle çalışma ve resmî tatil (bayram) çalışması ücretini brüt ve net olarak hesapla.",
+    "h1": "Fazla Mesai Ücreti Hesaplama {yil}",
+    "lead": "Brüt maaşını ve bu ay kaç saat fazla çalıştığını yaz; saatlik ücretini ve fazla mesai karşılığında ne kadar alacağını gör.",
+    "gross": "Aylık brüt maaş",
+    "hours50": "Fazla mesai saati (%50 zamlı)",
+    "hours50_help": "Haftalık 45 saati aşan çalışma.",
+    "hours25": "Fazla sürelerle çalışma saati (%25 zamlı)",
+    "hours25_help": "Sözleşmende haftalık çalışma 45 saatten azsa, sözleşmedeki saati aşan ama 45 saati geçmeyen çalışma. Yoksa 0 bırak.",
+    "holiday": "Resmî tatilde / bayramda çalışılan gün",
+    "holiday_help": "Ulusal bayram ve genel tatilde çalıştığın her gün için ayrıca bir günlük ücret alırsın.",
+    "tax": "Gelir vergisi dilimin",
+    "tax_help": "Fazla mesai, maaşınla birlikte vergilenir. Bordrondaki son dilimi seç.",
+    "r_total": "Fazla mesai brüt",
+    "r_net": "Fazla mesai net",
+    "r_hourly": "Saatlik brüt ücretin",
+    "l_hourly": "Saatlik ücret (brüt maaş ÷ 225)",
+    "l_ot": "%50 zamlı fazla mesai ({h} saat × {rate})",
+    "l_ext": "%25 zamlı fazla sürelerle çalışma ({h} saat × {rate})",
+    "l_hol": "Resmî tatil çalışması ({d} gün × {rate})",
+    "l_sgk": "SGK ve işsizlik sigortası primi ({rate})",
+    "l_tax": "Gelir vergisi ({rate})",
+    "l_stamp": "Damga vergisi ({rate})",
+    "ceiling_note": "Maaşın SGK tavanına yakınsa prim daha az kesilebilir; bu durumda netin biraz daha yüksek olur.",
+    "example": "Brüt maaşı 45.000 TL olan birinin saatlik ücreti 200 TL'dir. Fazla mesainin saati 300 TL olur; ayda 10 saat fazla mesai brüt 3.000 TL eder.",
+    "share": "Fazla mesai ücretim brüt {gross}, net {net}. Kaç Para ile hesapladım:",
+    "how_intro": "Fazla çalışma ücreti İş Kanunu'nun 41. maddesine, resmî tatil çalışması 47. maddesine göre hesaplanır.",
+    "how": [
+      "Saatlik ücret = aylık brüt maaş ÷ 225 (haftalık 45 saat üzerinden aylık çalışma süresi).",
+      "Fazla mesai: her saat için saatlik ücretin %50 fazlası, yani 1,5 katı ödenir.",
+      "Fazla sürelerle çalışma: her saat için saatlik ücretin %25 fazlası, yani 1,25 katı ödenir.",
+      "Ulusal bayram ve genel tatilde çalışılan her gün için ayrıca bir günlük ücret (aylık brüt ÷ 30) ödenir.",
+      "Net için brütten SGK ve işsizlik sigortası primi, seçtiğin dilimden gelir vergisi ve damga vergisi düşülür."
+    ],
+    "faq": [
+      {
+        "q": "Yılda en fazla kaç saat fazla mesai yapılabilir?",
+        "a": "İş Kanunu'na göre fazla çalışmanın toplamı yılda 270 saati geçemez. Fazla mesai için işçinin onayı alınır."
+      },
+      {
+        "q": "Fazla mesai yerine izin kullanabilir miyim?",
+        "a": "İstersen fazla mesai ücreti yerine serbest zaman kullanabilirsin: her bir saat fazla mesai için 1 saat 30 dakika, fazla sürelerle çalışmada her saat için 1 saat 15 dakika serbest zaman verilir."
+      },
+      {
+        "q": "Saatlik ücret neden 225'e bölünerek bulunuyor?",
+        "a": "Haftalık en fazla çalışma süresi 45 saattir. Aylık maaş 30 günü karşıladığı için 45 saat × 30 ÷ 6 = 225 saat aylık çalışma süresi kabul edilir."
+      }
+    ]
+  },
+  "izin": {
+    "title": "Yıllık İzin Hesaplama {yil}: Kaç Gün İzin Hakkım Var? | {site_name}",
+    "description": "Yıllık izin hesaplama: işe giriş tarihine ve yaşına göre İş Kanunu'na göre kaç gün yıllık ücretli izin hakkın olduğunu öğren. 14, 20 ve 26 gün kuralları.",
+    "h1": "Yıllık İzin Hesaplama",
+    "lead": "İşe giriş tarihini ve istersen doğum tarihini yaz; kanuna göre kaç gün yıllık ücretli izin hakkın olduğunu gör.",
+    "start": "İşe giriş tarihi",
+    "ref": "Hangi tarih itibarıyla?",
+    "birth": "Doğum tarihin (isteğe bağlı)",
+    "birth_help": "18 yaş ve altı ile 50 yaş ve üstü çalışanların izni 20 günden az olamaz.",
+    "underground": "Yer altı işlerinde (maden vb.) çalışıyorum",
+    "r_days": "Yıllık izin hakkın",
+    "r_service": "Çalışma süren",
+    "r_next": "Bir sonraki hak",
+    "days_val": "{n} gün",
+    "next_val": "{date}: {n} gün",
+    "age_rule": "Yaşın ({age}) nedeniyle izin süren en az 20 gün olarak hesaplandı.",
+    "not_yet": "Yıllık izne hak kazanmak için işe girdiğin tarihten itibaren 1 yıl doldurmalısın. {date} tarihinde {n} gün izin hakkın olacak.",
+    "law": "Bu hesap İş Kanunu'nun 53. maddesine göre yapılır; yıla göre değişen bir rakam kullanılmaz.",
+    "example": "2020'de işe girmiş, 30 yaşında bir çalışan 6. yılını doldurduğu için 20 gün yıllık izin hakkına sahiptir. 15. yılını doldurduğunda 26 güne çıkar.",
+    "share": "Yıllık izin hakkım {days} gün. Kaç Para ile hesapladım:",
+    "how_intro": "Yıllık ücretli izin, aynı işyerinde en az 1 yıl çalışınca hak edilir ve süresi kıdeme göre artar.",
+    "how": [
+      "1 yıldan 5 yıla kadar (5 yıl dahil) çalışanlar: en az 14 gün.",
+      "5 yıldan fazla, 15 yıldan az çalışanlar: en az 20 gün.",
+      "15 yıl (dahil) ve daha fazla çalışanlar: en az 26 gün.",
+      "18 yaş ve altı ile 50 yaş ve üstü çalışanlar: en az 20 gün.",
+      "Yer altı işlerinde çalışanlara bu sürelere 4 gün eklenir."
+    ],
+    "faq": [
+      {
+        "q": "Hafta sonu ve bayramlar izinden sayılır mı?",
+        "a": "Hayır. İzin süresine denk gelen hafta tatili, ulusal bayram ve genel tatil günleri yıllık izin süresinden sayılmaz."
+      },
+      {
+        "q": "Yıllık izin bölünebilir mi?",
+        "a": "Taraflar anlaşırsa izin, bir bölümü 10 günden az olmamak üzere en fazla üç parçaya bölünebilir."
+      },
+      {
+        "q": "Kullanmadığım izinler ne olur?",
+        "a": "İş sözleşmen herhangi bir nedenle sona ererse kullanmadığın izinlerin ücreti son maaşın üzerinden sana ödenir."
+      }
+    ]
+  },
+  "kredi": {
+    "title": "Kredi Hesaplama {yil}: Taksit, Faiz ve Ödeme Planı | {site_name}",
+    "description": "Kredi hesaplama: ihtiyaç, taşıt ve konut kredisinde aylık taksit, toplam geri ödeme, faiz, KKDF ve BSMV tutarını ve ay ay ödeme planını hesapla.",
+    "h1": "Kredi Hesaplama {yil}",
+    "lead": "Çekmek istediğin tutarı, bankanın aylık faiz oranını ve vadeyi yaz; aylık taksitini, toplam ne kadar geri ödeyeceğini ve ödeme planını gör.",
+    "type": "Kredi türü",
+    "t_consumer": "İhtiyaç",
+    "t_vehicle": "Taşıt",
+    "t_housing": "Konut",
+    "amount": "Kredi tutarı",
+    "rate": "Aylık faiz oranı",
+    "rate_help": "Bankanın verdiği aylık oran (ör. %3,49). Yıllık oran yazma.",
+    "term": "Vade (ay)",
+    "r_payment": "Aylık taksit",
+    "r_total": "Toplam geri ödeme",
+    "r_cost": "Toplam faiz ve vergi",
+    "l_principal": "Kredi tutarı",
+    "l_interest": "Faiz",
+    "l_kkdf": "KKDF ({rate})",
+    "l_bsmv": "BSMV ({rate})",
+    "l_total": "Toplam geri ödeme",
+    "housing_note": "Konut kredilerinde KKDF ve BSMV alınmaz.",
+    "fees_note": "Bankanın alabileceği tahsis ücreti, sigorta ve ekspertiz gibi masraflar bu hesaba dahil değildir.",
+    "plan": "Ay ay ödeme planı",
+    "p_month": "Ay",
+    "p_payment": "Taksit",
+    "p_principal": "Anapara",
+    "p_interest": "Faiz",
+    "p_tax": "KKDF + BSMV",
+    "p_balance": "Kalan",
+    "example": "100.000 TL'lik ihtiyaç kredisini aylık %3 faizle 12 ay vadeyle çekersen, faize KKDF ve BSMV eklendiği için aylık taksitin {payment}, toplam geri ödemen {total} olur.",
+    "share": "{amount} kredinin aylık taksiti {payment}, toplam geri ödeme {total}. Kaç Para ile hesapladım:",
+    "how_intro": "Bankalar taksitli kredilerde her ay aynı tutarı ödediğin eşit taksit yöntemini kullanır.",
+    "how": [
+      "İhtiyaç ve taşıt kredisinde faize KKDF ve BSMV eklenir; vergili aylık oran = faiz × (1 + KKDF + BSMV).",
+      "Aylık taksit = tutar × vergili oran ÷ (1 − (1 + vergili oran)^−vade).",
+      "Her ay önce kalan borcun faizi ve vergisi ödenir, taksitin kalanı anaparadan düşer.",
+      "Konut kredisinde KKDF ve BSMV yoktur; taksit doğrudan faiz oranıyla hesaplanır."
+    ],
+    "faq": [
+      {
+        "q": "KKDF ve BSMV nedir?",
+        "a": "KKDF (Kaynak Kullanımını Destekleme Fonu) ve BSMV (Banka ve Sigorta Muameleleri Vergisi), tüketici kredilerinde ödediğin faiz üzerinden alınır. Güncel oranlar ve kaynakları bu sayfadaki oranlar tablosunda yazar; konut kredisinde alınmaz."
+      },
+      {
+        "q": "Aylık faiz ile yıllık faiz farkı nedir?",
+        "a": "Bankalar kredi faizini genelde aylık oran olarak ilan eder. Bu araca bankanın ilan ettiği aylık oranı yaz."
+      },
+      {
+        "q": "Hesapladığım taksit bankanınkinden neden biraz farklı?",
+        "a": "Bankalar ilk taksit tarihine kadar geçen gün sayısına göre küçük farklar uygulayabilir, ayrıca dosya masrafı ve sigorta ekleyebilir. Kesin tutar için bankanın ödeme planına bak."
+      }
+    ]
+  },
+  "mevduat": {
+    "title": "Mevduat Faizi Hesaplama {yil}: Net Getiri ve Stopaj | {site_name}",
+    "description": "Mevduat faizi hesaplama: yatıracağın tutar, yıllık faiz oranı ve vade gününe göre stopaj (vergi) düşülmüş net faiz getirisini ve vade sonu toplam paranı hesapla.",
+    "h1": "Mevduat Faizi Hesaplama {yil}",
+    "lead": "Bankaya yatıracağın tutarı, bankanın yıllık faiz oranını ve vadeyi yaz; vade sonunda stopaj düşülünce eline geçecek net faizi gör.",
+    "amount": "Yatırılacak tutar",
+    "rate": "Yıllık faiz oranı",
+    "rate_help": "Bankanın ilan ettiği yıllık brüt oran (ör. %40).",
+    "days": "Vade (gün)",
+    "days_help": "Bankalar genelde 32 gün, 92 gün, 181 gün gibi vadeler sunar.",
+    "wh": "Stopaj (vergi) oranı",
+    "wh_help": "Boş bırakırsan vadeye göre yürürlükteki oran kullanılır.",
+    "wh_missing": "Yürürlükteki stopaj oranı için yeni karar henüz yayımlanmadı. Bankanın uyguladığı oranı stopaj kutusuna yazarak hesaplayabilirsin.",
+    "r_net": "Net faiz getirisi",
+    "r_total": "Vade sonu toplam",
+    "r_gross": "Brüt faiz",
+    "l_gross": "Brüt faiz",
+    "l_tax": "Stopaj ({rate})",
+    "l_net": "Net faiz",
+    "l_total": "Vade sonu toplam",
+    "l_eff": "Net yıllık getiri oranı",
+    "example": "100.000 TL'yi yıllık %45 faizle 32 günlüğüne yatırırsan brüt faiz 3.945,21 TL olur. {rate} stopaj düşülünce net getirin {net} eder.",
+    "share": "{amount} için {days} günde net faiz getirisi {net}. Kaç Para ile hesapladım:",
+    "how_intro": "Vadeli mevduatta faiz gün hesabıyla işler ve faiz gelirinden stopaj adı verilen vergi kesilir.",
+    "how": [
+      "Brüt faiz = tutar × yıllık faiz oranı × vade (gün) ÷ 365.",
+      "Stopaj = brüt faiz × vadeye göre stopaj oranı. Vadesiz ve 6 aya kadar, 1 yıla kadar ve 1 yıldan uzun vadeler için oran farklıdır.",
+      "Net faiz = brüt faiz − stopaj. Vade sonunda hesabında anapara + net faiz olur."
+    ],
+    "faq": [
+      {
+        "q": "Mevduat stopaj oranı kaç?",
+        "a": "Stopaj oranı Cumhurbaşkanı Kararı ile belirlenir ve vadeye göre değişir. Güncel oranlar, geçerlilik tarihi ve kaynakları bu sayfadaki oranlar tablosunda yazar."
+      },
+      {
+        "q": "32 günlük faiz nasıl hesaplanır?",
+        "a": "Tutar × yıllık faiz × 32 ÷ 365 formülüyle brüt faiz bulunur, ardından 6 aya kadar vadeler için geçerli stopaj düşülür."
+      },
+      {
+        "q": "Faiz getirisi için ayrıca vergi beyannamesi verir miyim?",
+        "a": "Mevduat faizinden stopaj kesildiği için bu gelir için ayrıca beyanname vermen gerekmez."
+      }
+    ]
+  },
+  "enflasyon": {
+    "title": "Enflasyon Hesaplama: Paranın Bugünkü Değeri (TÜFE) | {site_name}",
+    "description": "Enflasyon hesaplama: geçmiş bir yılın sonundaki paranın TÜFE'ye göre bugünkü karşılığını, toplam enflasyonu ve kaybedilen alım gücünü resmî verilerle hesapla.",
+    "h1": "Enflasyon Hesaplama",
+    "lead": "Bir yılın sonundaki tutarı yaz, hangi yıla kadar baktığını seç; aynı alım gücü için kaç TL gerektiğini ve paranın ne kadar değer kaybettiğini gör.",
+    "amount": "Tutar",
+    "from": "Hangi yılın sonundaki para?",
+    "to": "Hangi yılın sonuna göre?",
+    "r_value": "Karşılığı",
+    "r_cum": "Toplam enflasyon",
+    "r_lost": "Alım gücü kaybı",
+    "real": "{to} sonundaki {amount}, {from} sonundaki fiyatlarla {real} değerindedir.",
+    "latest": "Son açıklanan: {month} itibarıyla yıllık enflasyon {rate}.",
+    "table_year": "Yıl",
+    "table_rate": "Yıl sonu yıllık enflasyon (TÜFE)",
+    "example": "2020 sonunda 1.000 TL olan bir sepet, aynı ürünlerle 2025 sonunda {value} tutuyordu. Toplam enflasyon {cum}.",
+    "share": "{from} sonundaki {amount}, {to} sonunda {value} ediyor (toplam enflasyon {cum}). Kaç Para ile hesapladım:",
+    "how_intro": "Hesap, TÜİK'in açıkladığı ve TCMB'nin yayımladığı tüketici fiyat endeksindeki (TÜFE) yıl sonu (Aralık) yıllık değişimlerle yapılır.",
+    "how": [
+      "Her yılın Aralık ayındaki yıllık TÜFE değişimi alınır.",
+      "Başlangıç yılından sonraki her yıl için (1 + o yılın enflasyonu) çarpılır; bu, toplam fiyat artışını verir.",
+      "Karşılık = tutar × toplam artış. Alım gücü kaybı = 1 − 1 ÷ toplam artış.",
+      "Yeni yılın Aralık rakamı açıklandığında listeye kendiliğinden eklenir."
+    ],
+    "faq": [
+      {
+        "q": "Veriler nereden geliyor?",
+        "a": "Türkiye Cumhuriyet Merkez Bankası'nın yayımladığı resmî TÜFE tablosundan (TÜİK verisi). Her yılın sonundaki yıllık enflasyon kullanılır; kaynak bağlantısı tabloda yazar."
+      },
+      {
+        "q": "Ay ay hesaplama neden yok?",
+        "a": "Yıl sonu rakamları kesinleşmiş resmî rakamlar olduğu için hesabı yıl sonları arasında yapıyoruz. Böylece sonuç resmî verilerle uyumlu olur."
+      },
+      {
+        "q": "Alım gücü kaybı ne demek?",
+        "a": "Paranın aynı ürünlerden ne kadar daha az alabildiğini gösterir. Örneğin %50 alım gücü kaybı, aynı paranın artık yarısı kadar ürün aldığı anlamına gelir."
+      }
+    ]
+  },
+  "kdv": {
+    "title": "KDV Hesaplama {yil}: KDV Dahil ve Hariç Fiyat | {site_name}",
+    "description": "KDV hesaplama: KDV dahil fiyattan KDV'yi ayır ya da KDV hariç fiyata %1, %10 veya %20 KDV ekle. Matrah, KDV tutarı ve toplam fiyatı anında gör.",
+    "h1": "KDV Hesaplama",
+    "lead": "Fiyatı yaz, KDV'nin dahil olup olmadığını ve oranı seç; KDV tutarını, KDV hariç fiyatı ve toplamı gör.",
+    "amount": "Tutar",
+    "mode": "Bu fiyatta KDV",
+    "m_excl": "Hariç (KDV ekle)",
+    "m_incl": "Dahil (KDV'yi ayır)",
+    "rate": "KDV oranı",
+    "other": "Başka oran",
+    "other_help": "Listedeki oranlardan biri değilse buraya yaz.",
+    "r_vat": "KDV tutarı",
+    "r_base": "KDV hariç fiyat",
+    "r_total": "KDV dahil fiyat",
+    "law": "Türkiye'de KDV oranları %1, %10 ve %20'dir (genel oran 10 Temmuz 2023'ten beri %20). Oran, mal ya da hizmete göre değişir; ürününe uygulanan oran faturada yazar.",
+    "example": "KDV dahil 1.200 TL'lik bir ürünün %20 KDV'si 200 TL, KDV hariç fiyatı 1.000 TL'dir.",
+    "share": "{total} fiyatın KDV'si {vat}, KDV hariç fiyat {base}. Kaç Para ile hesapladım:",
+    "how_intro": "KDV, satış fiyatına eklenen bir vergidir.",
+    "how": [
+      "KDV hariç fiyata ekleme: KDV = fiyat × oran; KDV dahil fiyat = fiyat + KDV.",
+      "KDV dahil fiyattan ayırma: KDV hariç fiyat = fiyat ÷ (1 + oran); KDV = fiyat − KDV hariç fiyat.",
+      "Dahil fiyattan ayırırken fiyatı oranla çarpmak yanlış sonuç verir; fiyat (1 + oran)'a bölünür."
+    ],
+    "faq": [
+      {
+        "q": "KDV oranları kaç?",
+        "a": "Genel oran %20'dir. Bazı temel gıda ürünleri ve hizmetler için %1 veya %10 uygulanır. Ürününe uygulanan oran faturada yazar."
+      },
+      {
+        "q": "KDV dahil fiyattan KDV nasıl çıkarılır?",
+        "a": "Fiyatı (1 + KDV oranı) ile böl. Örneğin %20 KDV dahil 1.200 TL'yi 1,20'ye bölersen KDV hariç fiyat 1.000 TL olur, aradaki 200 TL KDV'dir."
+      }
+    ]
+  },
+  "yakit": {
+    "title": "Yakıt Masrafı Hesaplama {yil}: Benzin, Motorin Yol Maliyeti | {site_name}",
+    "description": "Yakıt hesaplama: gideceğin mesafe, aracının 100 km'de yaktığı yakıt ve güncel benzin/motorin fiyatıyla yol masrafını, gidiş-dönüş ve kişi başı tutarı hesapla.",
+    "h1": "Yakıt Masrafı Hesaplama",
+    "lead": "Mesafeyi ve aracının 100 km'de kaç litre yaktığını yaz; yolculuğun yakıt masrafını, gidiş-dönüş ve kişi başı tutarı gör.",
+    "km": "Mesafe (km)",
+    "consumption": "100 km'de yakıt (litre)",
+    "consumption_help": "Aracının ortalama tüketimi. Bilmiyorsan araç kılavuzuna ya da yol bilgisayarına bak.",
+    "fuel": "Yakıt türü",
+    "gasoline": "Benzin",
+    "diesel": "Motorin",
+    "other": "LPG / diğer",
+    "price": "Litre fiyatı",
+    "price_help": "Boş bırakırsan İstanbul güncel pompa fiyatı kullanılır.",
+    "price_need": "LPG veya başka bir yakıt için litre fiyatını yazmalısın.",
+    "people": "Kaç kişi paylaşacak?",
+    "r_cost": "Yakıt masrafı",
+    "r_round": "Gidiş-dönüş",
+    "r_person": "Kişi başı",
+    "l_litres": "Harcanacak yakıt",
+    "l_price": "Litre fiyatı",
+    "l_perkm": "Kilometre başı",
+    "example": "100 km'de 6 litre yakan bir araçla 450 km'lik yol 27 litre yakıt harcar. Litresi {price} olan benzinle masraf {cost} eder.",
+    "share": "{km} km yolun yakıt masrafı {cost}. Kaç Para ile hesapladım:",
+    "how_intro": "Yakıt masrafı, gidilecek yol ve aracın tüketimiyle hesaplanır.",
+    "how": [
+      "Harcanacak yakıt (litre) = mesafe × 100 km'deki tüketim ÷ 100.",
+      "Yakıt masrafı = litre × litre fiyatı. Litre fiyatı, iki büyük akaryakıt şirketinin İstanbul fiyatlarının ortalamasıdır ve her gün güncellenir.",
+      "Kişi başı tutar = masraf ÷ kişi sayısı."
+    ],
+    "faq": [
+      {
+        "q": "Benzin fiyatı hangi şehre göre?",
+        "a": "Varsayılan fiyat İstanbul'daki iki büyük akaryakıt şirketinin ortalamasıdır. Bulunduğun ildeki fiyat farklıysa litre fiyatı kutusuna kendin yazabilirsin."
+      },
+      {
+        "q": "Aracımın gerçek tüketimi neden farklı çıkıyor?",
+        "a": "Trafik, hız, klima ve yük tüketimi değiştirir. Şehir içinde tüketim genelde şehir dışından yüksektir."
+      }
+    ]
+  },
+  "yuzde": {
+    "title": "Yüzde ve İndirim Hesaplama: İndirimli Fiyat, Zam Oranı | {site_name}",
+    "description": "Yüzde hesaplama: indirimli fiyatı, bir sayının yüzde kaçını ve iki fiyat arasındaki artış veya indirim oranını tek sayfada hesapla.",
+    "h1": "Yüzde ve İndirim Hesaplama",
+    "lead": "İndirimli fiyatı, bir tutarın yüzdesini ya da iki fiyat arasındaki değişimin yüzde kaç olduğunu hesapla.",
+    "mode": "Ne hesaplamak istiyorsun?",
+    "m_discount": "İndirimli fiyat",
+    "m_percent": "Sayının yüzdesi",
+    "m_change": "Değişim oranı",
+    "a_discount": "Fiyat",
+    "b_discount": "İndirim oranı (%)",
+    "a_percent": "Sayı",
+    "b_percent": "Yüzde (%)",
+    "a_change": "Eski fiyat",
+    "b_change": "Yeni fiyat",
+    "r_price": "İndirimli fiyat",
+    "r_off": "İndirim tutarı",
+    "r_percent": "Sonuç",
+    "r_change": "Değişim oranı",
+    "r_diff": "Fark",
+    "up": "artış",
+    "down": "düşüş",
+    "law": "Bu hesaplarda resmî bir rakam kullanılmaz; yalnızca yazdığın rakamlarla hesaplanır.",
+    "example": "1.250 TL'lik bir ürüne %30 indirim yapılırsa indirim 375 TL, yeni fiyat 875 TL olur. Fiyatı 800 TL'den 1.000 TL'ye çıkan ürüne %25 zam yapılmıştır.",
+    "share": "{text}. Kaç Para ile hesapladım:",
+    "how_intro": "Yüzde hesapları üç basit formülle yapılır.",
+    "how": [
+      "İndirimli fiyat = fiyat × (1 − indirim oranı ÷ 100).",
+      "Bir sayının yüzdesi = sayı × yüzde ÷ 100.",
+      "Değişim oranı = (yeni − eski) ÷ eski × 100."
+    ],
+    "faq": [
+      {
+        "q": "%20 indirim üstüne %10 indirim %30 eder mi?",
+        "a": "Hayır. Önce %20, sonra kalan fiyata %10 indirim yapılır; toplam indirim %28 olur."
+      },
+      {
+        "q": "Fiyat %50 artıp sonra %50 düşerse eski fiyata döner mi?",
+        "a": "Dönmez. 100 TL %50 artınca 150 TL olur, sonra %50 düşünce 75 TL'ye iner."
+      }
+    ]
+  },
+  "yas": {
+    "title": "Yaş Hesaplama: Kaç Yaşındayım? Yıl, Ay, Gün | {site_name}",
+    "description": "Yaş hesaplama: doğum tarihine göre tam yaşını yıl, ay ve gün olarak, yaşadığın toplam gün sayısını ve bir sonraki doğum gününe kalan günü hesapla.",
+    "h1": "Yaş Hesaplama",
+    "lead": "Doğum tarihini yaz; tam yaşını yıl, ay ve gün olarak, bugüne kadar yaşadığın gün sayısını ve doğum gününe kaç gün kaldığını gör.",
+    "birth": "Doğum tarihi",
+    "ref": "Hangi tarihe göre?",
+    "r_age": "Yaşın",
+    "r_days": "Yaşadığın gün",
+    "r_next": "Doğum gününe",
+    "age_val": "{y} yıl {m} ay {d} gün",
+    "next_val": "{n} gün",
+    "today": "Bugün doğum günün! İyi ki doğdun.",
+    "l_months": "Toplam ay",
+    "l_weeks": "Toplam hafta",
+    "law": "Bu hesapta resmî bir rakam kullanılmaz; yalnızca takvim günleri sayılır. 29 Şubat doğumlular için doğum günü, artık yıl olmayan yıllarda 28 Şubat kabul edilir.",
+    "example": "20 Mayıs 1990'da doğan biri 4 Aralık 2026'da 36 yıl 6 ay 14 günlüktür.",
+    "share": "Yaşım: {age}. Kaç Para ile hesapladım:",
+    "how_intro": "Yaş, doğum tarihinden seçilen tarihe kadar geçen tam yıl, ay ve gün sayılarak bulunur.",
+    "how": [
+      "Önce tam yıllar, sonra kalan tam aylar, en son kalan günler sayılır.",
+      "Toplam gün, iki tarih arasındaki takvim günüdür."
+    ],
+    "faq": [
+      {
+        "q": "Resmî işlerde yaş nasıl hesaplanır?",
+        "a": "Genellikle doğum tarihinden itibaren dolan tam yıllar esas alınır. Bu araç da tam yılı, artan ay ve günleriyle birlikte gösterir."
+      }
+    ]
   }
 }

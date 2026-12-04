@@ -201,6 +201,10 @@ WATCH = [
     ("harçlar genel tebliğ", "Tapu harcı oranı / döner sermaye"),
     ("taşınmaz ticareti", "Emlakçı hizmet bedeli sınırı"),
     ("katma değer vergisi kanunu", "KDV oranı"),
+    ("geçici 67", "Mevduat faizi stopaj oranları"),
+    ("vergi kesintisi oran", "Mevduat faizi stopaj oranları"),
+    ("banka ve sigorta muameleleri vergisi", "Kredi BSMV oranı"),
+    ("kaynak kullanımını destekleme fonu", "Kredi KKDF oranı"),
 ]
 
 

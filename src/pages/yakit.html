@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <div class="row2">
+        <label class="field"><span>{{t:yakit.km}}</span><input name="km" inputmode="numeric" autocomplete="off" value="450"></label>
+        <label class="field"><span>{{t:yakit.consumption}}</span><input name="tuketim" inputmode="decimal" autocomplete="off" value="6"></label>
+      </div>
+      <p class="form-help">{{t:yakit.consumption_help}}</p>
+      <label class="field"><span>{{t:yakit.fuel}}</span><select name="yakit"><option value="benzin">{{t:yakit.gasoline}}</option><option value="dizel">{{t:yakit.diesel}}</option><option value="diger">{{t:yakit.other}}</option></select></label>
+      <label class="field"><span>{{t:yakit.price}}</span><span class="input-tl"><input name="fiyat" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:yakit.price_help}}</small></label>
+      <label class="field"><span>{{t:yakit.people}}</span><input name="kisi" inputmode="numeric" autocomplete="off" value="1"></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

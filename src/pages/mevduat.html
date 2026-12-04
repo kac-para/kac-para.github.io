@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:mevduat.amount}}</span><span class="input-tl"><input name="tutar" inputmode="decimal" autocomplete="off" value="100.000"></span></label>
+      <div class="row2">
+        <label class="field"><span>{{t:mevduat.rate}}</span><span class="input-pct"><input name="faiz" inputmode="decimal" autocomplete="off" value="40"></span></label>
+        <label class="field"><span>{{t:mevduat.days}}</span><input name="gun" inputmode="numeric" autocomplete="off" value="32"></label>
+      </div>
+      <p class="form-help">{{t:mevduat.days_help}}</p>
+      <label class="field"><span>{{t:mevduat.wh}}</span><span class="input-pct"><input name="stopaj" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:mevduat.wh_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

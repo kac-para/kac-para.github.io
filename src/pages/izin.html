@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:izin.start}}</span><input type="date" name="giris" value="2020-03-01" required></label>
+      <label class="field"><span>{{t:izin.ref}}</span><input type="date" name="tarih" required></label>
+      <label class="field"><span>{{t:izin.birth}}</span><input type="date" name="dogum">
+        <small>{{t:izin.birth_help}}</small></label>
+      <label class="check"><input type="checkbox" name="yeralti"> <span>{{t:izin.underground}}</span></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

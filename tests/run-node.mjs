@@ -11,7 +11,7 @@ const realData = await read('../data/parameters.json');
 
 const suite = createSuite();
 registerSalary(suite.test, { fixture, realData });
-registerTools(suite.test, { realData });
+registerTools(suite.test, { realData, inflation: await read('../data/inflation.json') });
 const results = await suite.run();
 
 const icon = { pass: '✔', fail: '✘', skip: '–' };

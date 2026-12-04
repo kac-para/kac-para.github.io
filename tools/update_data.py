@@ -23,11 +23,13 @@ from extract import (RULES, Decision, Finding, decide, extract, fmt, parse_brack
                      tariff_year, tr_lower, watch_hits)
 from fuel import PARAMS as FUEL_PARAMS, collect_fuel, decide_fuel  # noqa: E402
 import evds  # noqa: E402
+import cpi_table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PARAMS = ROOT / "data" / "parameters.json"
 SOURCES = ROOT / "data" / "sources.json"
 LOG = ROOT / "data" / "update-log.json"
+INFLATION = ROOT / "data" / "inflation.json"
 UA = "Mozilla/5.0 (compatible; rate-checker/1.0)"
 MAX_BYTES = 3_000_000
 MAX_YEARLY_GROWTH = 2.5
@@ -333,6 +335,25 @@ def apply_fuel(data, year, fuel_decisions, today, report):
     return changed
 
 
+def update_inflation(fetcher, today, report):
+    """Yıl sonu enflasyon serisini TCMB'nin resmî tablosundan tamamlar."""
+    data = json.loads(INFLATION.read_text(encoding="utf-8"))
+    try:
+        rows = cpi_table.parse_table(fetcher(cpi_table.URL))
+        report["sources"].append({"source": cpi_table.NAME, "ok": True, "items": len(rows)})
+    except Exception as e:  # noqa: BLE001 - kaynak açılmazsa hiçbir şey değişmez
+        report["sources"].append({"source": cpi_table.NAME, "ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
+        return False, data
+    before = data.get("last_checked")
+    changed, updated, conflicts = cpi_table.apply_table(data, rows, today)
+    for u in updated:
+        report["updated"].append({"year": u["param"][-4:], "param": "cpi_annual_december", "value": fmt(u["value"]),
+                                  "status": "verified", "reason": "TCMB resmî TÜFE tablosu"})
+    for c in conflicts:
+        report["conflicts"].append({"year": c["param"][-4:], "param": "cpi_annual_december", "reason": c["reason"]})
+    return changed or before != data.get("last_checked"), data
+
+
 def run(write=False, today=None, fetcher=fetch):
     today = today or datetime.date.today()
     data = json.loads(PARAMS.read_text(encoding="utf-8"))
@@ -355,7 +376,11 @@ def run(write=False, today=None, fetcher=fetch):
     if str(today.year) in data["years"]:
         changed |= apply_fuel(data, str(today.year), decide_fuel(quotes), today, report)
 
+    infl_changed, infl = update_inflation(fetcher, today, report)
+
     if write:
+        if infl_changed:
+            INFLATION.write_text(json.dumps(infl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if changed:
             PARAMS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         LOG.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

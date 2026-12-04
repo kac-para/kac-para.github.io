@@ -74,3 +74,45 @@ if (gaId) {
     open.addEventListener('click', showBanner);
   }
 }
+
+// ---- Ana sayfa: araç arama ve kayıtlı hesaplamalar ----
+const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+const search = document.getElementById('tool-search');
+if (search) {
+  const rows = [...document.querySelectorAll('.tool-list a')];
+  search.addEventListener('input', () => {
+    const words = norm(search.value.trim()).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of rows) {
+      const hay = norm(a.dataset.search || a.textContent);
+      const ok = words.every((w) => hay.includes(w));
+      a.parentElement.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const c of document.querySelectorAll('.cat')) c.hidden = !c.querySelector('li:not([hidden])');
+    document.getElementById('search-empty').hidden = shown > 0;
+  });
+}
+
+const homeSaved = document.getElementById('saved-home');
+if (homeSaved) {
+  import('./saved.js').then((saved) => {
+    const list = document.getElementById('saved-home-list');
+    const draw = () => {
+      const items = saved.list();
+      homeSaved.hidden = items.length === 0;
+      if (!items.length) return;
+      saved.renderList(list, items.slice(0, 8), { t: tr, showTool: true, onChange: draw });
+      const foot = document.createElement('div');
+      foot.className = 'saved-tools';
+      const note = document.createElement('span');
+      note.className = 'muted'; note.textContent = tr('saved.note');
+      const clear = document.createElement('button');
+      clear.type = 'button'; clear.className = 'link-btn'; clear.textContent = tr('saved.clear');
+      clear.addEventListener('click', () => { saved.clear(); draw(); });
+      foot.append(note, clear);
+      list.append(foot);
+    };
+    draw();
+  });
+}

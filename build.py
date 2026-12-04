@@ -129,6 +129,43 @@ def page_extras(page, translations, base, site_name, modified=None):
     return how_html, faq_html, jsonld
 
 
+# Kategori simgeleri (çizgi ikonlar, currentColor ile renklenir)
+ICONS = {
+    "calisma": '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
+    "finans": '<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+    "ev": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    "arac": '<path d="M5 16h14M6 16l1.5-5h9L18 16M7 19v-3M17 19v-3"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/>',
+    "gunluk": '<path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/>',
+}
+
+
+def icon(cat):
+    return ('<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS.get(cat, "")}</svg>')
+
+
+def tool_blocks(site, T, base, current_key=""):
+    """Ana sayfa kategorileri, menü ve sayfa altı bağlantıları; tek listeden üretilir."""
+    esc = html.escape
+    paths = {p["key"]: p["path"] for p in site["pages"] if p.get("key")}
+    nav, home, links = [], [], []
+    for c in site.get("categories", []):
+        cid = c["id"]
+        name = T[f"cat.{cid}.name"]
+        nav.append(f'<a href="{base}/#{cid}">{esc(name)}</a>')
+        rows = "".join(
+            f'<li><a href="{base}{paths[k]}" data-search="{esc((T[f"tools.{k}.name"] + " " + T[f"tools.{k}.desc"] + " " + T.get(f"tools.{k}.keywords", "")).lower())}">'
+            f'<strong>{esc(T[f"tools.{k}.name"])}</strong><span>{esc(T[f"tools.{k}.desc"])}</span></a></li>'
+            for k in c["tools"])
+        home.append(f'<section class="cat" id="{cid}" aria-labelledby="h-{cid}"><h2 id="h-{cid}">{icon(cid)}{esc(name)}</h2>'
+                    f'<p class="cat-desc">{esc(T[f"cat.{cid}.desc"])}</p><ul class="tool-list">{rows}</ul></section>')
+        items = "".join(
+            f'<li><a href="{base}{paths[k]}"' + (' aria-current="page"' if k == current_key else "") + f'>{esc(T[f"tools.{k}.name"])}</a></li>'
+            for k in c["tools"])
+        links.append(f'<div class="link-group"><h3>{esc(name)}</h3><ul>{items}</ul></div>')
+    return "".join(nav), "".join(home), '<div class="link-groups">' + "".join(links) + "</div>"
+
+
 def build():
     site = load_json(ROOT / "site.json")
     lang = site["lang"]
@@ -183,17 +220,20 @@ def build():
             key = f"guide.{kind}"
             guide_html, modified = guides.render_guide(kind, data, year, T)
             tool_key, tool_path = guides.TOOL[kind]
-            body_class = {"maas": "t-teal", "kira": "t-amber", "emekli": "t-blue"}.get(tool_key, "")
         else:
             key = page.get("key", "")
         lastmods[page["path"]] = modified or today
         how_html, faq_html, jsonld = page_extras(page, T, base, site_name, modified)
         # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
-        i18n = {k: v for k, v in T.items() if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site", "consent")}
+        i18n = {k: v for k, v in T.items() if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site", "consent", "saved")}
         if not page.get("guide"):
             i18n.update({k: v for k, v in T.items() if key and k.startswith(key + ".") and isinstance(v, str)})
         i18n.update({k: v for k, v in T.items() if k.startswith("maas.total")})
+        nav_html, categories_html, tool_links_html = tool_blocks(site, T, base_path, page.get("key", ""))
         ctx = {
+            "nav_html": nav_html,
+            "categories_html": categories_html,
+            "tool_links_html": tool_links_html,
             "page_key": key,
             "how_html": how_html,
             "faq_html": faq_html,

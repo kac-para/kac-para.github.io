@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:kdv.amount}}</span><span class="input-tl"><input name="tutar" inputmode="decimal" autocomplete="off" value="1.000"></span></label>
+      <fieldset class="field seg">
+        <legend>{{t:kdv.mode}}</legend>
+        <label><input type="radio" name="mod" value="haric" checked> {{t:kdv.m_excl}}</label>
+        <label><input type="radio" name="mod" value="dahil"> {{t:kdv.m_incl}}</label>
+      </fieldset>
+      <fieldset class="field seg">
+        <legend>{{t:kdv.rate}}</legend>
+        <label><input type="radio" name="oran" value="1"> %1</label>
+        <label><input type="radio" name="oran" value="10"> %10</label>
+        <label><input type="radio" name="oran" value="20" checked> %20</label>
+        <label><input type="radio" name="oran" value="diger"> {{t:kdv.other}}</label>
+      </fieldset>
+      <label class="field"><span>{{t:kdv.other}}</span><span class="input-pct"><input name="diger" inputmode="decimal" autocomplete="off"></span>
+        <small>{{t:kdv.other_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

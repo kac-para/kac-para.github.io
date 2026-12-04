@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <fieldset class="field seg">
+        <legend>{{t:kredi.type}}</legend>
+        <label><input type="radio" name="tur" value="ihtiyac" checked> {{t:kredi.t_consumer}}</label>
+        <label><input type="radio" name="tur" value="tasit"> {{t:kredi.t_vehicle}}</label>
+        <label><input type="radio" name="tur" value="konut"> {{t:kredi.t_housing}}</label>
+      </fieldset>
+      <label class="field"><span>{{t:kredi.amount}}</span><span class="input-tl"><input name="tutar" inputmode="decimal" autocomplete="off" value="100.000"></span></label>
+      <div class="row2">
+        <label class="field"><span>{{t:kredi.rate}}</span><span class="input-pct"><input name="faiz" inputmode="decimal" autocomplete="off" value="3,49"></span></label>
+        <label class="field"><span>{{t:kredi.term}}</span><input name="vade" inputmode="numeric" autocomplete="off" value="12"></label>
+      </div>
+      <p class="form-help">{{t:kredi.rate_help}}</p>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

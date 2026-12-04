@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:enflasyon.amount}}</span><span class="input-tl"><input name="tutar" inputmode="decimal" autocomplete="off" value="1.000"></span></label>
+      <div class="row2">
+  <label class="field"><span>{{t:enflasyon.from}}</span><select name="bas"></select></label>
+  <label class="field"><span>{{t:enflasyon.to}}</span><select name="bit"></select></label>
+      </div>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

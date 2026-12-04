@@ -1,6 +1,7 @@
 // Hesaplama sayfalarının ortak yardımcıları: metinler, sayı biçimi, yıl seçimi,
 // kullanılan oranlar tablosu, WhatsApp paylaşımı ve yazdırma.
 import { loadParameters, getSection, USABLE } from './params.js';
+import * as saved from './saved.js';
 
 const I18N = JSON.parse(document.getElementById('i18n')?.textContent || '{}');
 
@@ -50,7 +51,9 @@ export function el(tag, attrs = {}, ...children) {
 
 /** URL sorgusundan (?yil=2026&tutar=...) alanları doldurur; hesaplanınca URL'yi günceller. */
 export function readQuery(form) {
-  const q = new URLSearchParams(location.search);
+  // Adreste rakam yoksa bu cihazda bu sayfada yapılan son hesaplamanın rakamları geri gelir
+  const last = location.search ? null : saved.getLast(location.pathname);
+  const q = new URLSearchParams(location.search || last || '');
   for (const [k, v] of q) {
     const f = form.elements.namedItem(k);
     if (!f) continue;
@@ -58,7 +61,29 @@ export function readQuery(form) {
     else if (f instanceof RadioNodeList) { for (const r of f) r.checked = r.value === v; }
     else f.value = v;
   }
-  return q.toString().length > 0;
+  if (!q.toString()) return null;
+  return location.search ? 'url' : 'last';
+}
+
+/** Bugünün tarihi (YYYY-MM-DD, yerel saat). */
+export function todayIso() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Oran içermeyen araçlar için "kullanılan oranlar" bölümüne açıklama yazar. */
+export function renderLaw(container, text) {
+  container.innerHTML = '';
+  container.append(el('p', {}, text));
+}
+
+/** Bir anahtarın en son açıklanmış (kullanılabilir) değerini, yeniden eskiye yıllara bakarak bulur. */
+export function latestUsable(data, section, key) {
+  for (const y of Object.keys(data.years).sort().reverse()) {
+    const e = data.years[y]?.[section]?.[key];
+    if (e && USABLE.includes(e.status) && e.value !== null && e.value !== undefined) return { year: y, entry: e, value: e.value };
+  }
+  return null;
 }
 export function writeQuery(form) {
   const q = new URLSearchParams();
@@ -69,6 +94,7 @@ export function writeQuery(form) {
     else if (f.value !== '') q.set(f.name, f.value);
   }
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  saved.setLast(location.pathname, q.toString());
 }
 
 /** Yıl seçimi: zorunlu parametreleri hazır olan yıllar seçilebilir. */
@@ -108,7 +134,8 @@ export function renderParams(container, section, keys, format = {}) {
       .map((s, i) => [i ? ', ' : '', el('a', { href: s.url, rel: 'nofollow noopener', target: '_blank' }, s.name)]);
     tbody.append(el('tr', {},
       el('th', { scope: 'row' }, t('params.' + k)),
-      el('td', { class: 'num' }, e.value === null ? t('js.not_announced') : f(e.value)),
+      el('td', { class: 'num' }, e.value === null ? t('js.not_announced') : f(e.value),
+        e.valid_until && e.value !== null ? el('small', { class: 'muted', style: 'display:block' }, t('js.valid_until', { date: date(e.valid_until) })) : ''),
       el('td', {}, statusBadge(e.status)),
       el('td', { class: 'src' }, sources.length ? sources : '–')));
   }
@@ -121,6 +148,28 @@ export function renderParams(container, section, keys, format = {}) {
 /** Paylaş ve yazdır düğmeleri. summary() o anki sonucu tek satır metin olarak verir. */
 export function setupActions(summary) {
   $('#btn-print')?.addEventListener('click', () => window.print());
+  const box = $('#saved');
+  const draw = () => {
+    if (!box) return;
+    const items = saved.list(location.pathname);
+    box.hidden = items.length === 0;
+    box.innerHTML = '';
+    if (!items.length) return;
+    box.append(el('h3', {}, t('saved.title')));
+    const holder = el('div');
+    box.append(holder, el('p', { class: 'muted' }, t('saved.note')));
+    saved.renderList(holder, items, { t, onChange: draw });
+  };
+  $('#btn-save')?.addEventListener('click', () => {
+    const form = $('#calc');
+    if (form) writeQuery(form);
+    const ok = saved.add({ path: location.pathname, url: location.pathname + location.search,
+      title: document.querySelector('h1')?.textContent.trim() || '',
+      text: summary().replace(new RegExp('\\s*' + t('site.name') + ' ile hesapladım:?\\s*$'), '') });
+    saved.toast(ok ? t('saved.done') : t('saved.failed'));
+    draw();
+  });
+  draw();
   $('#btn-wa')?.addEventListener('click', () => {
     const text = `${summary()}\n${location.href}`;
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');

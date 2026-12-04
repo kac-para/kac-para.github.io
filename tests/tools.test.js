@@ -5,6 +5,10 @@ import { rentRateFor, calculateRent, mergeMonths } from '../src/js/calc/rent.js'
 import { calculateProperty } from '../src/js/calc/property.js';
 import { calculateCourier } from '../src/js/calc/courier.js';
 import { calculatePension } from '../src/js/calc/retiree.js';
+import { calculateLoan, calculateDeposit, withholdingKeyFor, calculateVat, discount, changeRate, percentOf,
+  calculateInflation, calculateFuel } from '../src/js/calc/finance.js';
+import { calculateUnemployment, unemploymentDays, calculateNotice, calculateOvertime, calculateAge, leaveDays,
+  calculateLeave } from '../src/js/calc/work.js';
 import { calculateSeverance, serviceLength, noticeWeeks, ceilingKeyFor } from '../src/js/calc/severance.js';
 
 const FAKE_PROPERTY = {
@@ -102,6 +106,92 @@ export default function register(test, ctx) {
       const e = s[k];
       if (e.status === 'verified' || e.status === 'announced') { assert(e.value > 10000); assert(e.sources.length >= 2); }
     }
+  });
+
+  test('Kredi: eşit taksit, KKDF ve BSMV faize eklenir', () => {
+    const a = calculateLoan({ principal: 12000, monthlyRate: 0, months: 12 });
+    assertEqual(a.payment, 1000); assertEqual(a.total, 12000);
+    // 100.000 TL, aylık %3, 12 ay, vergisiz: taksit = 100000 × 0,03 / (1 − 1,03^−12) = 10.046,21
+    const b = calculateLoan({ principal: 100000, monthlyRate: 0.03, months: 12 });
+    assertClose(b.payment, 10046.21, 0.01); assertClose(b.total, 120554.48, 0.05);
+    const c = calculateLoan({ principal: 100000, monthlyRate: 0.03, months: 12, kkdf: 0.15, bsmv: 0.15 });
+    assertClose(c.payment, 100000 * 0.039 / (1 - Math.pow(1.039, -12)), 0.01);
+    assertClose(c.kkdf, c.interest * 0.15, 0.05); assertEqual(c.schedule[11].balance, 0);
+    assertClose(c.schedule.reduce((s, x) => s + x.principal, 0), 100000, 0.05);
+    assertThrows(() => calculateLoan({ principal: 1000, monthlyRate: 0.03, months: 0 }));
+  });
+
+  test('Mevduat: brüt faiz, vadeye göre stopaj ve net getiri', () => {
+    const r = calculateDeposit({ principal: 100000, annualRate: 0.45, days: 32, withholding: 0.175 });
+    assertClose(r.gross, 3945.21, 0.001); assertClose(r.tax, 690.41, 0.001); assertClose(r.net, 3254.80, 0.001);
+    assertEqual(withholdingKeyFor(32), 'deposit_withholding_upto_6m');
+    assertEqual(withholdingKeyFor(182), 'deposit_withholding_upto_6m');
+    assertEqual(withholdingKeyFor(270), 'deposit_withholding_upto_1y');
+    assertEqual(withholdingKeyFor(400), 'deposit_withholding_over_1y');
+  });
+
+  test('KDV, yüzde ve indirim', () => {
+    const a = calculateVat({ amount: 1200, rate: 0.2, included: true });
+    assertEqual(a.base, 1000); assertEqual(a.vat, 200);
+    const b = calculateVat({ amount: 1000, rate: 0.1, included: false });
+    assertEqual(b.total, 1100);
+    assertEqual(discount(250, 20).price, 200); assertEqual(percentOf(80, 15), 12);
+    assertClose(changeRate(80, 100), 0.25, 1e-12); assertThrows(() => discount(100, 120));
+  });
+
+  test('Enflasyon: yıl sonu oranları zincirlenir; gerçek veri resmî tabloyla aynı', () => {
+    const s = { 2021: 0.1, 2022: 0.2 };
+    const r = calculateInflation(s, { amount: 100, fromYear: 2020, toYear: 2022 });
+    assertClose(r.value, 132, 1e-9); assertClose(r.lostPower, 1 - 1 / 1.32, 1e-12);
+    assertThrows(() => calculateInflation(s, { amount: 100, fromYear: 2019, toYear: 2022 }));
+    if (ctx.inflation) {
+      const d = ctx.inflation.annual_december;
+      assertEqual(d['2022'], 0.6427); assertEqual(d['2023'], 0.6477); assertEqual(d['2024'], 0.4438); assertEqual(d['2025'], 0.3089);
+    }
+  });
+
+  test('Yakıt maliyeti', () => {
+    const r = calculateFuel({ km: 450, consumption: 6, price: 50, people: 3 });
+    assertEqual(r.litres, 27); assertEqual(r.cost, 1350); assertEqual(r.perPerson, 450); assertEqual(r.roundTrip, 2700);
+  });
+
+  test('İşsizlik ödeneği: %40, asgari ücretin %80 tavanı ve süre', () => {
+    // 2026 kaynaklarındaki rakamlar: tavan 26.424 TL, damga 200,56, en düşük 13.212 TL
+    const hi = calculateUnemployment({ avgGross: 100000, minWageGross: 33030, stampRate: 0.00759, premiumDays: 1100 });
+    assertEqual(hi.gross, 26424); assert(hi.capped); assertEqual(hi.days, 300); assertClose(hi.net, 26223.44, 0.011);
+    const lo = calculateUnemployment({ avgGross: 33030, minWageGross: 33030, stampRate: 0.00759, premiumDays: 600 });
+    assertEqual(lo.gross, 13212); assertEqual(lo.days, 180);
+    assertEqual(unemploymentDays(599), 0); assertEqual(unemploymentDays(900), 240);
+  });
+
+  test('İhbar: süreye göre hafta ve vergiler', () => {
+    const r = calculateNotice({ start: '2024-01-01', end: '2024-12-31', grossWage: 30000, taxRate: 0.15, stampRate: 0.00759 });
+    assertEqual(r.weeks, 4); assertEqual(r.gross, 28000); assertEqual(r.tax, 4200); assertClose(r.stamp, 212.52, 0.001);
+  });
+
+  test('Fazla mesai: 225 saat, %50, %25 ve bayram günü', () => {
+    const r = calculateOvertime({ grossWage: 45000, hours50: 10, hours25: 4, holidayDays: 1 });
+    assertEqual(r.hourly, 200); assertEqual(r.overtime, 3000); assertEqual(r.extended, 1000); assertEqual(r.holiday, 1500);
+    assertEqual(r.gross, 5500);
+    const n = calculateOvertime({ grossWage: 45000, hours50: 10, sgkRate: 0.14, unemploymentRate: 0.01, taxRate: 0.15, stampRate: 0.00759 });
+    assertEqual(n.sgk, 450); assertEqual(n.tax, 382.5); assertClose(n.net, 3000 - 450 - 382.5 - 22.77, 0.001);
+  });
+
+  test('Yaş ve yıllık izin', () => {
+    const a = calculateAge('1990-05-20', '2026-12-04');
+    assertEqual(a.years, 36); assertEqual(a.months, 6); assertEqual(a.days, 14);
+    assertEqual(calculateAge('2000-02-29', '2026-02-27').nextBirthdayDays, 1);
+    assertEqual(leaveDays(0, 30), 0); assertEqual(leaveDays(1, 30), 14); assertEqual(leaveDays(5, 30), 14);
+    assertEqual(leaveDays(6, 30), 20); assertEqual(leaveDays(14, 30), 20); assertEqual(leaveDays(15, 30), 26);
+    assertEqual(leaveDays(2, 17), 20); assertEqual(leaveDays(2, 52), 20); assertEqual(leaveDays(2, 30, true), 18);
+    assertEqual(calculateLeave({ start: '2020-03-01', ref: '2026-12-04' }).days, 20);
+  });
+
+  test('Gerçek veri: stopaj, KKDF ve BSMV kaynaklı', () => {
+    const y = ctx.realData.years['2026'];
+    assertEqual(y.savings.deposit_withholding_upto_6m.value, 0.175);
+    assertEqual(y.loans.loan_bsmv_consumer_rate.value, 0.15);
+    for (const sec of ['savings', 'loans']) for (const e of Object.values(y[sec])) assert(e.sources.length >= 3);
   });
 
   test('Emekli: zam, en düşük aylık ve açıklanmamış dönem', () => {
