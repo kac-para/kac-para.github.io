@@ -708,7 +708,8 @@
   "footer": {
     "rights": "Bilgilendirme amaçlıdır.",
     "updated": "Son derleme",
-    "privacy": "Gizlilik ve çerezler"
+    "privacy": "Gizlilik ve çerezler",
+    "about": "Hakkımızda"
   },
   "privacy": {
     "title": "Gizlilik ve Çerez Politikası | {site_name}",
@@ -1347,5 +1348,24 @@
         "a": "BDDK'nın 19 Kasım 2026 tarihli kararıyla belirlendi. Bankalar bir sonraki hesap kesim tarihinden itibaren uygular."
       }
     ]
+  },
+  "about": {
+    "title": "Hakkımızda | {site_name}",
+    "description": "Kaç Para nedir, hesaplamalardaki rakamlar nereden gelir, nasıl güncellenir ve site nasıl ücretsiz kalır.",
+    "h1": "Hakkımızda",
+    "lead": "Kaç Para, maaştan kiraya, tazminattan krediye kadar her gün sorulan para hesaplarını hızlı ve doğru yapabilmen için hazırlanmış bağımsız bir sitedir.",
+    "why_h": "Neden bu siteyi yaptık?",
+    "why_p": "\"Asgari ücret net kaç para?\", \"Kiram en fazla ne kadar artar?\", \"Kıdem tazminatım ne kadar?\" gibi soruların cevabı çoğu zaman dağınık haberlerin, eski tabloların ve birbirini tutmayan rakamların arasında kayboluyor. Biz bu hesapları tek yerde, sade bir dille ve kaynağıyla birlikte göstermek istedik.",
+    "numbers_h": "Rakamlar nereden geliyor?",
+    "numbers_p": "Asgari ücret, vergi dilimleri, SGK tavanı, kıdem tazminatı tavanı, enflasyon ve kira artış oranı gibi rakamları Resmî Gazete, SGK, Çalışma ve Sosyal Güvenlik Bakanlığı ve Merkez Bankası gibi resmî kaynaklardan alıyoruz. Resmî metin henüz yayımlanmadıysa, aynı rakamı veren en az üç ayrı kaynak olmadan o rakamı kullanmıyoruz. Her hesaplama sayfasının altında kullanılan rakamlar, durumları ve kaynak bağlantıları yazar.",
+    "update_h": "Nasıl güncel kalıyor?",
+    "update_p": "Site her saat kaynakları kendiliğinden kontrol eder. Yeni bir rakam açıklandığında hesaplar güncellenir; kaynaklar birbirini tutmazsa rakam değiştirilmez. Henüz açıklanmamış bir rakam için tahmin yürütmeyiz; o yılın hesabı rakam açıklanınca açılır.",
+    "limits_h": "Bilmen gerekenler",
+    "limits_p": "Kaç Para resmî bir kurum değildir ve hiçbir kurumla bağlantısı yoktur. Sonuçlar bilgilendirme amaçlıdır; senin özel durumun (sözleşmen, ek ödemelerin, bankanın uygulaması gibi) sonucu değiştirebilir. Kesin tutar için işverenine, SGK'ya, bankana ya da bir mali müşavire danışmanı öneririz.",
+    "privacy_h": "Bilgilerin sende kalır",
+    "privacy_p": "Hesaplamalara yazdığın rakamlar yalnızca kendi cihazında hesaplanır, bize gönderilmez. Üyelik yoktur. Kaydettiğin hesaplar da sadece kendi tarayıcında saklanır.",
+    "free_h": "Site nasıl ücretsiz kalıyor?",
+    "free_p": "Sitenin giderleri, sayfalarda gösterilen Google reklamlarıyla karşılanır. Reklamlar hesap sonuçlarını hiçbir şekilde etkilemez.",
+    "privacy_link": "Gizlilik ve çerez politikası"
   }
 }
