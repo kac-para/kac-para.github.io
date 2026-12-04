@@ -157,7 +157,7 @@ def tool_blocks(site, T, base, current_key=""):
             f'<li><a href="{base}{paths[k]}" data-search="{esc((T[f"tools.{k}.name"] + " " + T[f"tools.{k}.desc"] + " " + T.get(f"tools.{k}.keywords", "")).lower())}">'
             f'<strong>{esc(T[f"tools.{k}.name"])}</strong><span>{esc(T[f"tools.{k}.desc"])}</span></a></li>'
             for k in c["tools"])
-        home.append(f'<section class="cat" id="{cid}" aria-labelledby="h-{cid}"><h2 id="h-{cid}">{icon(cid)}{esc(name)}</h2>'
+        home.append(f'<section class="cat" id="{cid}" aria-labelledby="h-{cid}"><h2 id="h-{cid}">{esc(name)}</h2>'
                     f'<p class="cat-desc">{esc(T[f"cat.{cid}.desc"])}</p><ul class="tool-list">{rows}</ul></section>')
         items = "".join(
             f'<li><a href="{base}{paths[k]}"' + (' aria-current="page"' if k == current_key else "") + f'>{esc(T[f"tools.{k}.name"])}</a></li>'

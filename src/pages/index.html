@@ -38,18 +38,22 @@
 
     <section class="about" aria-labelledby="about-heading">
       <h2 id="about-heading">{{t:home.about_heading}}</h2>
-      <p>{{t:home.about_intro}}</p>
-      <h3><a href="{{base}}/maas-hesaplama/">{{t:tools.maas.name}}</a></h3>
-      <p>{{t:home.about_maas}}</p>
-      <h3><a href="{{base}}/kidem-tazminati-hesaplama/">{{t:tools.kidem.name}}</a></h3>
-      <p>{{t:home.about_kidem}}</p>
-      <h3><a href="{{base}}/kredi-hesaplama/">{{t:tools.kredi.name}}</a></h3>
-      <p>{{t:home.about_kredi}}</p>
-      <h3><a href="{{base}}/kira-artis-hesaplama/">{{t:tools.kira.name}}</a></h3>
-      <p>{{t:home.about_kira}}</p>
-      <h3><a href="{{base}}/emekli-maas-zammi-hesaplama/">{{t:tools.emekli.name}}</a></h3>
-      <p>{{t:home.about_emekli}}</p>
-      <p class="muted">{{t:common.params_note}}</p>
+      <p class="about-lead">{{t:home.about_intro}}</p>
+      <ol class="principles">
+        <li><div><h3>{{t:home.about_p1_h}}</h3><p>{{t:home.about_p1}}</p></div></li>
+        <li><div><h3>{{t:home.about_p2_h}}</h3><p>{{t:home.about_p2}}</p></div></li>
+        <li><div><h3>{{t:home.about_p3_h}}</h3><p>{{t:home.about_p3}}</p></div></li>
+      </ol>
+      <h3 class="about-sub">{{t:home.about_tools_h}}</h3>
+      <div class="about-cards">
+        <a class="about-card c-calisma" href="{{base}}/maas-hesaplama/"><h3>{{t:tools.maas.name}}</h3><p>{{t:home.about_maas}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+        <a class="about-card c-calisma" href="{{base}}/kidem-tazminati-hesaplama/"><h3>{{t:tools.kidem.name}}</h3><p>{{t:home.about_kidem}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+        <a class="about-card c-calisma" href="{{base}}/rapor-parasi-hesaplama/"><h3>{{t:tools.rapor.name}}</h3><p>{{t:home.about_rapor}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+        <a class="about-card c-finans" href="{{base}}/kredi-hesaplama/"><h3>{{t:tools.kredi.name}}</h3><p>{{t:home.about_kredi}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+        <a class="about-card c-ev" href="{{base}}/kira-artis-hesaplama/"><h3>{{t:tools.kira.name}}</h3><p>{{t:home.about_kira}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+        <a class="about-card c-calisma" href="{{base}}/emekli-maas-zammi-hesaplama/"><h3>{{t:tools.emekli.name}}</h3><p>{{t:home.about_emekli}}</p><span class="go">{{t:home.about_go}} <span aria-hidden="true">→</span></span></a>
+      </div>
+      <p class="muted about-note">{{t:common.params_note}}</p>
     </section>
   </div>
 </main>
