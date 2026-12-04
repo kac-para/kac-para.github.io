@@ -6,9 +6,9 @@ import { calculateProperty } from '../src/js/calc/property.js';
 import { calculateCourier } from '../src/js/calc/courier.js';
 import { calculatePension } from '../src/js/calc/retiree.js';
 import { calculateLoan, calculateDeposit, withholdingKeyFor, calculateVat, discount, changeRate, percentOf,
-  calculateInflation, calculateFuel } from '../src/js/calc/finance.js';
+  calculateInflation, calculateFuel, calculateCardMinimum, cardMinimumRate } from '../src/js/calc/finance.js';
 import { calculateUnemployment, unemploymentDays, calculateNotice, calculateOvertime, calculateAge, leaveDays,
-  calculateLeave } from '../src/js/calc/work.js';
+  calculateLeave, calculateSickPay } from '../src/js/calc/work.js';
 import { calculateSeverance, serviceLength, noticeWeeks, ceilingKeyFor } from '../src/js/calc/severance.js';
 
 const FAKE_PROPERTY = {
@@ -192,6 +192,38 @@ export default function register(test, ctx) {
     assertEqual(y.savings.deposit_withholding_upto_6m.value, 0.175);
     assertEqual(y.loans.loan_bsmv_consumer_rate.value, 0.15);
     for (const sec of ['savings', 'loans']) for (const e of Object.values(y[sec])) assert(e.sources.length >= 3);
+  });
+
+  test('Rapor parası: hastalık, yatarak, iş kazası, doğum ve 180 gün sınırı', () => {
+    const base = { earnings: 400000, premiumDays: 360, minWageGross: 33030, ceilingMonthly: 297270 };
+    const a = calculateSickPay({ ...base, type: 'hastalik', reportDays: 10 });
+    assertClose(a.daily, 1111.11); assertEqual(a.dailyPay, 740.74); assertEqual(a.paidDays, 8); assertEqual(a.total, 5925.92);
+    assertEqual(calculateSickPay({ ...base, type: 'hastalik', reportDays: 2 }).total, 0);
+    assertEqual(calculateSickPay({ ...base, type: 'hastalik', reportDays: 10, inpatient: true }).dailyPay, 555.56);
+    const k = calculateSickPay({ ...base, type: 'is_kazasi', reportDays: 1, premiumDays: 30 });
+    assertEqual(k.eligible, true); assertEqual(k.paidDays, 1);
+    assertEqual(calculateSickPay({ ...base, type: 'hastalik', reportDays: 10, premiumDays: 80 }).eligible, false);
+    const d = calculateSickPay({ ...base, type: 'analik' });
+    assertEqual(d.paidDays, 168); assertEqual(d.ratio, 2 / 3);
+    assertEqual(calculateSickPay({ ...base, type: 'analik', multiple: true }).paidDays, 182);
+    const lim = calculateSickPay({ ...base, type: 'hastalik', reportDays: 5, earnings: 600000, premiumDays: 150 });
+    assertEqual(lim.limited, true); assertEqual(lim.daily, 2202);
+    assertEqual(calculateSickPay({ ...base, type: 'is_kazasi', reportDays: 5, earnings: 600000, premiumDays: 150 }).daily, 4000);
+    assertEqual(calculateSickPay({ ...base, type: 'hastalik', reportDays: 5, earnings: 100000 }).daily, 1101);
+    assertEqual(calculateSickPay({ ...base, type: 'hastalik', reportDays: 5, earnings: 5000000 }).daily, 9909);
+  });
+
+  test('Kredi kartı asgari ödeme: limit kademeleri', () => {
+    const tiers = [{ upTo: 100000, rate: 0.2 }, { upTo: 200000, rate: 0.3 }, { upTo: null, rate: 0.4 }];
+    assertEqual(cardMinimumRate(100000, tiers), 0.2); assertEqual(cardMinimumRate(100001, tiers), 0.3);
+    assertEqual(cardMinimumRate(200000, tiers), 0.3); assertEqual(cardMinimumRate(200001, tiers), 0.4);
+    const r = calculateCardMinimum({ limit: 150000, debt: 30000, tiers });
+    assertEqual(r.minimum, 9000); assertEqual(r.remaining, 21000);
+    assertThrows(() => calculateCardMinimum({ limit: 0, debt: 100, tiers }));
+    const c = ctx.realData.years['2026'].cards;
+    assertEqual(c.card_min_rate_low.value, 0.2); assertEqual(c.card_min_rate_mid.value, 0.3); assertEqual(c.card_min_rate_high.value, 0.4);
+    assertEqual(c.card_min_limit_low.value, 100000); assertEqual(c.card_min_limit_mid.value, 200000);
+    for (const e of Object.values(c)) assert(e.sources.length >= 3);
   });
 
   test('Emekli: zam, en düşük aylık ve açıklanmamış dönem', () => {

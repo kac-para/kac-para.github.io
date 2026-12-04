@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:common.year}}</span><select name="yil"></select></label>
+      <fieldset class="field seg">
+        <legend>{{t:rapor.type}}</legend>
+        <label><input type="radio" name="tur" value="hastalik" checked> {{t:rapor.t_sick}}</label>
+        <label><input type="radio" name="tur" value="is_kazasi"> {{t:rapor.t_accident}}</label>
+        <label><input type="radio" name="tur" value="analik"> {{t:rapor.t_birth}}</label>
+      </fieldset>
+      <label class="field"><span>{{t:rapor.earnings}}</span><span class="input-tl"><input name="kazanc" inputmode="decimal" autocomplete="off" value="400.000"></span>
+        <small>{{t:rapor.earnings_help}}</small></label>
+      <label class="field"><span>{{t:rapor.pdays}}</span><input name="prim" inputmode="numeric" autocomplete="off" value="360">
+        <small>{{t:rapor.pdays_help}}</small></label>
+      <div id="sick-fields">
+      <label class="field"><span>{{t:rapor.days}}</span><input name="gun" inputmode="numeric" autocomplete="off" value="10"></label>
+      <label class="check"><input type="checkbox" name="yatarak"> <span>{{t:rapor.inpatient}}</span></label>
+      </div>
+      <div id="birth-fields" hidden>
+      <label class="check"><input type="checkbox" name="cogul"> <span>{{t:rapor.multiple}}</span></label>
+      </div>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

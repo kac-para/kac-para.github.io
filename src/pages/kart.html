@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <label class="field"><span>{{t:kart.limit}}</span><span class="input-tl"><input name="limit" inputmode="decimal" autocomplete="off" value="150.000"></span>
+        <small>{{t:kart.limit_help}}</small></label>
+      <label class="field"><span>{{t:kart.debt}}</span><span class="input-tl"><input name="borc" inputmode="decimal" autocomplete="off" value="30.000"></span>
+        <small>{{t:kart.debt_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>

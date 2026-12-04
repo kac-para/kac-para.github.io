@@ -6,8 +6,8 @@
   "ga_id": "G-B6CL5XBXKB",
   "adsense_client": "ca-pub-2943282279194212",
   "categories": [
-    {"id": "calisma", "tools": ["maas", "kidem", "ihbar", "issizlik", "mesai", "izin", "emekli"]},
-    {"id": "finans", "tools": ["kredi", "mevduat", "enflasyon", "kdv"]},
+    {"id": "calisma", "tools": ["maas", "kidem", "ihbar", "issizlik", "rapor", "mesai", "izin", "emekli"]},
+    {"id": "finans", "tools": ["kredi", "kart", "mevduat", "enflasyon", "kdv"]},
     {"id": "ev", "tools": ["kira", "ev"]},
     {"id": "arac", "tools": ["yakit", "kurye"]},
     {"id": "gunluk", "tools": ["yuzde", "yas"]}
@@ -20,6 +20,8 @@
     {"path": "/kurye-kazanc-hesaplama/", "key": "kurye", "template": "kurye.html", "title_key": "kurye.title", "description_key": "kurye.description"},
     {"path": "/emekli-maas-zammi-hesaplama/", "key": "emekli", "template": "emekli.html", "title_key": "emekli.title", "description_key": "emekli.description"},
     {"path": "/kidem-tazminati-hesaplama/", "key": "kidem", "template": "kidem.html", "title_key": "kidem.title", "description_key": "kidem.description"},
+    {"path": "/rapor-parasi-hesaplama/", "key": "rapor", "template": "rapor.html", "title_key": "rapor.title", "description_key": "rapor.description"},
+    {"path": "/kredi-karti-asgari-odeme-hesaplama/", "key": "kart", "template": "kart.html", "title_key": "kart.title", "description_key": "kart.description"},
     {"path": "/issizlik-maasi-hesaplama/", "key": "issizlik", "template": "issizlik.html", "title_key": "issizlik.title", "description_key": "issizlik.description"},
     {"path": "/ihbar-tazminati-hesaplama/", "key": "ihbar", "template": "ihbar.html", "title_key": "ihbar.title", "description_key": "ihbar.description"},
     {"path": "/fazla-mesai-hesaplama/", "key": "mesai", "template": "mesai.html", "title_key": "mesai.title", "description_key": "mesai.description"},

@@ -109,3 +109,19 @@ export function calculateFuel(i) {
   return { litres: round2(litres), cost, perKm: round2(cost / i.km), perPerson: round2(cost / people),
     roundTrip: round2(cost * 2) };
 }
+
+/**
+ * Kredi kartı asgari ödeme: kart limitine göre oran (BDDK kararı).
+ * tiers = [{ upTo: 100000, rate: 0.2 }, { upTo: 200000, rate: 0.3 }, { upTo: null, rate: 0.4 }] ; upTo dahildir.
+ */
+export function cardMinimumRate(limit, tiers) {
+  for (const tr of tiers) if (tr.upTo === null || limit <= tr.upTo) return tr.rate;
+  throw new Error('Oran bulunamadı.');
+}
+export function calculateCardMinimum(i) {
+  if (!(i.limit > 0)) throw new Error('Kart limitini girin.');
+  if (!(i.debt > 0)) throw new Error('Dönem borcunu girin.');
+  const rate = cardMinimumRate(i.limit, i.tiers);
+  const minimum = round2(i.debt * rate);
+  return { rate, minimum, remaining: round2(i.debt - minimum) };
+}

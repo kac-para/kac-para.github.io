@@ -1041,6 +1041,163 @@
             }
           ]
         }
+      },
+      "cards": {
+        "card_min_limit_low": {
+          "value": 100000,
+          "unit": "TL",
+          "source_url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327",
+          "effective_date": "2026-11-19",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Bu limit ve altındaki kartlarda en düşük oran uygulanır. BDDK'nın 19.11.2026 tarihli ve 11605 sayılı kararı (Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7). Bankalar bir sonraki hesap kesim tarihinden itibaren uygular.",
+          "sources": [
+            {
+              "name": "Karar: BDDK asgari ödeme kararı (19 Kasım 2026)",
+              "url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327"
+            },
+            {
+              "name": "Endeks24: 100-200 bin TL arası %30'a indi",
+              "url": "https://www.endeks24.com/kredi-karti-asgari-odemesi-100-ile-200-bin-lira-arasinda-yuzde-30-a-indi"
+            },
+            {
+              "name": "Akşam Haberleri: BDDK'dan yeni düzenleme",
+              "url": "https://www.aksamhaberleri.com.tr/haber/29198750/bddkdan-kredi-karti-asgari-odemelerinde-yeni-duzenleme"
+            },
+            {
+              "name": "Marmara Haber: Asgari ödeme tutarı değişti",
+              "url": "https://marmarahaber.com.tr/kredi-kartlarinda-asgari-odeme-tutari-degisti"
+            },
+            {
+              "name": "Milli Gazete: 2026 asgari ödeme oranları",
+              "url": "https://www.milligazete.com.tr/bddk-kredi-karti-asgari-odeme-oranlari-2026-yuzde-kac-100-bin-tl-limitte-ne-kadar-200-bin-tlde-kac-tl-1"
+            }
+          ]
+        },
+        "card_min_limit_mid": {
+          "value": 200000,
+          "unit": "TL",
+          "source_url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327",
+          "effective_date": "2026-11-19",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Bu limit ve altındaki (alt sınırın üstündeki) kartlarda orta oran uygulanır. BDDK'nın 19.11.2026 tarihli ve 11605 sayılı kararı (Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7). Bankalar bir sonraki hesap kesim tarihinden itibaren uygular.",
+          "sources": [
+            {
+              "name": "Karar: BDDK asgari ödeme kararı (19 Kasım 2026)",
+              "url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327"
+            },
+            {
+              "name": "Endeks24: 100-200 bin TL arası %30'a indi",
+              "url": "https://www.endeks24.com/kredi-karti-asgari-odemesi-100-ile-200-bin-lira-arasinda-yuzde-30-a-indi"
+            },
+            {
+              "name": "Akşam Haberleri: BDDK'dan yeni düzenleme",
+              "url": "https://www.aksamhaberleri.com.tr/haber/29198750/bddkdan-kredi-karti-asgari-odemelerinde-yeni-duzenleme"
+            },
+            {
+              "name": "Marmara Haber: Asgari ödeme tutarı değişti",
+              "url": "https://marmarahaber.com.tr/kredi-kartlarinda-asgari-odeme-tutari-degisti"
+            },
+            {
+              "name": "Milli Gazete: 2026 asgari ödeme oranları",
+              "url": "https://www.milligazete.com.tr/bddk-kredi-karti-asgari-odeme-oranlari-2026-yuzde-kac-100-bin-tl-limitte-ne-kadar-200-bin-tlde-kac-tl-1"
+            }
+          ]
+        },
+        "card_min_rate_low": {
+          "value": 0.2,
+          "unit": "rate",
+          "source_url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327",
+          "effective_date": "2026-11-19",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Limiti 100.000 TL ve altındaki kartlarda dönem borcunun asgari ödeme oranı. BDDK'nın 19.11.2026 tarihli ve 11605 sayılı kararı (Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7). Bankalar bir sonraki hesap kesim tarihinden itibaren uygular.",
+          "sources": [
+            {
+              "name": "Karar: BDDK asgari ödeme kararı (19 Kasım 2026)",
+              "url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327"
+            },
+            {
+              "name": "Endeks24: 100-200 bin TL arası %30'a indi",
+              "url": "https://www.endeks24.com/kredi-karti-asgari-odemesi-100-ile-200-bin-lira-arasinda-yuzde-30-a-indi"
+            },
+            {
+              "name": "Akşam Haberleri: BDDK'dan yeni düzenleme",
+              "url": "https://www.aksamhaberleri.com.tr/haber/29198750/bddkdan-kredi-karti-asgari-odemelerinde-yeni-duzenleme"
+            },
+            {
+              "name": "Marmara Haber: Asgari ödeme tutarı değişti",
+              "url": "https://marmarahaber.com.tr/kredi-kartlarinda-asgari-odeme-tutari-degisti"
+            },
+            {
+              "name": "Milli Gazete: 2026 asgari ödeme oranları",
+              "url": "https://www.milligazete.com.tr/bddk-kredi-karti-asgari-odeme-oranlari-2026-yuzde-kac-100-bin-tl-limitte-ne-kadar-200-bin-tlde-kac-tl-1"
+            }
+          ]
+        },
+        "card_min_rate_mid": {
+          "value": 0.3,
+          "unit": "rate",
+          "source_url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327",
+          "effective_date": "2026-11-19",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Limiti 100.000 TL'nin üstünde, 200.000 TL ve altındaki kartlarda asgari ödeme oranı. BDDK'nın 19.11.2026 tarihli ve 11605 sayılı kararı (Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7). Bankalar bir sonraki hesap kesim tarihinden itibaren uygular.",
+          "sources": [
+            {
+              "name": "Karar: BDDK asgari ödeme kararı (19 Kasım 2026)",
+              "url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327"
+            },
+            {
+              "name": "Endeks24: 100-200 bin TL arası %30'a indi",
+              "url": "https://www.endeks24.com/kredi-karti-asgari-odemesi-100-ile-200-bin-lira-arasinda-yuzde-30-a-indi"
+            },
+            {
+              "name": "Akşam Haberleri: BDDK'dan yeni düzenleme",
+              "url": "https://www.aksamhaberleri.com.tr/haber/29198750/bddkdan-kredi-karti-asgari-odemelerinde-yeni-duzenleme"
+            },
+            {
+              "name": "Marmara Haber: Asgari ödeme tutarı değişti",
+              "url": "https://marmarahaber.com.tr/kredi-kartlarinda-asgari-odeme-tutari-degisti"
+            },
+            {
+              "name": "Milli Gazete: 2026 asgari ödeme oranları",
+              "url": "https://www.milligazete.com.tr/bddk-kredi-karti-asgari-odeme-oranlari-2026-yuzde-kac-100-bin-tl-limitte-ne-kadar-200-bin-tlde-kac-tl-1"
+            }
+          ]
+        },
+        "card_min_rate_high": {
+          "value": 0.4,
+          "unit": "rate",
+          "source_url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327",
+          "effective_date": "2026-11-19",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "Limiti 200.000 TL'nin üstündeki kartlarda asgari ödeme oranı. BDDK'nın 19.11.2026 tarihli ve 11605 sayılı kararı (Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7). Bankalar bir sonraki hesap kesim tarihinden itibaren uygular.",
+          "sources": [
+            {
+              "name": "Karar: BDDK asgari ödeme kararı (19 Kasım 2026)",
+              "url": "https://www.karar.com/ekonomi-haberleri/son-dakika-kredi-kartlarinda-asgari-odeme-tutari-degisti-2085327"
+            },
+            {
+              "name": "Endeks24: 100-200 bin TL arası %30'a indi",
+              "url": "https://www.endeks24.com/kredi-karti-asgari-odemesi-100-ile-200-bin-lira-arasinda-yuzde-30-a-indi"
+            },
+            {
+              "name": "Akşam Haberleri: BDDK'dan yeni düzenleme",
+              "url": "https://www.aksamhaberleri.com.tr/haber/29198750/bddkdan-kredi-karti-asgari-odemelerinde-yeni-duzenleme"
+            },
+            {
+              "name": "Marmara Haber: Asgari ödeme tutarı değişti",
+              "url": "https://marmarahaber.com.tr/kredi-kartlarinda-asgari-odeme-tutari-degisti"
+            },
+            {
+              "name": "Milli Gazete: 2026 asgari ödeme oranları",
+              "url": "https://www.milligazete.com.tr/bddk-kredi-karti-asgari-odeme-oranlari-2026-yuzde-kac-100-bin-tl-limitte-ne-kadar-200-bin-tlde-kac-tl-1"
+            }
+          ]
+        }
       }
     },
     "2027": {
@@ -1573,6 +1730,58 @@
           "last_checked": null,
           "status": "needs_verification",
           "note": "Tüketici kredilerinde faiz tutarı üzerinden alınan Banka ve Sigorta Muameleleri Vergisi (7345 sayılı Cumhurbaşkanı Kararı).",
+          "sources": []
+        }
+      },
+      "cards": {
+        "card_min_limit_low": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bu limit ve altındaki kartlarda en düşük oran uygulanır.",
+          "sources": []
+        },
+        "card_min_limit_mid": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Bu limit ve altındaki (alt sınırın üstündeki) kartlarda orta oran uygulanır.",
+          "sources": []
+        },
+        "card_min_rate_low": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Limiti 100.000 TL ve altındaki kartlarda dönem borcunun asgari ödeme oranı.",
+          "sources": []
+        },
+        "card_min_rate_mid": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Limiti 100.000 TL'nin üstünde, 200.000 TL ve altındaki kartlarda asgari ödeme oranı.",
+          "sources": []
+        },
+        "card_min_rate_high": {
+          "value": null,
+          "unit": "rate",
+          "source_url": null,
+          "effective_date": null,
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "Limiti 200.000 TL'nin üstündeki kartlarda asgari ödeme oranı.",
           "sources": []
         }
       }

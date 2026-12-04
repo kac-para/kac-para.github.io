@@ -95,7 +95,12 @@
     "deposit_withholding_upto_1y": "Mevduat stopajı (1 yıla kadar)",
     "deposit_withholding_over_1y": "Mevduat stopajı (1 yıldan uzun)",
     "loan_kkdf_consumer_rate": "KKDF (ihtiyaç ve taşıt kredisi)",
-    "loan_bsmv_consumer_rate": "BSMV (ihtiyaç ve taşıt kredisi)"
+    "loan_bsmv_consumer_rate": "BSMV (ihtiyaç ve taşıt kredisi)",
+    "card_min_limit_low": "Asgari ödeme 1. kademe limit sınırı",
+    "card_min_limit_mid": "Asgari ödeme 2. kademe limit sınırı",
+    "card_min_rate_low": "Asgari ödeme oranı (limit 100.000 TL ve altı)",
+    "card_min_rate_mid": "Asgari ödeme oranı (limit 100.000 - 200.000 TL)",
+    "card_min_rate_high": "Asgari ödeme oranı (limit 200.000 TL üstü)"
   },
   "home": {
     "title": "Hesaplama Araçları {yil}: Maaş, Tazminat, Kredi, Kira ve Daha Fazlası | {site_name}",
@@ -108,7 +113,6 @@
     "about_kurye": "Kurye kazanç aracı; paket ve kilometre ücretinden platform komisyonunu, yakıt ve bakım giderini, vergiyi ve Bağ-Kur primini düşerek moto kuryenin ay sonunda cebine kalan net kazancı gösterir.",
     "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir.",
     "about_kidem": "Kıdem tazminatı aracı; işe giriş ve çıkış tarihine, giydirilmiş brüt ücrete ve çıkış tarihindeki kıdem tazminatı tavanına göre brüt ve net kıdem tazminatını, istersen ihbar tazminatını da hesaplar. Kıdem tazminatından yalnızca damga vergisi kesilir.",
-    "h1": "Paranla ilgili hesapları burada yap",
     "search_label": "Hesaplama ara",
     "search_ph": "Ne hesaplamak istiyorsun? Örn. kıdem, kredi, kira",
     "search_empty": "Bu aramayla eşleşen bir hesaplama bulamadık. Farklı bir kelime dene.",
@@ -116,7 +120,9 @@
     "trust_b": "Rakamlar resmî kaynaklardan",
     "trust_c": "Hesapların sadece senin cihazında kalır",
     "about_intro": "Her araç, ilgili kanundaki formülü ve o dönem geçerli resmî rakamları kullanır. Asgari ücret, vergi dilimleri, kıdem tazminatı tavanı, kira artış oranı ve akaryakıt fiyatı gibi değerler açıklandıkça güncellenir; henüz açıklanmamış bir rakam için tahmin yürütmeyiz.",
-    "about_kredi": "Kredi aracı; çekeceğin tutar, aylık faiz oranı ve vadeye göre aylık taksiti ve ödeme planını çıkarır. İhtiyaç ve taşıt kredilerinde faize eklenen KKDF ve BSMV de hesaba katılır, konut kredisinde bu vergiler alınmaz."
+    "about_kredi": "Kredi aracı; çekeceğin tutar, aylık faiz oranı ve vadeye göre aylık taksiti ve ödeme planını çıkarır. İhtiyaç ve taşıt kredilerinde faize eklenen KKDF ve BSMV de hesaba katılır, konut kredisinde bu vergiler alınmaz.",
+    "h1_a": "Maaşın, kiran, tapun:",
+    "h1_b": "Kaç para, saniyede gör."
   },
   "tools": {
     "maas": {
@@ -154,6 +160,11 @@
       "desc": "İşten çıkınca alacağın aylık işsizlik ödeneği ve kaç ay alacağın.",
       "keywords": "işsizlik ödeneği işkur"
     },
+    "rapor": {
+      "name": "Rapor Parası Hesaplama",
+      "desc": "Hastalık, iş kazası ve doğum izni için SGK'nın ödeyeceği rapor parası (geçici iş göremezlik ödeneği).",
+      "keywords": "rapor parası doğum izni analık ödeneği iş göremezlik hastalık iş kazası sgk"
+    },
     "ihbar": {
       "name": "İhbar Tazminatı Hesaplama",
       "desc": "Çalışma süresine göre ihbar süren ve ihbar tazminatının net tutarı.",
@@ -173,6 +184,11 @@
       "name": "Kredi Hesaplama",
       "desc": "İhtiyaç, taşıt ve konut kredisinde aylık taksit, toplam geri ödeme ve ödeme planı.",
       "keywords": "kredi taksit faiz ihtiyaç kredisi konut kredisi taşıt kredisi kkdf bsmv"
+    },
+    "kart": {
+      "name": "Kredi Kartı Asgari Ödeme Hesaplama",
+      "desc": "Kart limitine göre asgari ödeme oranı ve dönem borcunda ödemen gereken en az tutar.",
+      "keywords": "kredi kartı asgari ödeme tutarı limit bddk ekstre"
     },
     "mevduat": {
       "name": "Mevduat Faizi Hesaplama",
@@ -715,11 +731,11 @@
   "cat": {
     "calisma": {
       "name": "Maaş ve çalışma hayatı",
-      "desc": "Maaş, tazminat, işsizlik maaşı, fazla mesai, izin ve emekli zammı."
+      "desc": "Maaş, tazminat, işsizlik maaşı, rapor parası, fazla mesai, izin ve emekli zammı."
     },
     "finans": {
       "name": "Kredi, faiz ve vergi",
-      "desc": "Kredi taksiti, mevduat getirisi, enflasyon ve KDV."
+      "desc": "Kredi taksiti, kredi kartı asgari ödemesi, mevduat getirisi, enflasyon ve KDV."
     },
     "ev": {
       "name": "Ev ve kira",
@@ -1209,6 +1225,115 @@
       {
         "q": "Resmî işlerde yaş nasıl hesaplanır?",
         "a": "Genellikle doğum tarihinden itibaren dolan tam yıllar esas alınır. Bu araç da tam yılı, artan ay ve günleriyle birlikte gösterir."
+      }
+    ]
+  },
+  "rapor": {
+    "title": "Rapor Parası Hesaplama {yil}: Hastalık, İş Kazası, Doğum | {site_name}",
+    "description": "Rapor parası hesaplama: son 12 ayın brüt kazancına ve prim gününe göre SGK'nın ödeyeceği geçici iş göremezlik ödeneğini (hastalık, iş kazası, doğum izni) hesapla.",
+    "h1": "Rapor Parası Hesaplama {yil}",
+    "lead": "Raporun türünü, son 12 ayda SGK'ya bildirilen brüt kazancını ve prim gününü yaz; SGK'nın sana ödeyeceği rapor parasını gör.",
+    "type": "Rapor türü",
+    "t_sick": "Hastalık",
+    "t_accident": "İş kazası / meslek hastalığı",
+    "t_birth": "Doğum (analık)",
+    "earnings": "Son 12 ayın toplam brüt kazancı",
+    "earnings_help": "Rapor ayından önceki 12 ayda SGK'ya bildirilen prime esas kazançların toplamı. e-Devlet'te \"SGK Tescil ve Hizmet Dökümü\"nde ay ay yazar.",
+    "pdays": "Son 12 aydaki prim günü",
+    "pdays_help": "Aynı dökümde yazan gün sayılarının toplamı. Tam çalıştıysan 360 gündür.",
+    "days": "Rapor kaç gün",
+    "inpatient": "Hastanede yatarak tedavi gördüm",
+    "multiple": "Çoğul gebelik (ikiz, üçüz...)",
+    "r_total": "Toplam rapor parası",
+    "r_daily": "Günlük ödenek",
+    "r_days": "Ödenecek gün",
+    "days_val": "{paid} gün ({report} günlük rapor)",
+    "l_raw": "Günlük kazancın (kazanç ÷ prim günü)",
+    "l_daily": "Hesaba esas günlük kazanç",
+    "l_ratio": "Ödeme oranı",
+    "l_daily_pay": "Günlük ödenek",
+    "l_days": "Ödenecek gün",
+    "ratio_out": "2/3 (ayakta tedavi)",
+    "ratio_in": "1/2 (yatarak tedavi)",
+    "ratio_birth": "2/3 (analık)",
+    "floored": "Günlük kazancın alt sınırın altında kaldığı için alt sınır ({floor}) kullanıldı.",
+    "ceiled": "Günlük kazancın üst sınırı geçtiği için üst sınır ({ceil}) kullanıldı.",
+    "limited": "Son bir yılda 180 günden az prim günün olduğu için günlük kazanç en çok alt sınırın 2 katı ({cap}) alındı.",
+    "waiting": "Hastalık raporunda ilk 2 gün ödenmez; ödeme raporun 3. gününden başlar.",
+    "birth_note": "Doğum izni toplam {weeks} haftadır (doğumdan önce 8, sonra 16 hafta; çoğul gebelikte doğum öncesine 2 hafta eklenir). Doğumdan önce çalıştığın günler doğum sonrasına eklenir.",
+    "not_eligible": "Hastalık ve doğum raporunda ödenek için son bir yılda en az 90 gün kısa vadeli sigorta primi gerekir. Yazdığın prim günü 90'dan az olduğu için ödenek çıkmıyor.",
+    "no_data": "Seçilen yıl için asgari ücret veya SGK tavanı henüz açıklanmadı.",
+    "pay_note": "Ödeme SGK tarafından, raporun onaylanmasından sonra PTT veya banka hesabına yapılır. İşverenin rapor süresinde ayrıca maaş ödeyip ödemeyeceği iş sözleşmene bağlıdır.",
+    "example": "{year} yılında günlük alt sınır {floor}, üst sınır {ceil}. Son 12 ayda tam çalışıp brüt asgari ücret alan biri 10 günlük ayakta hastalık raporu için {sick} alır (8 gün × 2/3).",
+    "share": "Rapor param {total} ({days} gün). Kaç Para ile hesapladım:",
+    "how_intro": "Rapor parasının adı geçici iş göremezlik ödeneğidir. 5510 sayılı Kanun'un 17. ve 18. maddelerine göre hesaplanır.",
+    "how": [
+      "Günlük kazanç = rapor ayından önceki son 12 ayın prime esas brüt kazancı ÷ bu 12 aydaki prim günü.",
+      "Günlük kazanç; brüt asgari ücretin 30'da biri ile SGK tavanının 30'da biri arasında kalır.",
+      "Hastalık ve doğumda, son bir yılda 180 günden az prim varsa günlük kazanç en çok alt sınırın 2 katı alınır.",
+      "Ayakta tedavide günlük kazancın 2/3'ü, hastanede yatarak tedavide 1/2'si ödenir. Doğum (analık) ödeneği 2/3'tür.",
+      "Hastalıkta raporun 3. gününden başlanarak ödenir. İş kazası ve meslek hastalığında ilk günden ödenir.",
+      "Hastalık ve doğumda son bir yılda en az 90 gün prim şartı vardır. İş kazasında prim şartı yoktur.",
+      "Doğum izni 7578 sayılı Kanunla 24 haftadır (8 hafta önce, 16 hafta sonra); çoğul gebelikte 2 hafta eklenir."
+    ],
+    "faq": [
+      {
+        "q": "Rapor parası ne zaman yatar?",
+        "a": "Rapor e-Devlet'te işveren tarafından onaylandıktan sonra SGK ödemeyi yapar. Ödeme PTT'den veya SGK'ya bildirdiğin banka hesabından alınır."
+      },
+      {
+        "q": "2 günlük raporda para alır mıyım?",
+        "a": "Hastalık raporunda ilk 2 gün ödenmez, bu yüzden 2 günlük hastalık raporunda SGK ödemesi çıkmaz. İş kazasında ilk günden ödenir."
+      },
+      {
+        "q": "Doğum izni kaç hafta?",
+        "a": "7578 sayılı Kanunla doğum izni 24 haftaya çıktı: doğumdan önce 8, sonra 16 hafta. Çoğul gebelikte doğum öncesine 2 hafta eklenir."
+      },
+      {
+        "q": "Rapor parasından vergi kesilir mi?",
+        "a": "Bu sayfa SGK'nın yasal formülle hesapladığı ödeneği gösterir. Hesabın kendisinde vergi kesintisi yoktur."
+      }
+    ]
+  },
+  "kart": {
+    "title": "Kredi Kartı Asgari Ödeme Hesaplama {yil}: Yeni Oranlar | {site_name}",
+    "description": "Kredi kartı asgari ödeme hesaplama: kart limitine göre BDDK'nın belirlediği asgari ödeme oranını ve dönem borcunda ödemen gereken en az tutarı hesapla.",
+    "h1": "Kredi Kartı Asgari Ödeme Hesaplama",
+    "lead": "Kartının toplam limitini ve dönem borcunu yaz; bu ay en az ne kadar ödemen gerektiğini gör.",
+    "limit": "Kart limiti",
+    "limit_help": "Kartının toplam limiti (kullanılabilir limit değil). Ekstrende veya mobil uygulamada yazar.",
+    "debt": "Dönem borcu",
+    "debt_help": "Ekstrende yazan dönem borcu tutarı.",
+    "r_min": "Asgari ödeme tutarı",
+    "r_rate": "Asgari ödeme oranı",
+    "r_rest": "Faiz işleyecek kalan borç",
+    "l_rate": "Limitine göre oran",
+    "l_min": "Asgari ödeme",
+    "l_rest": "Asgari ödeme sonrası kalan",
+    "rest_note": "Yalnızca asgari tutarı ödersen kalan {rest} için bankanın akdi faizi işler. Borcun tamamını ödersen faiz ödemezsin.",
+    "bank_note": "Bankalar yeni oranları bir sonraki hesap kesim tarihinden itibaren uygular. Kesin tutar ekstrende yazar.",
+    "no_data": "Asgari ödeme oranları bulunamadı.",
+    "example": "Limiti 150.000 TL olan bir kartta dönem borcu 30.000 TL ise asgari ödeme oranı {rate}, ödemen gereken en az tutar {min} olur.",
+    "share": "Kredi kartı asgari ödemem {min} (dönem borcunun {rate}'i). Kaç Para ile hesapladım:",
+    "how_intro": "Asgari ödeme oranını BDDK, Banka Kartları ve Kredi Kartları Hakkında Yönetmelik'in 22. maddesine göre kart limitine bağlı olarak belirler.",
+    "how": [
+      "Kart limiti 100.000 TL ve altındaysa: dönem borcunun %20'si.",
+      "Kart limiti 100.000 TL'nin üstünde, 200.000 TL ve altındaysa: dönem borcunun %30'u.",
+      "Kart limiti 200.000 TL'nin üstündeyse: dönem borcunun %40'ı.",
+      "Asgari ödeme = dönem borcu × limitine göre oran. Oranlar ve kaynakları aşağıdaki tabloda yazar."
+    ],
+    "faq": [
+      {
+        "q": "Asgari ödeme oranı neye göre belirlenir?",
+        "a": "Kartın borcuna değil, toplam limitine göre belirlenir. Limiti yüksek kartlarda oran daha yüksektir."
+      },
+      {
+        "q": "Sadece asgari ödersem ne olur?",
+        "a": "Kart kapanmaz ama ödenmeyen kısım için akdi faiz işler. Asgari tutarı da ödemezsen gecikme faizi işler."
+      },
+      {
+        "q": "Yeni oran ne zaman geçerli?",
+        "a": "BDDK'nın 19 Kasım 2026 tarihli kararıyla belirlendi. Bankalar bir sonraki hesap kesim tarihinden itibaren uygular."
       }
     ]
   }

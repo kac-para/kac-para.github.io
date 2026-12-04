@@ -96,3 +96,42 @@ export function calculateLeave(i) {
   const days = leaveDays(yearsForRule, age, i.underground);
   return { service: s, age, days, eligible: s.years >= 1 };
 }
+
+/**
+ * Rapor parası (geçici iş göremezlik ödeneği), 5510 sayılı Kanun md. 17-18
+ * (7537 sayılı Kanunla değişik: günlük kazanç son 12 ayın prime esas kazancı ÷ prim günü).
+ * - Günlük kazanç, günlük alt sınır (brüt asgari ücret ÷ 30) ile üst sınır (SGK tavanı ÷ 30) arasında kalır.
+ * - Hastalık ve analıkta son bir yılda 180 günden az prim varsa günlük kazanç en çok alt sınırın 2 katı alınır.
+ * - Ayakta tedavide 2/3, yatarak tedavide 1/2 ödenir. Analık ödeneği 2/3'tür.
+ * - Hastalıkta raporun 3. gününden, iş kazası ve meslek hastalığında ilk günden ödenir.
+ * - Hastalık ve analıkta son bir yılda en az 90 gün kısa vadeli sigorta primi gerekir.
+ * - Analıkta (7578 sayılı Kanun) doğumdan önce 8, sonra 16 hafta; çoğul gebelikte +2 hafta.
+ */
+export const SICK_PAY = { outpatient: 2 / 3, inpatient: 1 / 2, waitingDays: 2, minPremiumDays: 90, fullDays: 180,
+  maternityWeeks: 24, multipleExtraWeeks: 2 };
+export function calculateSickPay(i) {
+  const type = i.type; // 'hastalik' | 'is_kazasi' | 'analik'
+  if (!['hastalik', 'is_kazasi', 'analik'].includes(type)) throw new Error('Rapor türünü seçin.');
+  if (!(i.earnings > 0)) throw new Error('Son 12 ayın brüt kazancını girin.');
+  if (!(i.premiumDays > 0) || i.premiumDays > 366) throw new Error('Son 12 aydaki prim gününü 1 ile 365 arasında girin.');
+  if (!(i.minWageGross > 0) || !(i.ceilingMonthly > 0)) throw new Error('Asgari ücret ve SGK tavanı verisi yok.');
+  const floor = i.minWageGross / 30, ceil = i.ceilingMonthly / 30;
+  const raw = i.earnings / i.premiumDays;
+  let daily = Math.min(Math.max(raw, floor), ceil);
+  let limited = false;
+  if (type !== 'is_kazasi' && i.premiumDays < SICK_PAY.fullDays && daily > floor * 2) { daily = floor * 2; limited = true; }
+  const eligible = type === 'is_kazasi' || i.premiumDays >= SICK_PAY.minPremiumDays;
+  const ratio = type !== 'analik' && i.inpatient ? SICK_PAY.inpatient : SICK_PAY.outpatient;
+  let reportDays, paidDays;
+  if (type === 'analik') {
+    reportDays = (SICK_PAY.maternityWeeks + (i.multiple ? SICK_PAY.multipleExtraWeeks : 0)) * 7;
+    paidDays = reportDays;
+  } else {
+    reportDays = Math.round(i.reportDays);
+    if (!(reportDays > 0)) throw new Error('Rapor gün sayısını girin.');
+    paidDays = type === 'hastalik' ? Math.max(0, reportDays - SICK_PAY.waitingDays) : reportDays;
+  }
+  const dailyPay = round2(daily * ratio);
+  return { type, raw: round2(raw), daily: round2(daily), floor: round2(floor), ceil: round2(ceil), limited, ratio, eligible,
+    reportDays, paidDays, dailyPay, total: eligible ? round2(dailyPay * paidDays) : 0 };
+}
