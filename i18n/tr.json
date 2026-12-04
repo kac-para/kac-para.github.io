@@ -699,10 +699,11 @@
     }
   },
   "consent": {
-    "text": "Sitenin nasıl kullanıldığını ölçmek ve reklam göstermek için çerez kullanmak istiyoruz. Kabul etmezsen yalnızca zorunlu ayarlar (tema seçimi) kaydedilir.",
+    "text": "Ziyaretleri ölçmek ve reklam göstermek için çerez kullanıyoruz.",
     "accept": "Kabul et",
     "reject": "Reddet",
-    "more": "Çerez tercihleri"
+    "more": "Çerez tercihleri",
+    "details": "Ayrıntılar"
   },
   "footer": {
     "rights": "Bilgilendirme amaçlıdır.",

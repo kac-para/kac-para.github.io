@@ -45,7 +45,9 @@ function showBanner() {
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-live', 'polite');
   const p = document.createElement('p');
-  p.textContent = tr('consent.text');
+  p.textContent = tr('consent.text') + ' ';
+  const more = document.querySelector('footer a[href$="/gizlilik/"]');
+  if (more) { const a = document.createElement('a'); a.href = more.href; a.textContent = tr('consent.details'); p.append(a); }
   const actions = document.createElement('div');
   actions.className = 'consent-actions';
   const mk = (label, cls, value) => {
