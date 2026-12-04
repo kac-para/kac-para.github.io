@@ -751,14 +751,15 @@
     }
   },
   "saved": {
-    "save": "Kaydet",
+    "save": "Bu hesabı sakla",
     "done": "Hesaplama kaydedildi. Bu cihazdan tekrar girdiğinde burada göreceksin.",
     "failed": "Kaydedilemedi: tarayıcın kayıt yapmaya izin vermiyor (gizli sekme olabilir).",
     "title": "Kaydettiğin hesaplamalar",
     "home_title": "Kaydettiğin hesaplamalar",
     "note": "Bu liste yalnızca bu cihazda, tarayıcında saklanır; kimseyle paylaşılmaz.",
     "delete": "Bu kaydı sil",
-    "clear": "Hepsini sil"
+    "clear": "Hepsini sil",
+    "hint": "Saklarsan, bu cihazdan siteye tekrar girdiğinde bu hesap seni burada ve ana sayfada bekler."
   },
   "issizlik": {
     "title": "İşsizlik Maaşı Hesaplama {yil}: Ne Kadar ve Kaç Ay Alırım? | {site_name}",

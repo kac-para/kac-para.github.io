@@ -59,11 +59,13 @@ h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
 /* ---------- Üst bar ---------- */
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
 .header-inner { display: flex; align-items: center; gap: 1.25rem; min-height: 60px; }
-.brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.12rem; color: var(--text); text-decoration: none; flex: none; }
-.brand::before {
-  content: "₺"; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
-  background: var(--accent); color: var(--accent-ink); font-size: 1rem;
-}
+.brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); text-decoration: none; flex: none; }
+.brand-mark { width: 34px; height: 34px; flex: none; transition: transform .2s ease; }
+.bm-bubble { fill: var(--accent); }
+.bm-lira { stroke: var(--accent-ink); }
+.brand:hover .brand-mark { transform: rotate(-8deg); }
+.brand-word { font-weight: 800; font-size: 1.22rem; letter-spacing: -0.035em; line-height: 1; }
+.brand-q { color: var(--accent); margin-left: .04em; }
 .main-nav { display: flex; gap: .15rem; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .main-nav::-webkit-scrollbar { display: none; }
 .main-nav a { color: var(--muted); text-decoration: none; font-size: .93rem; font-weight: 600; padding: .45rem .7rem; border-radius: 8px; white-space: nowrap; }
@@ -91,9 +93,28 @@ h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
 .cats { display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 860px) { .cats { grid-template-columns: 1fr 1fr; } }
 .cat { padding-top: .5rem; }
-.cat h2 { display: flex; align-items: center; gap: .55rem; margin: 1.75rem 0 .2rem; font-size: 1.15rem; }
-.cat-desc { margin: 0 0 .6rem; color: var(--muted); font-size: .93rem; }
+.cat h2 { display: flex; align-items: center; gap: .7rem; margin: 2rem 0 .35rem; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
+.cat-desc { margin: 0 0 .7rem; color: var(--muted); font-size: .95rem; }
+.cat h2 .ico { width: 44px; height: 44px; padding: 10px; border-radius: 12px; color: var(--c); background: var(--cbg); stroke-width: 2.1; }
+#calisma { --c: #0b6b53; --cbg: #e1f1ea; }
+#finans { --c: #1f5fa8; --cbg: #e3edf9; }
+#ev { --c: #a5560f; --cbg: #fbeedd; }
+#arac { --c: #b03a3a; --cbg: #f9e5e3; }
+#gunluk { --c: #6b45a8; --cbg: #efe8f9; }
+:root[data-theme="dark"] #calisma { --c: #5cc4a3; --cbg: #17302a; }
+:root[data-theme="dark"] #finans { --c: #7fb2ec; --cbg: #172636; }
+:root[data-theme="dark"] #ev { --c: #f0b169; --cbg: #352614; }
+:root[data-theme="dark"] #arac { --c: #ee8f8a; --cbg: #3a1d1c; }
+:root[data-theme="dark"] #gunluk { --c: #b99cee; --cbg: #2a2138; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #calisma { --c: #5cc4a3; --cbg: #17302a; }
+  :root:not([data-theme="light"]) #finans { --c: #7fb2ec; --cbg: #172636; }
+  :root:not([data-theme="light"]) #ev { --c: #f0b169; --cbg: #352614; }
+  :root:not([data-theme="light"]) #arac { --c: #ee8f8a; --cbg: #3a1d1c; }
+  :root:not([data-theme="light"]) #gunluk { --c: #b99cee; --cbg: #2a2138; }
+}
 .ico { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.save-hint { margin: .6rem 0 0; font-size: .88rem; }
 .tool-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .tool-list li { border-bottom: 1px solid var(--border); }
 .tool-list a { display: block; padding: .75rem .25rem; text-decoration: none; color: var(--text); }
