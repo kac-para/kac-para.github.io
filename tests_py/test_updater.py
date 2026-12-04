@@ -287,6 +287,21 @@ class RetireeTests(unittest.TestCase):
         got = exr("En düşük emekli aylığı", "2027 en düşük emekli aylığı 20.000 lira oldu.", 2027, datetime.date(2027, 1, 10))
         self.assertEqual(got, [("value", 20000, None)])
 
+    def test_kidem_tavani_ocak(self):
+        got = exr("Kıdem tazminatı tavanı", "Ocak 2027 kıdem tazminatı tavanı 80.000,50 TL olarak belirlendi.",
+                  2027, datetime.date(2027, 1, 6))
+        self.assertEqual(got, [("jan", 80000.5, None)])
+
+    def test_kidem_tavani_temmuz_yayin_tarihinden(self):
+        got = exr("Kıdem tazminatı tavanı", "Yeni dönemde kıdem tazminatı tavanı 90.000 lira oldu.",
+                  2027, datetime.date(2027, 7, 4))
+        self.assertEqual(got, [("jul", 90000, None)])
+
+    def test_kidem_tavani_beklenen_alinmaz(self):
+        got = exr("Kıdem tazminatı tavanı", "Ocak 2027 kıdem tazminatı tavanının 85.000 TL olması bekleniyor.",
+                  2027, datetime.date(2026, 12, 20))
+        self.assertEqual(got, [])
+
 
 # Kendi içinde tutarlı, UYDURMA bir tarife metni (gerçek rakamlar değildir)
 TARIFF = ("2027 yılında elde edilen gelirlere uygulanacak tarife: 100.000 TL'ye kadar %15, "

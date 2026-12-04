@@ -136,6 +136,19 @@ def choose_retiree(s, pub_date):
     return ("civil_" if is_civil else "ssk_") + half
 
 
+def choose_half(s, pub_date):
+    """Yılda iki kez değişen tutar (ör. kıdem tazminatı tavanı): Ocak mı Temmuz dönemi mi?"""
+    if "temmuz" in s and "ocak" not in s:
+        return "jul"
+    if "ocak" in s and "temmuz" not in s:
+        return "jan"
+    if pub_date and pub_date.month in (12, 1, 2):
+        return "jan"
+    if pub_date and pub_date.month in (6, 7, 8):
+        return "jul"
+    return None
+
+
 RULES = [
     Rule(
         name="Asgari ücret", section="salary", topic=["asgari ücret"],
@@ -169,6 +182,12 @@ RULES = [
     Rule(
         name="Bayram ikramiyesi", section="retiree", kind="amount", topic=["bayram ikramiyesi"],
         params={"value": "holiday_bonus_amount"}, min_value=500, max_value=200_000,
+    ),
+    Rule(
+        name="Kıdem tazminatı tavanı", section="severance", kind="amount",
+        topic=["kıdem tazminatı tavan"], choose=choose_half,
+        params={"jan": "severance_ceiling_jan", "jul": "severance_ceiling_jul"},
+        min_value=10_000, max_value=2_000_000,
     ),
     Rule(
         name="Tapu döner sermaye bedeli", section="property", kind="amount", topic=["döner sermaye"],

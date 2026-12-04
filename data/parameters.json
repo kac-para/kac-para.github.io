@@ -871,6 +871,54 @@
             }
           ]
         }
+      },
+      "severance": {
+        "severance_ceiling_jan": {
+          "value": 64948.77,
+          "unit": "TL",
+          "source_url": "https://www.alomaliye.com/2026/01/06/2026-yili-kidem-tazminati-tavani-aciklandi/",
+          "effective_date": "2026-01-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "1 Ocak - 30 Haziran 2026 arasında sona eren iş sözleşmelerinde uygulanan kıdem tazminatı tavanı (Hazine ve Maliye Bakanlığı genelgesi, 06.01.2026).",
+          "sources": [
+            {
+              "name": "Alomaliye: 2026 kıdem tazminatı tavanı açıklandı",
+              "url": "https://www.alomaliye.com/2026/01/06/2026-yili-kidem-tazminati-tavani-aciklandi/"
+            },
+            {
+              "name": "PwC Türkiye: Kıdem tazminatı tavanı",
+              "url": "https://www.pwc.com.tr/tr/hizmetlerimiz/vergi/bultenler/2026/kidem-tazminati-tavani.html"
+            },
+            {
+              "name": "Kolay İK: Kıdem tazminatı tavanı 2026",
+              "url": "https://kolayik.com/blog/kidem-tazminati-tavani"
+            }
+          ]
+        },
+        "severance_ceiling_jul": {
+          "value": 73729.87,
+          "unit": "TL",
+          "source_url": "https://www.alomaliye.com/2026/07/06/2026-kidem-tazminati-tavani-2-donem-guncel-tutar-ve-merak-edilenler/",
+          "effective_date": "2026-07-01",
+          "last_checked": "2026-12-04",
+          "status": "announced",
+          "note": "1 Temmuz - 31 Aralık 2026 arasında sona eren iş sözleşmelerinde uygulanan kıdem tazminatı tavanı (Mali ve Sosyal Haklar Genelgesi Sıra No 5, 03.07.2026).",
+          "sources": [
+            {
+              "name": "Alomaliye: 2026 kıdem tazminatı tavanı (2. dönem)",
+              "url": "https://www.alomaliye.com/2026/07/06/2026-kidem-tazminati-tavani-2-donem-guncel-tutar-ve-merak-edilenler/"
+            },
+            {
+              "name": "Kariyer.net: 2026 Temmuz kıdem tazminatı tavanı",
+              "url": "https://www.kariyer.net/ik-blog/kidem-tazminati-tavani-2026-temmuz/"
+            },
+            {
+              "name": "Rasyotek: 2026 Temmuz kıdem tazminatı tavanı",
+              "url": "https://rasyotek.com.tr/blog/2026-temmuz-kidem-tazminati-tavani/"
+            }
+          ]
+        }
       }
     },
     "2027": {
@@ -1330,6 +1378,26 @@
           "last_checked": null,
           "status": "needs_verification",
           "note": "Bayram ikramiyesi tutarı (her bayram için)."
+        }
+      },
+      "severance": {
+        "severance_ceiling_jan": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": "2027-01-01",
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "1 Ocak - 30 Haziran 2027 kıdem tazminatı tavanı. Memur maaş katsayısı açıklanınca belli olur; otomatik eklenir."
+        },
+        "severance_ceiling_jul": {
+          "value": null,
+          "unit": "TL",
+          "source_url": null,
+          "effective_date": "2027-07-01",
+          "last_checked": null,
+          "status": "needs_verification",
+          "note": "1 Temmuz - 31 Aralık 2027 kıdem tazminatı tavanı. Otomatik eklenir."
         }
       }
     }

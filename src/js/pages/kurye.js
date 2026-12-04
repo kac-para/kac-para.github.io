@@ -27,7 +27,9 @@ function run(save = true) {
   let r;
   try {
     r = calculateCourier({
-      packages: v(form.paket), perPackage: v(form.paket_ucret), km: v(form.km), perKm: v(form.km_ucret), tips: v(form.ek),
+      packages: v(form.paket), perPackage: v(form.paket_ucret),
+      packages2: v(form.paket2), perPackage2: v(form.paket2_ucret), packages3: v(form.paket3), perPackage3: v(form.paket3_ucret),
+      hours: v(form.saat), km: v(form.km), perKm: v(form.km_ucret), tips: v(form.ek),
       commissionRate: (v(form.komisyon) || 0) / 100, consumption: v(form.tuketim), fuelPrice,
       maintenance: v(form.gider), bagkur, taxRate: (v(form.vergi) || 0) / 100,
     });
@@ -39,13 +41,18 @@ function run(save = true) {
   out.append(
     el('div', { class: 'cards' },
       el('div', { class: 'card hl' }, el('span', {}, t('kurye.r_net')), el('strong', {}, tl(r.net))),
+      el('div', { class: 'card' }, el('span', {}, t('kurye.r_per_hour')), el('strong', {}, tl(r.perHour))),
       el('div', { class: 'card' }, el('span', {}, t('kurye.r_per_package')), el('strong', {}, tl(r.perPackage))),
       el('div', { class: 'card' }, el('span', {}, t('kurye.r_yearly')), el('strong', {}, tl(r.yearly)))),
     el('div', { class: 'table-wrap' }, el('table', { class: 'months' }, el('tbody', {},
+      ...(r.tiers.second.count || r.tiers.third.count ? ['first', 'second', 'third'].map((k, ix) =>
+        el('tr', {}, el('th', { scope: 'row' }, t('kurye.l_tier', { no: ix + 1, n: num(r.tiers[k].count, 0), price: tl(r.tiers[k].price) })),
+          el('td', { class: 'num' }, tl(r.tiers[k].amount)))) : []),
       line('l_gross', r.gross, false), line('l_commission', r.commission), line('l_tax', r.tax),
       el('tr', {}, el('th', { scope: 'row' }, t('kurye.l_fuel', { litres: num(r.fuelLitres) })), el('td', { class: 'num' }, (r.fuel ? '− ' : '') + tl(r.fuel))),
       line('l_maintenance', r.maintenance), line('l_bagkur', r.bagkur)),
     el('tfoot', {}, line('r_net', r.net, false)))),
+    r.grossPerHour !== null ? el('p', { class: 'muted' }, t('kurye.hour_note', { gross: tl(r.grossPerHour), net: tl(r.perHour) })) : '',
     el('p', { class: 'muted' }, t('kurye.tax_note')),
   );
   if (typeof p.fuel_price_gasoline_istanbul === 'number') {

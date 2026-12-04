@@ -5,6 +5,7 @@ import { rentRateFor, calculateRent, mergeMonths } from '../src/js/calc/rent.js'
 import { calculateProperty } from '../src/js/calc/property.js';
 import { calculateCourier } from '../src/js/calc/courier.js';
 import { calculatePension } from '../src/js/calc/retiree.js';
+import { calculateSeverance, serviceLength, noticeWeeks, ceilingKeyFor } from '../src/js/calc/severance.js';
 
 const FAKE_PROPERTY = {
   title_deed_fee_rate_buyer: 0.01, title_deed_fee_rate_seller: 0.03,
@@ -62,6 +63,45 @@ export default function register(test, ctx) {
     assertEqual(r.fuelLitres, 30); assertEqual(r.fuel, 300);
     assertClose(r.net, 6000 - 600 - 108 - 300 - 200 - 300, 0.001);
     assertThrows(() => calculateCourier({ packages: 0, km: 0 }));
+  });
+
+  test('Kurye: çoklu sipariş (1. 120, 2. 50, 3. 40) ve saatlik kazanç', () => {
+    const r = calculateCourier({ packages: 100, perPackage: 120, packages2: 20, perPackage2: 50, packages3: 10, perPackage3: 40, hours: 200 });
+    assertEqual(r.tiers.first.count, 70); assertEqual(r.tiers.third.amount, 400); assertEqual(r.packageIncome, 70 * 120 + 20 * 50 + 10 * 40);
+    assertEqual(r.net, 9800); assertEqual(r.perHour, 49); assertEqual(r.grossPerHour, 49);
+    // 3. paket fiyatı boşsa 2. paket fiyatı kullanılır; 2. de boşsa ilk paket fiyatı
+    assertEqual(calculateCourier({ packages: 10, perPackage: 100, packages2: 2, perPackage2: 50, packages3: 3 }).packageIncome, 500 + 100 + 150);
+    assertEqual(calculateCourier({ packages: 10, perPackage: 100, packages2: 2 }).packageIncome, 1000);
+    assertEqual(calculateCourier({ packages: 10, perPackage: 100 }).perHour, null);
+    assertThrows(() => calculateCourier({ packages: 10, perPackage: 100, packages2: 8, packages3: 5 }));
+  });
+
+  test('Kıdem: hizmet süresi, tavan, damga vergisi ve ihbar', () => {
+    assertEqual(serviceLength('2022-03-15', '2024-06-14').years, 2);
+    assertEqual(serviceLength('2022-03-15', '2024-06-14').months, 3);
+    assertEqual(serviceLength('2022-03-15', '2024-06-14').days, 0);
+    const a = calculateSeverance({ start: '2020-01-01', end: '2024-12-31', grossWage: 25000, extras: 5000,
+      ceiling: 50000, stampRate: 0.00759, notice: true, noticeTaxRate: 0.15 });
+    assertEqual(a.service.years, 5); assertEqual(a.base, 30000); assertEqual(a.severance.gross, 150000);
+    assertClose(a.severance.stamp, 1138.5, 0.001); assertEqual(a.notice.weeks, 8); assertEqual(a.notice.gross, 56000);
+    assertClose(a.notice.net, 56000 - 425.04 - 8400, 0.001);
+    const b = calculateSeverance({ start: '2020-01-01', end: '2021-12-31', grossWage: 100000, ceiling: 50000, stampRate: 0 });
+    assert(b.capped); assertEqual(b.severance.gross, 100000); assertEqual(b.notice, null);
+    const c = calculateSeverance({ start: '2024-01-01', end: '2024-06-30', grossWage: 30000, ceiling: 50000, stampRate: 0, notice: true });
+    assertEqual(c.eligible, false); assertEqual(c.severance.gross, 0); assertEqual(c.notice.weeks, 4);
+    assertEqual(noticeWeeks(100), 2); assertEqual(noticeWeeks(800), 6);
+    assertEqual(ceilingKeyFor('2027-06-30'), 'severance_ceiling_jan'); assertEqual(ceilingKeyFor('2027-07-01'), 'severance_ceiling_jul');
+    assertThrows(() => calculateSeverance({ start: '2024-01-01', end: '2025-06-30', grossWage: 1, ceiling: null, stampRate: 0 }));
+    assertThrows(() => calculateSeverance({ start: '2025-01-01', end: '2024-06-30', grossWage: 1, ceiling: 1, stampRate: 0 }));
+  });
+
+  test('Kıdem: gerçek veride tavanlar kaynaklı', () => {
+    const s = ctx.realData.years['2026'] && ctx.realData.years['2026'].severance;
+    if (!s) return;
+    for (const k of ['severance_ceiling_jan', 'severance_ceiling_jul']) {
+      const e = s[k];
+      if (e.status === 'verified' || e.status === 'announced') { assert(e.value > 10000); assert(e.sources.length >= 2); }
+    }
   });
 
   test('Emekli: zam, en düşük aylık ve açıklanmamış dönem', () => {

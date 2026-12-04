@@ -15,10 +15,24 @@
         <label class="field"><span>{{t:kurye.packages}}</span><input name="paket" inputmode="numeric" autocomplete="off" value="600"></label>
         <label class="field"><span>{{t:kurye.per_package}}</span><span class="input-tl"><input name="paket_ucret" inputmode="decimal" autocomplete="off" value="120"></span></label>
       </div>
+      <fieldset class="field multi">
+        <legend>{{t:kurye.multi}}</legend>
+        <small>{{t:kurye.multi_help}}</small>
+        <div class="row2">
+          <label class="field"><span>{{t:kurye.packages2}}</span><input name="paket2" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+          <label class="field"><span>{{t:kurye.per_package2}}</span><span class="input-tl"><input name="paket2_ucret" inputmode="decimal" autocomplete="off" placeholder="50"></span></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>{{t:kurye.packages3}}</span><input name="paket3" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+          <label class="field"><span>{{t:kurye.per_package3}}</span><span class="input-tl"><input name="paket3_ucret" inputmode="decimal" autocomplete="off" placeholder="40"></span></label>
+        </div>
+      </fieldset>
       <div class="row2">
         <label class="field"><span>{{t:kurye.km}}</span><input name="km" inputmode="numeric" autocomplete="off" value="3000"></label>
         <label class="field"><span>{{t:kurye.per_km}}</span><span class="input-tl"><input name="km_ucret" inputmode="decimal" autocomplete="off" value="0"></span></label>
       </div>
+      <label class="field"><span>{{t:kurye.hours}}</span><input name="saat" inputmode="numeric" autocomplete="off" value="240">
+        <small>{{t:kurye.hours_help}}</small></label>
       <label class="field"><span>{{t:kurye.extra}}</span><span class="input-tl"><input name="ek" inputmode="decimal" autocomplete="off" value="0"></span></label>
       <label class="field"><span>{{t:kurye.commission}}</span><span class="input-pct"><input name="komisyon" inputmode="decimal" autocomplete="off" value="0"></span>
         <small>{{t:kurye.commission_help}}</small></label>

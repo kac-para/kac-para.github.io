@@ -81,7 +81,9 @@
     "civil_servant_retiree_increase_rate_jan": "Memur emeklisi Ocak zammı",
     "civil_servant_retiree_increase_rate_jul": "Memur emeklisi Temmuz zammı",
     "minimum_pension_monthly": "En düşük emekli aylığı",
-    "holiday_bonus_amount": "Bayram ikramiyesi (her bayram)"
+    "holiday_bonus_amount": "Bayram ikramiyesi (her bayram)",
+    "severance_ceiling_jan": "Kıdem tazminatı tavanı (1 Ocak - 30 Haziran)",
+    "severance_ceiling_jul": "Kıdem tazminatı tavanı (1 Temmuz - 31 Aralık)"
   },
   "home": {
     "title": "{yil} Maaş, Asgari Ücret, Kira Artışı ve Emekli Zammı Hesaplama | {site_name}",
@@ -102,7 +104,8 @@
     "about_kira": "Kira artış hesaplama aracı, kontrat yenileme ayına ait TÜFE 12 aylık ortalama değişim oranını kullanarak yasal azami kira artışını ve yeni kira tutarını gösterir.",
     "about_ev": "Ev alım-satım masraf aracı; tapu harcını, döner sermaye bedelini, emlakçı hizmet bedelini (emlakçı komisyonu) ve buna eklenen KDV'yi alıcı ve satıcı için ayrı ayrı hesaplar.",
     "about_kurye": "Kurye kazanç aracı; paket ve kilometre ücretinden platform komisyonunu, yakıt ve bakım giderini, vergiyi ve Bağ-Kur primini düşerek moto kuryenin ay sonunda cebine kalan net kazancı gösterir.",
-    "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir."
+    "about_emekli": "Emekli maaş zammı aracı; SSK, Bağ-Kur ve memur emeklilerinin Ocak ve Temmuz zam oranına göre yeni aylığını, en düşük emekli aylığı uygulamasını ve bayram ikramiyesini gösterir.",
+    "about_kidem": "Kıdem tazminatı aracı; işe giriş ve çıkış tarihine, giydirilmiş brüt ücrete ve çıkış tarihindeki kıdem tazminatı tavanına göre brüt ve net kıdem tazminatını, istersen ihbar tazminatını da hesaplar. Kıdem tazminatından yalnızca damga vergisi kesilir."
   },
   "chips": {
     "a": "Asgari ücret net hesaplama",
@@ -116,7 +119,9 @@
     "f": "Tapu harcı hesaplama",
     "g": "Kurye kazanç hesaplama",
     "h": "Emekli maaş zammı hesaplama",
-    "i": "Bayram ikramiyesi"
+    "i": "Bayram ikramiyesi",
+    "j": "Kıdem tazminatı hesaplama",
+    "k": "Kurye saatlik kazanç"
   },
   "tools": {
     "maas": {
@@ -138,6 +143,10 @@
     "emekli": {
       "name": "Emekli Maaş Zammı Hesaplama",
       "desc": "SSK, Bağ-Kur ve memur emeklisi için zam oranı, yeni aylık ve bayram ikramiyesi."
+    },
+    "kidem": {
+      "name": "Kıdem ve İhbar Tazminatı Hesaplama",
+      "desc": "Çalışma süren ve brüt maaşınla güncel tavana göre net kıdem tazminatı ve ihbar tazminatı."
     }
   },
   "maas": {
@@ -305,11 +314,19 @@
   },
   "kurye": {
     "title": "Kurye Kazanç Hesaplama {yil}: Moto Kurye Net Kazanç | {site_name}",
-    "description": "Moto kurye olarak paket ve km ücretinden platform komisyonu, benzin, bakım, vergi ve Bağ-Kur primi düşülünce ay sonunda cebinize kalan net kazancı hesaplayın.",
+    "description": "Moto kurye net kazanç hesaplama: paket ücreti (çoklu siparişte 2. ve 3. paket ücreti dahil), km ücreti, komisyon, benzin, bakım, vergi ve Bağ-Kur düşülünce aylık ve saatlik net kazancını hesaplayın.",
     "h1": "Kurye Kazanç Hesaplama {yil}",
-    "lead": "Paket başı ve km başı ücretinden yakıt, bakım, komisyon, vergi ve Bağ-Kur'u düş; ay sonunda cebine net kaç para kaldığını ve paket başı gerçek kazancını gör.",
+    "lead": "Paket başı ve km başı ücretinden yakıt, bakım, komisyon, vergi ve Bağ-Kur'u düş; ay sonunda cebine net kaç para kaldığını, saatlik ve paket başı gerçek kazancını gör. Çoklu siparişte 2. ve 3. paket ücretini ayrı yazabilirsin.",
     "packages": "Aylık paket sayısı",
     "per_package": "Paket başı ücret",
+    "multi": "Çoklu sipariş (isteğe bağlı)",
+    "multi_help": "Aynı seferde birden fazla paket taşıyınca 2. ve 3. paket daha düşük ödeniyorsa (ör. 1. paket 120, 2. paket 50, 3. paket 40 TL) burayı doldur. Toplam paket sayısının kaçının 2. ve kaçının 3. paket olduğunu yaz; geri kalanı 1. paket ücretinden hesaplanır.",
+    "packages2": "2. paket olarak taşınan",
+    "per_package2": "2. paket ücreti",
+    "packages3": "3. ve sonraki paket olarak",
+    "per_package3": "3. paket ücreti",
+    "hours": "Aylık çalışma saati",
+    "hours_help": "Saatlik kazancını görmek için yaz (ör. günde 10 saat × 24 gün = 240).",
     "km": "Aylık km",
     "per_km": "Km başı ücret (varsa)",
     "extra": "Aylık bahşiş / prim / bonus",
@@ -328,9 +345,11 @@
     "tax": "Kazançtan kesilen vergi oranı",
     "tax_help": "Esnaf muafiyeti, basit usul veya şahıs şirketi durumuna göre değişir; oranını muhasebecine sor.",
     "r_net": "Aylık net kazanç",
+    "r_per_hour": "Saatlik net",
     "r_per_package": "Paket başı net",
     "r_yearly": "Yıllık net",
     "l_gross": "Brüt kazanç",
+    "l_tier": "{no}. paket: {n} × {price}",
     "l_commission": "Platform / firma kesintisi",
     "l_tax": "Vergi",
     "l_fuel": "Yakıt ({litres} L)",
@@ -341,11 +360,13 @@
     "share": "Kurye olarak brüt {gross} kazancımdan ay sonunda kalan net: {net}. Kaç Para ile hesapladım:",
     "how_intro": "Kurye net kazancı, brüt kazançtan bütün kesinti ve giderlerin düşülmesiyle bulunur.",
     "how": [
-      "Brüt kazanç = paket sayısı × paket ücreti + km × km ücreti + bahşiş ve primler.",
+      "Paket kazancı = 1. paket sayısı × 1. paket ücreti + 2. paket sayısı × 2. paket ücreti + 3. paket sayısı × 3. paket ücreti (1. paket sayısı = toplam − 2. − 3. paket).",
+      "Brüt kazanç = paket kazancı + km × km ücreti + bahşiş ve primler.",
       "Platform veya firma kesintisi = brüt × kesinti oranı.",
       "Vergi = (brüt − kesinti) × girdiğin vergi oranı.",
       "Yakıt = km × 100 km'deki tüketim ÷ 100 × litre fiyatı. Litre fiyatı, iki büyük akaryakıt şirketinin İstanbul fiyatlarının ortalamasıdır ve otomatik güncellenir.",
-      "Net = brüt − kesinti − vergi − yakıt − bakım ve diğer giderler − Bağ-Kur primi."
+      "Net = brüt − kesinti − vergi − yakıt − bakım ve diğer giderler − Bağ-Kur primi.",
+      "Saatlik net = aylık net ÷ aylık çalışma saati."
     ],
     "faq": [
       {
@@ -359,8 +380,17 @@
       {
         "q": "Paket başı gerçek kazancım neden düşük çıkıyor?",
         "a": "Paket ücretinden yakıt, bakım, telefon ve Bağ-Kur gibi giderler düşülünce paket başına kalan net tutar, ilan edilen ücretten belirgin şekilde düşük olabilir. Bu araç tam olarak bu farkı gösterir."
+      },
+      {
+        "q": "Çoklu siparişte 2. ve 3. paket ücreti nasıl hesaplanır?",
+        "a": "Bazı platformlar aynı seferde taşınan ikinci ve üçüncü paket için daha düşük ücret öder (ör. 120, 50 ve 40 TL). Formdaki çoklu sipariş bölümüne bu paketlerin sayısını ve ücretini yazarsan kazancın her paket türü için ayrı ayrı hesaplanır."
+      },
+      {
+        "q": "Kurye saatlik ne kadar kazanır?",
+        "a": "Aylık net kazancı çalışılan saate bölerek bulunur. Forma aylık çalışma saatini yazarsan saatlik brüt ve net kazancın ayrıca gösterilir."
       }
-    ]
+    ],
+    "hour_note": "Saat başına brüt {gross}, giderler düşüldükten sonra saat başına net {net} kazanıyorsun."
   },
   "emekli": {
     "title": "Emekli Maaş Zammı Hesaplama {yil}: SSK, Bağ-Kur, Memur Emeklisi | {site_name}",
@@ -406,6 +436,76 @@
       {
         "q": "Bayram ikramiyesi ne kadar?",
         "a": "Güncel bayram ikramiyesi tutarı oranlar tablosunda kaynağıyla yazar. Ramazan ve Kurban bayramından önce ayrı ayrı ödenir."
+      }
+    ]
+  },
+  "kidem": {
+    "title": "Kıdem Tazminatı Hesaplama {yil}: Tavan, Net Tutar ve İhbar | {site_name}",
+    "description": "Kıdem tazminatı hesaplama: işe giriş-çıkış tarihi ve brüt maaşınla güncel kıdem tazminatı tavanına göre net kıdem tazminatını ve ihbar tazminatını saniyede hesaplayın. Tavan kaynaklarıyla.",
+    "h1": "Kıdem Tazminatı Hesaplama {yil}",
+    "lead": "İşe giriş ve çıkış tarihini, brüt maaşını yaz; çalıştığın süre, güncel kıdem tazminatı tavanı ve damga vergisiyle eline geçecek net kıdem tazminatını gör. İstersen ihbar tazminatını da ekle.",
+    "start": "İşe giriş tarihi",
+    "end": "İşten çıkış tarihi",
+    "gross": "Son aylık brüt maaş",
+    "gross_help": "Bordrodaki brüt tutarı yaz (net değil).",
+    "extras": "Düzenli yan ödemeler (aylık)",
+    "extras_help": "Her ay düzenli verilen yemek, yol, ikramiye payı gibi para ve parayla ölçülebilen ödemeler. Yoksa 0 bırak.",
+    "notice_on": "İhbar tazminatını da hesapla",
+    "notice_tax": "İhbar tazminatına uygulanacak gelir vergisi dilimi",
+    "notice_tax_help": "İhbar tazminatından gelir ve damga vergisi kesilir. Yıl içindeki toplam kazancına göre dilimin değişir; emin değilsen %15 seç.",
+    "jan": "Ocak",
+    "jul": "Temmuz",
+    "d_years": "{n} yıl",
+    "d_months": "{n} ay",
+    "d_days": "{n} gün",
+    "r_net": "Net kıdem tazminatı",
+    "r_gross": "Brüt kıdem tazminatı",
+    "r_service": "Çalışma süresi",
+    "r_notice_net": "Net ihbar tazminatı ({weeks} hafta)",
+    "r_total": "Eline geçecek toplam",
+    "l_base": "Giydirilmiş brüt ücret",
+    "l_ceiling": "Kıdem tazminatı tavanı ({period} {year})",
+    "l_used": "Hesaba esas aylık ücret",
+    "l_gross": "Brüt kıdem tazminatı ({duration})",
+    "l_stamp": "Damga vergisi ({rate})",
+    "l_notice_gross": "Brüt ihbar tazminatı ({weeks} hafta)",
+    "l_notice_tax": "İhbar gelir vergisi ({rate})",
+    "l_notice_stamp": "İhbar damga vergisi",
+    "not_eligible": "Kıdem tazminatı için aynı işverende en az 1 yıl çalışmış olmak gerekir. Süren 1 yılın altında olduğu için kıdem tazminatı çıkmaz.",
+    "capped": "Ücretin kıdem tazminatı tavanını geçtiği için hesap tavan ({ceiling}) üzerinden yapıldı.",
+    "err_dates": "Lütfen işe giriş ve çıkış tarihlerini girin.",
+    "err_year": "Şu an {first}-{last} yıllarındaki çıkışlar hesaplanabiliyor. Çıkış tarihini bu aralıkta seç.",
+    "err_ceiling": "{date} tarihinde geçerli kıdem tazminatı tavanı henüz açıklanmadı. Açıklandığı gün (genelde Ocak ve Temmuz başında) buraya otomatik eklenir.",
+    "example": "{period} döneminde kıdem tazminatı tavanı {ceiling}. Aynı işyerinde 5 yıl çalışıp 40.000 TL brüt maaşla ayrılan birinin brüt kıdem tazminatı {gross}, damga vergisi {stamp}, eline geçecek net tutar {net} olur.",
+    "share": "Kıdem tazminatım {service} çalışma için net {net}. Kaç Para ile hesapladım:",
+    "how_intro": "Kıdem tazminatı, her tam çalışma yılı için 30 günlük brüt ücret tutarında ödenir; yıldan artan süreler için de oranlı ödeme yapılır.",
+    "how": [
+      "Giydirilmiş brüt ücret = son aylık brüt maaş + her ay düzenli ödenen yan haklar (yemek, yol, ikramiye payı vb.).",
+      "Bu ücret, çıkış tarihindeki kıdem tazminatı tavanını geçiyorsa tavan esas alınır. Tavan her yıl Ocak ve Temmuz'da güncellenir.",
+      "Brüt kıdem tazminatı = esas ücret × tam yıl + esas ücret × artan ay ÷ 12 + esas ücret × artan gün ÷ 365.",
+      "Kıdem tazminatından gelir vergisi ve SGK primi kesilmez; yalnızca damga vergisi kesilir. Net = brüt − damga vergisi.",
+      "İhbar tazminatı (işveren bildirim süresi vermeden çıkardıysa): çalışma süresine göre 2, 4, 6 veya 8 haftalık brüt ücrettir; bundan gelir ve damga vergisi kesilir."
+    ],
+    "faq": [
+      {
+        "q": "Kıdem tazminatı tavanı ne kadar?",
+        "a": "Tavan, memur maaş katsayısına bağlı olarak her yıl Ocak ve Temmuz'da güncellenir. Güncel tavan ve kaynakları bu sayfadaki oranlar tablosunda yazar; yeni tavan açıklandığında otomatik eklenir."
+      },
+      {
+        "q": "Kıdem tazminatı almak için kaç yıl çalışmak gerekir?",
+        "a": "Aynı işverende en az 1 yıl çalışmış olmak gerekir. Ayrıca işten çıkarılma, emeklilik, askerlik, kadın çalışanın evlendikten sonra 1 yıl içinde ayrılması veya haklı nedenle istifa gibi kanunda sayılan bir nedenle ayrılmış olmak gerekir."
+      },
+      {
+        "q": "İstifa edince kıdem tazminatı alınır mı?",
+        "a": "Normal istifada kıdem tazminatı ödenmez. Ancak maaşın ödenmemesi gibi haklı nedenle fesih, emeklilik için yaş dışındaki şartları (15 yıl ve 3600 gün) tamamlayıp ayrılma ve kanunda sayılan diğer durumlarda alınabilir."
+      },
+      {
+        "q": "Kıdem tazminatından vergi kesilir mi?",
+        "a": "Kıdem tazminatından gelir vergisi ve SGK primi kesilmez, yalnızca damga vergisi kesilir. İhbar tazminatından ise gelir vergisi ve damga vergisi kesilir."
+      },
+      {
+        "q": "İhbar süresi kaç hafta?",
+        "a": "6 aydan az çalışana 2 hafta, 6 ay-1,5 yıl arası 4 hafta, 1,5-3 yıl arası 6 hafta, 3 yıldan fazla çalışana 8 haftadır. İşveren bu süreyi tanımadan iş sözleşmesini sona erdirirse bu sürenin ücreti ihbar tazminatı olarak ödenir."
       }
     ]
   },

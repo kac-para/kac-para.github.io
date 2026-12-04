@@ -12,6 +12,7 @@
     { "path": "/ev-alim-satim-masraf-hesaplama/", "key": "ev", "template": "ev.html", "title_key": "ev.title", "description_key": "ev.description" },
     { "path": "/kurye-kazanc-hesaplama/", "key": "kurye", "template": "kurye.html", "title_key": "kurye.title", "description_key": "kurye.description" },
     { "path": "/emekli-maas-zammi-hesaplama/", "key": "emekli", "template": "emekli.html", "title_key": "emekli.title", "description_key": "emekli.description" },
+    { "path": "/kidem-tazminati-hesaplama/", "key": "kidem", "template": "kidem.html", "title_key": "kidem.title", "description_key": "kidem.description" },
     { "path": "/2027-asgari-ucret/", "guide": "asgari", "year": "2027", "template": "guide.html", "title_key": "guide.asgari.title", "description_key": "guide.asgari.description" },
     { "path": "/2027-emekli-zammi/", "guide": "emekli", "year": "2027", "template": "guide.html", "title_key": "guide.emekli.title", "description_key": "guide.emekli.description" },
     { "path": "/2027-kira-artis-orani/", "guide": "kira", "year": "2027", "template": "guide.html", "title_key": "guide.kira.title", "description_key": "guide.kira.description" },

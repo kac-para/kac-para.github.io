@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="t-teal">
+{{> header}}
+<main id="main">
+{{> tool-top}}
+  <div class="container tool-layout">
+    <form id="calc" class="panel form-panel" novalidate>
+      <h2>{{t:common.inputs}}</h2>
+      <div class="row2">
+        <label class="field"><span>{{t:kidem.start}}</span><input type="date" name="giris" value="2021-01-01" required></label>
+        <label class="field"><span>{{t:kidem.end}}</span><input type="date" name="cikis" required></label>
+      </div>
+      <label class="field"><span>{{t:kidem.gross}}</span><span class="input-tl"><input name="brut" inputmode="decimal" autocomplete="off" value="40.000"></span>
+        <small>{{t:kidem.gross_help}}</small></label>
+      <label class="field"><span>{{t:kidem.extras}}</span><span class="input-tl"><input name="ek" inputmode="decimal" autocomplete="off" value="0"></span>
+        <small>{{t:kidem.extras_help}}</small></label>
+      <label class="check"><input type="checkbox" name="ihbar"> {{t:kidem.notice_on}}</label>
+      <label class="field"><span>{{t:kidem.notice_tax}}</span>
+        <select name="ihbar_vergi"><option value="15">%15</option><option value="20">%20</option><option value="27">%27</option><option value="35">%35</option><option value="40">%40</option></select>
+        <small>{{t:kidem.notice_tax_help}}</small></label>
+      <button type="submit" class="btn btn-primary">{{t:common.calculate}}</button>
+    </form>
+{{> tool-result}}
+  </div>
+{{> tool-bottom}}
+</main>
+{{> footer}}
+</body>
+</html>
