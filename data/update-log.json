@@ -1,0 +1,116 @@
+{
+  "run_at": "2026-12-06T03:58:11",
+  "sources": [
+    {
+      "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "ok": true,
+      "items": 2
+    },
+    {
+      "source": "Resmî Gazete",
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "source": "Anadolu Ajansı",
+      "ok": true,
+      "items": 30
+    },
+    {
+      "source": "TRT Haber Ekonomi",
+      "ok": true,
+      "items": 60
+    },
+    {
+      "source": "TRT Haber Manşet",
+      "ok": true,
+      "items": 60
+    },
+    {
+      "source": "Habertürk",
+      "ok": true,
+      "items": 30
+    },
+    {
+      "source": "NTV",
+      "ok": true,
+      "items": 20
+    },
+    {
+      "source": "Hürriyet",
+      "ok": true,
+      "items": 100
+    },
+    {
+      "source": "Milliyet",
+      "ok": true,
+      "items": 20
+    },
+    {
+      "source": "CNN Türk",
+      "ok": true,
+      "items": 35
+    },
+    {
+      "source": "Sözcü",
+      "ok": true,
+      "items": 50
+    },
+    {
+      "source": "Cumhuriyet",
+      "ok": true,
+      "items": 100
+    },
+    {
+      "source": "Bloomberg HT",
+      "ok": true,
+      "items": 50
+    },
+    {
+      "source": "Dünya",
+      "ok": true,
+      "items": 25
+    },
+    {
+      "source": "Ekonomim",
+      "ok": true,
+      "items": 50
+    },
+    {
+      "source": "Yeni Akit",
+      "ok": true,
+      "items": 40
+    },
+    {
+      "source": "Ensonhaber",
+      "ok": true,
+      "items": 50
+    },
+    {
+      "source": "TCMB EVDS (TÜFE endeksi)",
+      "ok": true,
+      "items": 0,
+      "note": "Anahtar yok, atlandı"
+    },
+    {
+      "source": "Opet",
+      "ok": true,
+      "items": 2
+    },
+    {
+      "source": "Petrol Ofisi",
+      "ok": true,
+      "items": 2
+    },
+    {
+      "source": "TCMB: Tüketici fiyatları (TÜFE yıllık % değişim)",
+      "ok": true,
+      "items": 263
+    }
+  ],
+  "findings": 0,
+  "updated": [],
+  "conflicts": [],
+  "skipped": [],
+  "watch": []
+}
