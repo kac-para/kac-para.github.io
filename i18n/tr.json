@@ -709,7 +709,8 @@
     "rights": "Bilgilendirme amaçlıdır.",
     "updated": "Son derleme",
     "privacy": "Gizlilik ve çerezler",
-    "about": "Hakkımızda"
+    "about": "Hakkımızda",
+    "contact": "İletişim"
   },
   "privacy": {
     "title": "Gizlilik ve Çerez Politikası | {site_name}",
@@ -717,7 +718,7 @@
     "h1": "Gizlilik ve Çerez Politikası",
     "lead": "Bu sayfa, sitemizi kullanırken hangi bilgilerin işlendiğini ve tercihlerinizi nasıl yönetebileceğinizi açıklar.",
     "data_h": "Hesaplamalarda girdiğiniz bilgiler",
-    "data_p": "Hesaplayıcılara yazdığınız maaş, kira, fiyat gibi tutarlar yalnızca kendi tarayıcınızda hesaplanır; sunucumuza gönderilmez ve saklanmaz. Paylaş düğmesini kullandığınızda tutarlar yalnızca sizin paylaştığınız bağlantının içinde yer alır. Sitede üyelik, form veya kişisel bilgi toplama yoktur.",
+    "data_p": "Hesaplayıcılara yazdığınız maaş, kira, fiyat gibi tutarlar yalnızca kendi tarayıcınızda hesaplanır; sunucumuza gönderilmez ve saklanmaz. Paylaş düğmesini kullandığınızda tutarlar yalnızca sizin paylaştığınız bağlantının içinde yer alır. Sitede üyelik veya form yoktur. İletişim adresimize e-posta gönderirseniz e-posta adresiniz ve mesajınız bize ulaşır.",
     "cookies_h": "Çerezler ve tarayıcı kayıtları",
     "cookies_p": "Açık/koyu tema seçiminiz ve çerez tercihiniz tarayıcınızda saklanır; bunlar sitenin çalışması için gereklidir. Ölçüm ve reklam çerezleri yalnızca çerez kutusunda \"Kabul et\" seçtiğinizde kullanılır.",
     "ads_h": "Reklamlar (Google AdSense)",
@@ -1367,5 +1368,21 @@
     "free_h": "Site nasıl ücretsiz kalıyor?",
     "free_p": "Sitenin giderleri, sayfalarda gösterilen Google reklamlarıyla karşılanır. Reklamlar hesap sonuçlarını hiçbir şekilde etkilemez.",
     "privacy_link": "Gizlilik ve çerez politikası"
+  },
+  "contact": {
+    "title": "İletişim | {site_name}",
+    "description": "Kaç Para'ya hata bildirmek, öneride bulunmak veya soru sormak için iletişim adresi.",
+    "h1": "İletişim",
+    "lead": "Bir hesapta hata mı gördün, yeni bir hesaplama mı istiyorsun? Bize yaz, okuyoruz.",
+    "mail_h": "E-posta",
+    "mail_p": "Tüm mesajlar için:",
+    "topics_h": "Bize ne yazabilirsin?",
+    "topics": [
+      "Bir hesapta yanlış ya da eski bir rakam gördüysen: hangi sayfa ve hangi rakam olduğunu yazman yeterli.",
+      "Sitede olmasını istediğin yeni bir hesaplama aracı.",
+      "Sayfalarla ilgili teknik bir sorun (açılmayan sayfa, çalışmayan buton gibi)."
+    ],
+    "note_h": "Bilmen gerekenler",
+    "note_p": "Kişisel maaş, tazminat ya da vergi durumun için danışmanlık veremiyoruz; bunun için işverenine, SGK'ya veya bir mali müşavire danışmanı öneririz. Lütfen e-postayla şifre, kimlik numarası ya da banka bilgisi gönderme."
   }
 }

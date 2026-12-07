@@ -37,6 +37,7 @@
     {"path": "/2027-emekli-zammi/", "guide": "emekli", "year": "2027", "template": "guide.html", "title_key": "guide.emekli.title", "description_key": "guide.emekli.description"},
     {"path": "/2027-kira-artis-orani/", "guide": "kira", "year": "2027", "template": "guide.html", "title_key": "guide.kira.title", "description_key": "guide.kira.description"},
     {"path": "/hakkimizda/", "template": "about.html", "title_key": "about.title", "description_key": "about.description"},
+    {"path": "/iletisim/", "template": "contact.html", "title_key": "contact.title", "description_key": "contact.description"},
     {"path": "/gizlilik/", "template": "privacy.html", "title_key": "privacy.title", "description_key": "privacy.description"},
     {"path": "/404.html", "file": "404.html", "template": "404.html", "title_key": "notfound.title", "description_key": "notfound.description"}
   ]
