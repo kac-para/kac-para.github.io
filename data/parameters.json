@@ -692,7 +692,7 @@
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
           "effective_date": "2026-12-03",
-          "last_checked": "2026-12-06",
+          "last_checked": "2026-12-07",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
           "quotes": [
@@ -714,7 +714,7 @@
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
           "effective_date": "2026-12-03",
-          "last_checked": "2026-12-06",
+          "last_checked": "2026-12-07",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
           "quotes": [
