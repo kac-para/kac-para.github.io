@@ -324,7 +324,7 @@
     "faq": [
       {
         "q": "Kira artış oranı ne zaman açıklanır?",
-        "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için üst sınır olur. Bu sayfa açıklandığı gün otomatik güncellenir."
+        "a": "TÜİK genelde her ayın 3'ünde (hafta sonuna gelirse ilk iş günü) bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için üst sınır olur. Bu sayfa açıklandığı gün otomatik güncellenir."
       },
       {
         "q": "Kira artışında yüzde 25 sınırı devam ediyor mu?",
@@ -504,7 +504,7 @@
     "faq": [
       {
         "q": "Emekli zammı ne zaman belli olur?",
-        "a": "Ocak zammı Aralık enflasyonunun açıklandığı 3 Ocak'ta, Temmuz zammı Haziran enflasyonunun açıklandığı 3 Temmuz'da kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahminleri kullanmaz."
+        "a": "Ocak zammı Aralık enflasyonunun açıklandığı Ocak başında, Temmuz zammı Haziran enflasyonunun açıklandığı Temmuz başında kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahminleri kullanmaz."
       },
       {
         "q": "En düşük emekli aylığı ne kadar?",
@@ -594,7 +594,10 @@
     "common": {
       "no_estimate": "Bu sitede tahmin veya beklenti rakamı yayınlanmaz. Resmî tutar açıklandığı gün birden fazla kaynakla teyit edilip bu sayfaya otomatik eklenir.",
       "checked": "Son kontrol: {date}.",
-      "related": "{yil} rehberleri"
+      "related": "Rehberler",
+      "legal": "Dayandığı kanunlar",
+      "data_sources": "Kullanılan oran ve tutarların kaynakları",
+      "not_legal": "Bu yazı genel bilgi içindir, hukuki danışmanlık değildir. Kendi durumun için bir avukata ya da ilgili kuruma danış."
     },
     "asgari": {
       "short": "{yil} asgari ücret ne kadar?",
@@ -645,14 +648,14 @@
       "h1": "Ocak {yil} Emekli Zammı",
       "lead": "SSK, Bağ-Kur ve memur emeklilerinin Ocak {yil} zam oranı, en düşük emekli aylığı ve bayram ikramiyesi. {onceki} yılındaki oranlarla karşılaştırmalı tablo.",
       "announced": "Ocak {year} döneminde SSK ve Bağ-Kur emeklilerinin aylığına {ssk}, memur emeklilerinin aylığına {memur} zam yapıldı.",
-      "pending": "Ocak {year} emekli zammı henüz kesinleşmedi. SSK ve Bağ-Kur emeklilerinin zammı Temmuz–Aralık {prev} dönemindeki altı aylık enflasyona göre belirlenir ve TÜİK'in 3 Ocak {year} tarihinde açıklayacağı Aralık enflasyonuyla kesinleşir. Memur emeklilerine ayrıca toplu sözleşme artışı eklenir.",
+      "pending": "Ocak {year} emekli zammı henüz kesinleşmedi. SSK ve Bağ-Kur emeklilerinin zammı Temmuz–Aralık {prev} dönemindeki altı aylık enflasyona göre belirlenir ve TÜİK'in {ocak_gun} Ocak {year} tarihinde açıklayacağı Aralık enflasyonuyla kesinleşir. Memur emeklilerine ayrıca toplu sözleşme artışı eklenir.",
       "table_heading": "{prev} ve {year} emekli zamları",
       "example": "{period} döneminde SSK ve Bağ-Kur emeklisinin aylığına {rate} zam yapıldı: 20.000 TL alan bir emeklinin yeni aylığı {new} oldu.",
       "cta": "Kendi emekli aylığını hesapla",
       "faq": [
         {
           "q": "Ocak {yil} emekli zammı ne zaman belli olacak?",
-          "a": "Ocak zammı, TÜİK'in Aralık enflasyonunu açıkladığı 3 Ocak {yil} tarihinde kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahmin kullanmaz."
+          "a": "Ocak zammı, TÜİK'in Aralık enflasyonunu açıkladığı {ocak_gun} Ocak {yil} tarihinde kesinleşir. Bu sayfa kesinleşen oranı aynı gün otomatik alır; tahmin kullanmaz."
         },
         {
           "q": "SSK ve Bağ-Kur emeklisinin zammı nasıl hesaplanır?",
@@ -681,11 +684,11 @@
       "faq": [
         {
           "q": "Kira artış oranı ne zaman açıklanır?",
-          "a": "TÜİK her ayın 3'ünde bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için yasal üst sınır olur."
+          "a": "TÜİK genelde her ayın 3'ünde (hafta sonuna gelirse ilk iş günü) bir önceki ayın enflasyonunu açıklar. Aynı gün TÜFE 12 aylık ortalaması da belli olur ve o ay yenilenen kira sözleşmeleri için yasal üst sınır olur."
         },
         {
           "q": "Ocak {yil} kira artış oranı hangi veriye göre belirlenir?",
-          "a": "Ocak {yil}'de yenilenen sözleşmelerde, 3 Ocak {yil}'de açıklanan Aralık {onceki} TÜFE 12 aylık ortalaması uygulanır."
+          "a": "Ocak {yil}'de yenilenen sözleşmelerde, {ocak_gun} Ocak {yil}'de açıklanan Aralık {onceki} TÜFE 12 aylık ortalaması uygulanır."
         },
         {
           "q": "Kira artışında yüzde 25 sınırı devam ediyor mu?",
@@ -694,6 +697,356 @@
         {
           "q": "Ev sahibi yasal oranın üstünde zam isteyebilir mi?",
           "a": "Bir kira yılı için yasal üst sınırın üstündeki artış anlaşması kiracı için bağlayıcı değildir. Anlaşmazlıkta arabulucuya veya avukata başvurmanız önerilir."
+        }
+      ]
+    },
+    "kidemnasil": {
+      "short": "Kıdem tazminatı nasıl hesaplanır?",
+      "title": "Kıdem Tazminatı Nasıl Hesaplanır? Şartlar ve Örnekler | {site_name}",
+      "description": "Kıdem tazminatını kimler alır, hangi maaş üzerinden hesaplanır, tavan ne işe yarar? Kanun maddeleriyle, iki adım adım örnekle sade anlatım.",
+      "h1": "Kıdem Tazminatı Nasıl Hesaplanır?",
+      "lead": "Kimlerin kıdem tazminatı alabildiği, hesabın hangi ücret üzerinden yapıldığı ve tavanın sonucu nasıl değiştirdiği; kanundaki karşılığı ve örnekleriyle.",
+      "answer": "Kısa cevap: Çalıştığın her tam yıl için 30 günlük brüt ücretin kadar kıdem tazminatı hesaplanır, yıldan artan süre de orantılı eklenir. Aylık ücretin {period} tavanı olan {ceiling} tutarını aşıyorsa hesap tavan üzerinden yapılır. Sonuçtan yalnızca damga vergisi kesilir.",
+      "cta": "Kendi kıdem tazminatını hesapla",
+      "sections": [
+        {
+          "h": "Kıdem tazminatını kimler alabilir?",
+          "p": [
+            "İlk şart süre: aynı işverenin yanında en az bir yıl çalışmış olmak gerekir. Aynı işverenin farklı işyerlerinde geçen süreler toplanır. İkinci şart ise işten ayrılma nedenidir. Kanun, tazminat ödenen durumları tek tek sayar:"
+          ],
+          "ul": [
+            "İşverenin seni işten çıkarması. (Kanunda \"ahlak ve iyi niyet kurallarına uymayan haller\" başlığında sayılan nedenler hariç; örneğin hırsızlık veya izinsiz, haklı bir sebep olmadan ardı ardına iki iş günü işe gelmemek.)",
+            "Senin haklı bir nedenle ayrılman. Maaşının ödenmemesi ya da eksik ödenmesi, işin sağlığın için tehlikeli olması ve tacize uğramak kanunda sayılan nedenlerdendir.",
+            "Zorunlu askerlik nedeniyle ayrılman.",
+            "Emeklilik, yaşlılık veya malullük aylığı almak için ayrılman.",
+            "Emeklilikte yaş dışındaki şartları (sigortalılık süresi ve prim günü) tamamlayıp kendi isteğinle ayrılman.",
+            "Kadın çalışanın, evlendiği tarihten itibaren bir yıl içinde kendi isteğiyle ayrılması.",
+            "Çalışanın vefatı. Bu durumda tazminat yasal mirasçılarına ödenir."
+          ]
+        },
+        {
+          "p": [
+            "Bu nedenlerden biri yoksa, yani \"başka iş buldum\" ya da \"artık çalışmak istemiyorum\" diyerek istifa edildiyse, kanuna göre kıdem tazminatı doğmaz."
+          ]
+        },
+        {
+          "h": "Hesap hangi maaş üzerinden yapılır?",
+          "p": [
+            "En sık yapılan hata, bankaya yatan net maaşla hesap yapmaktır. Kanun son brüt ücreti esas alır. Buna, sana düzenli olarak sağlanan ve parayla ölçülebilen haklar da eklenir: yemek, yol ve düzenli ikramiyenin aya düşen payı gibi. Bu toplama uygulamada \"giydirilmiş brüt ücret\" denir.",
+            "Örneğin yılda iki kez 30.000 TL ikramiye alıyorsan yıllık toplam 60.000 TL'dir ve aya düşen payı 5.000 TL olur. Brüt maaşın 45.000 TL ise hesaba 50.000 TL ile başlarsın."
+          ]
+        },
+        {
+          "h": "Örnek 1: 3 yıl 4 ay 15 gün çalışan biri",
+          "p": [
+            "Brüt maaş 45.000 TL, düzenli yan haklar ayda 5.000 TL olsun. Giydirilmiş ücret 50.000 TL'dir ve tavanın altında kaldığı için olduğu gibi kullanılır."
+          ],
+          "table": "ex1"
+        },
+        {
+          "h": "Kıdem tazminatı tavanı nedir?",
+          "p": [
+            "Bir çalışma yılı için ödenecek kıdem tazminatının yasal bir üst sınırı vardır. Bu sınır, en yüksek devlet memuruna bir hizmet yılı için ödenen emeklilik ikramiyesine bağlıdır; bu yüzden memur maaş katsayısı değiştikçe, genelde Ocak ve Temmuz'da yenilenir. Senin için geçerli olan tavan, işten ayrıldığın tarihteki tavandır."
+          ],
+          "table": "ceilings"
+        },
+        {
+          "h": "Örnek 2: Maaşı tavanı aşan biri",
+          "p": [
+            "Giydirilmiş brüt ücreti {high} olan ve tam 10 yıl çalışmış birini düşünelim. Ücreti tavanın üstünde olduğu için her yıl karşılığında {high} değil, {ceiling} hesaba girer."
+          ],
+          "table": "ex2"
+        },
+        {
+          "p": [
+            "Aynı maaşla Haziran sonunda ya da Temmuz başında ayrılmak, tavana takılan çalışanlarda farklı sonuç verebilir. Maaşı tavanın altında kalanlarda ise tavan değişikliği sonucu etkilemez."
+          ]
+        },
+        {
+          "h": "Hangi kesintiler yapılır?",
+          "p": [
+            "İş Kanunu'na göre ödenmesi gereken kıdem tazminatının tamamı gelir vergisinden istisnadır. SGK primi de kesilmez. Geriye yalnızca damga vergisi kalır; oranı {stamp}. Bu nedenle kıdemde brüt ile net arasındaki fark, maaştakinin aksine çok küçüktür."
+          ]
+        },
+        {
+          "h": "İhbar tazminatı ile farkı",
+          "p": [
+            "Bu iki tazminat sık karıştırılır. Kıdem tazminatı geçmişteki çalışmanın karşılığıdır. İhbar tazminatı ise işten ayrılmanın önceden haber verilmemesinin karşılığıdır ve haber vermeyen taraf öder; yani bildirim süresine uymadan istifa eden çalışan da ödemek zorunda kalabilir. Bildirim süreleri şöyledir:"
+          ],
+          "table": "notice"
+        },
+        {
+          "p": [
+            "Bunlar en az sürelerdir, sözleşmeyle artırılabilir. İhbar tazminatında kıdem tavanı uygulanmaz, ancak gelir vergisi ve damga vergisi kesilir."
+          ]
+        },
+        {
+          "h": "Tazminat ödenmezse ne yapılır?",
+          "p": [
+            "Kıdem ve ihbar tazminatında zamanaşımı süresi beş yıldır. Dava açmadan önce arabulucuya başvurmak zorunludur. Kıdem tazminatı geç ödenirse, açılan davada gecikme için mevduata uygulanan en yüksek faize hükmedilir."
+          ],
+          "ul": [
+            "Maaş bordrolarını ve banka hesap hareketlerini sakla.",
+            "SGK hizmet dökümünden işe giriş ve çıkış tarihlerini kontrol et.",
+            "Çıkış nedeninin doğru yazıldığından emin ol; tazminat hakkın bu nedene bağlıdır.",
+            "İmzalamadan önce belgede yazan tutarın gerçekten ödenip ödenmediğine bak."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "11 ay çalışan kıdem tazminatı alır mı?",
+          "a": "Hayır. Kıdem tazminatı için aynı işverenin yanında en az bir yıl çalışmış olmak gerekir. Bir yıl dolduktan sonra ise artan ay ve günler de hesaba katılır."
+        },
+        {
+          "q": "İşyeri el değiştirirse kıdemim sıfırlanır mı?",
+          "a": "Hayır. Kanuna göre işyeri devredildiğinde kıdem, devirden önceki ve sonraki sürelerin toplamı üzerinden hesaplanır."
+        },
+        {
+          "q": "Kıdem tazminatı net maaştan mı hesaplanır?",
+          "a": "Hayır. Son brüt ücrete düzenli yan haklar eklenerek hesaplanır. Net maaşla yapılan hesap, hak edilenden düşük çıkar."
+        },
+        {
+          "q": "Aynı süre için iki kez kıdem tazminatı alınır mı?",
+          "a": "Hayır. Kanun, aynı kıdem süresi için bir defadan fazla tazminat ödenmeyeceğini söyler."
+        }
+      ],
+      "legal": [
+        {
+          "n": "1475 sayılı İş Kanunu, madde 14 (kıdem tazminatı)",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "4857 sayılı İş Kanunu, madde 17, 24, 25 ve ek madde 3",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "193 sayılı Gelir Vergisi Kanunu, madde 25",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4"
+        },
+        {
+          "n": "7036 sayılı İş Mahkemeleri Kanunu, madde 3 (arabuluculuk)",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7036&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "kiranasil": {
+      "short": "Kira artışı nasıl hesaplanır?",
+      "title": "Kira Artışı Nasıl Hesaplanır? Yasal Sınır ve Örnekler | {site_name}",
+      "description": "Kira zammı hangi orana göre yapılır, 5 yılı dolan kiracıda ne değişir, anlaşma olmazsa ne olur? Borçlar Kanunu maddeleri ve örnek hesaplarla sade anlatım.",
+      "h1": "Kira Artışı Nasıl Hesaplanır?",
+      "lead": "Kiracı ve ev sahibi için yasal sınır, doğru oranı bulmanın yolu, beş yıl kuralı ve anlaşmazlıkta izlenecek adımlar.",
+      "answer": "Kısa cevap: Yeni kira = mevcut kira × (1 + TÜFE 12 aylık ortalama). {month} ayında yenilenen sözleşmelerde bu oran en fazla {rate}. 20.000 TL kira en fazla {rent20} olur.",
+      "cta": "Kendi yeni kiranı hesapla",
+      "sections": [
+        {
+          "h": "Yasal sınır nereden geliyor?",
+          "p": [
+            "Türk Borçlar Kanunu'nun 344. maddesine göre tarafların kira artışı anlaşması, bir önceki kira yılındaki tüketici fiyat endeksinin (TÜFE) on iki aylık ortalamalara göre değişim oranını geçemez. Bu bir üst sınırdır, zorunlu zam oranı değildir: taraflar daha düşük bir oranda anlaşabilir.",
+            "Sözleşmede daha yüksek bir oran yazması sonucu değiştirmez; artış anlaşması yalnızca bu sınırı geçmediği sürece geçerlidir. Kural, bir yıldan uzun süreli sözleşmelerde de uygulanır."
+          ]
+        },
+        {
+          "h": "En sık hata: yıllık enflasyonla karıştırmak",
+          "p": [
+            "Haberlerde aynı gün birkaç farklı enflasyon oranı duyarsın: aylık, yıllık ve on iki aylık ortalama. Kira için kullanılan yalnızca sonuncusudur. Yıllık enflasyon, bu ayın fiyatlarını geçen yılın aynı ayıyla karşılaştırır. On iki aylık ortalama ise son on iki ayın ortalamasını, ondan önceki on iki ayın ortalamasıyla karşılaştırır. Bu yüzden enflasyon düşerken kira oranı yıllık enflasyondan daha yavaş iner, enflasyon yükselirken de daha yavaş çıkar."
+          ]
+        },
+        {
+          "h": "Adım adım hesap",
+          "ul": [
+            "Sözleşmenin yenilendiği ayı bul. Sözleşme 15 Mart'ta başladıysa yenileme ayı Mart'tır.",
+            "O aydan bir önceki ayın TÜFE 12 aylık ortalamasını al. TÜİK bu veriyi genelde ayın 3'ünde, o gün hafta sonuna gelirse ilk iş günü açıklar.",
+            "Mevcut kirayı bu oranla çarp: çıkan sonuç en fazla yapılabilecek artıştır.",
+            "Artışı mevcut kiraya ekle: yeni kiranın üst sınırını bulursun."
+          ]
+        },
+        {
+          "h": "{month} için örnek kiralar",
+          "p": [
+            "Aşağıdaki tablo, {month} ayında yenilenen sözleşmeler için açıklanan son oranla ({rate}) hazırlanmıştır. Yeni oran açıklanınca tablo kendiliğinden değişir."
+          ],
+          "table": "rents"
+        },
+        {
+          "h": "Anlaşarak daha az artırmak",
+          "p": [
+            "Yasal oran {rate} iken tarafların daha düşük bir artışta anlaşması mümkündür. Örneğin 20.000 TL kirada %20 artışta anlaşılırsa yeni kira 24.000 TL olur. Bir sonraki yılın artışı da bu yeni tutarın üzerinden hesaplanır. Sonradan tartışma çıkmaması için anlaşmayı yazılı yapmak ve kirayı açıklama yazarak bankadan ödemek iki tarafı da korur."
+          ]
+        },
+        {
+          "h": "Beş yılı dolan kiracıda ne değişir?",
+          "p": [
+            "Beş yıldan uzun süreli ya da beş yıldan sonra yenilenen sözleşmelerde yeni kira, dava açılırsa hâkim tarafından belirlenebilir. Hâkim yalnızca TÜFE oranına bakmaz; evin durumunu ve çevredeki benzer evlerin kirasını da dikkate alır. Bu yüzden çıkan tutar yasal artış oranının üzerinde olabilir. Kural, bundan sonraki her beş yılın sonunda yeniden geçerlidir.",
+            "Beş yılın dolması, ev sahibine kendi başına istediği zammı yapma hakkı vermez. Yeni bedelde anlaşma olmazsa kararı mahkeme verir."
+          ]
+        },
+        {
+          "h": "Dava ne zaman açılırsa yeni dönemi etkiler?",
+          "p": [
+            "Kira bedelinin belirlenmesi davası her zaman açılabilir. Kararın yeni kira döneminin başından itibaren geçerli olması için ise şu durumlardan biri gerekir:"
+          ],
+          "ul": [
+            "Davanın, yeni dönemin başlamasından en geç 30 gün önce açılmış olması.",
+            "Ev sahibinin aynı süre içinde kiranın artırılacağını kiracıya yazılı bildirmesi ve davanın yeni dönemin sonuna kadar açılması.",
+            "Sözleşmede kiranın artırılacağına dair bir hüküm bulunması ve davanın yeni dönemin sonuna kadar açılması."
+          ]
+        },
+        {
+          "p": [
+            "Kira anlaşmazlıklarında dava açmadan önce arabulucuya başvurmak zorunludur. Yalnızca ilamsız icra yoluyla tahliye bu kuralın dışındadır."
+          ]
+        },
+        {
+          "h": "Süre bitince ev sahibi çıkarabilir mi?",
+          "p": [
+            "Konut kiralarında ev sahibi yalnızca sözleşme süresi bitti diye sözleşmeyi sona erdiremez. Kiracı, sürenin bitiminden en az 15 gün önce çıkacağını bildirmezse sözleşme aynı koşullarla bir yıl uzar. On yıllık uzama süresi dolduktan sonra ise ev sahibi, izleyen her uzama yılının bitiminden en az üç ay önce bildirerek sebep göstermeden sözleşmeyi bitirebilir. Kanunda ayrıca ihtiyaç ve kiranın ödenmemesi gibi başka tahliye nedenleri de vardır; bu yazı onları kapsamaz."
+          ]
+        },
+        {
+          "h": "Yüzde 25 sınırı hâlâ var mı?",
+          "p": [
+            "Hayır. Konut kiraları için getirilen geçici %25 sınırı, 1 Temmuz 2024 dahil bu tarihe kadar yenilenen dönemlerde uygulandı. Sonraki dönemlerde yeniden TÜFE 12 aylık ortalaması geçerli."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Sözleşmede artış oranı yazmıyorsa ne olur?",
+          "a": "Taraflar anlaşamazsa kira bedelini hâkim belirler. Beş yılı dolmamış sözleşmelerde hâkim de TÜFE 12 aylık ortalamasını geçemez."
+        },
+        {
+          "q": "İş yeri kirasında da aynı oran mı geçerli?",
+          "a": "Evet. Borçlar Kanunu'nun 344. maddesi konut ve çatılı iş yeri kiralarında uygulanır."
+        },
+        {
+          "q": "Dövizle yapılan kira sözleşmesinde artış yapılır mı?",
+          "a": "Kanuna göre kira yabancı para olarak kararlaştırılmışsa beş yıl geçmedikçe kira bedelinde değişiklik yapılamaz. Dövizle sözleşme yapılmasına ayrıca Türk parasının korunmasıyla ilgili mevzuat sınır getirir."
+        },
+        {
+          "q": "Kira yılda iki kez artırılabilir mi?",
+          "a": "Kanundaki artış kuralı yenilenen kira dönemleri içindir. Kira dönemi bir yılsa artış da yeni dönemin başında, yılda bir kez uygulanır."
+        }
+      ],
+      "legal": [
+        {
+          "n": "6098 sayılı Türk Borçlar Kanunu, madde 344, 345, 347 ve geçici madde 1-2",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "6325 sayılı Arabuluculuk Kanunu, madde 18/B",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6325&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "kredinasil": {
+      "short": "Kredi taksiti nasıl hesaplanır?",
+      "title": "Kredi Taksiti Nasıl Hesaplanır? Faiz, KKDF, BSMV ve Vade | {site_name}",
+      "description": "Kredi taksiti nasıl bulunur, KKDF ve BSMV ne kadar ekler, uzun vade neden pahalıdır? Örnek tablolar, erken ödeme ve 14 günlük cayma hakkıyla sade anlatım.",
+      "h1": "Kredi Taksiti Nasıl Hesaplanır?",
+      "lead": "Taksitin içinde ne var, vergiler faizi ne kadar büyütüyor, vade uzayınca toplam ödeme nasıl değişiyor ve kredi çektikten sonra hangi hakların var?",
+      "answer": "Kısa cevap: İhtiyaç kredisinde ilan edilen faize KKDF ({kkdf}) ve BSMV ({bsmv}) eklenir. Yani aylık %3 faiz, vergilerle {taxed} olur. Bu örnek oranla 100.000 TL'nin 12 aylık taksiti {p12}, toplam geri ödemesi {t12} eder.",
+      "cta": "Kendi kredini hesapla",
+      "sections": [
+        {
+          "p": [
+            "Bu yazıdaki aylık %3 faiz yalnızca hesabı göstermek için seçilmiş bir örnektir, bir bankanın teklifi ya da güncel piyasa oranı değildir. Kendi hesabında bankanın sana verdiği oranı kullan."
+          ]
+        },
+        {
+          "h": "Taksitin içinde ne var?",
+          "p": [
+            "Bankalar tüketici kredilerinde genelde eşit taksit yöntemini kullanır: her ay aynı tutarı ödersin ama içindeki paylar her ay değişir. Taksit üç parçadan oluşur:"
+          ],
+          "ul": [
+            "Anapara: bankadan aldığın paranın geri ödenen kısmı.",
+            "Faiz: o ay kalan borcun üzerinden hesaplanan bedel.",
+            "Vergi ve fon: faiz tutarı üzerinden alınan KKDF ve BSMV. Anaparadan vergi alınmaz."
+          ]
+        },
+        {
+          "h": "KKDF ve BSMV faizi ne kadar büyütür?",
+          "p": [
+            "KKDF (Kaynak Kullanımını Destekleme Fonu) {kkdf}, BSMV (Banka ve Sigorta Muameleleri Vergisi) {bsmv} oranındadır. İkisi de faizin üzerine eklenir. 100 TL faiz için {tax100} daha ödersin. Taksit hesabında da ilan edilen oran değil, vergili oran kullanılır: %3 × (1 + {kkdf} + {bsmv}) = {taxed}.",
+            "Konut kredilerinde bu iki kesinti alınmaz. Aynı faiz oranında konut kredisinin taksiti bu yüzden ihtiyaç kredisinden düşük çıkar: 100.000 TL, aylık %3 ve 12 ayda taksit {p12} yerine {p12h} olur."
+          ]
+        },
+        {
+          "h": "Formül",
+          "p": [
+            "Aylık taksit = tutar × r ÷ (1 − (1 + r)^−n). Burada r vergili aylık oran, n ise ay sayısıdır. Elle hesaplamak zor olduğu için hesaplama aracımız bunu senin yerine yapar ve ay ay ödeme planını gösterir."
+          ]
+        },
+        {
+          "h": "İlk ay ile son ayın farkı",
+          "p": [
+            "Aynı örnekte (100.000 TL, aylık %3, 12 ay) ilk ve son taksitin içi şöyle dağılır. Kalan borç başta yüksek olduğu için ilk taksitlerde faizin payı büyüktür, sonlara doğru neredeyse tamamı anaparaya gider."
+          ],
+          "table": "split"
+        },
+        {
+          "h": "Vade uzadıkça ne olur?",
+          "p": [
+            "Uzun vade taksiti düşürür ama toplam ödemeyi büyütür. Aynı 100.000 TL'yi aynı oranla farklı vadelerde karşılaştıralım:"
+          ],
+          "table": "terms"
+        },
+        {
+          "p": [
+            "Karar verirken yalnızca taksite değil \"toplam geri ödeme\" sütununa da bak. Bütçenin kaldırdığı en kısa vade, genelde en ucuz seçenektir. Bankanın verebileceği en uzun vade kredi türüne ve tutara göre değişir."
+          ]
+        },
+        {
+          "h": "Teklifleri karşılaştırırken nelere bakmalı?",
+          "ul": [
+            "Aylık faiz oranı ve vergiler dahil toplam geri ödeme.",
+            "Tahsis ücreti gibi ek masraflar. Faizi düşük görünen bir teklif, masrafıyla daha pahalı olabilir.",
+            "Sigorta. Açık talebin olmadan krediye bağlı sigorta yapılamaz; banka sana sigortasız bir teklif de sunmak zorundadır. Sigortayı istediğin şirketten yaptırabilirsin.",
+            "Efektif yıllık faiz ve kredinin toplam maliyeti. Sözleşmede bunlar yer almak zorundadır; teklifleri karşılaştırmanın en sağlam yoludur."
+          ]
+        },
+        {
+          "h": "Vazgeçersen: 14 günlük cayma hakkı",
+          "p": [
+            "Tüketici kredisinden 14 gün içinde, gerekçe göstermeden ve ceza ödemeden cayabilirsin. Parayı kullandıysan, anaparayı ve kullandığın günlerin faizini cayma bildiriminden sonra en geç 30 gün içinde geri ödemen gerekir; ödemezsen caymamış sayılırsın."
+          ]
+        },
+        {
+          "h": "Erken ödersen: faiz indirimi",
+          "p": [
+            "Bir ya da birkaç taksiti veya borcun tamamını vadesinden önce ödeyebilirsin. Banka, erken ödediğin tutara göre faiz ve diğer maliyetlerde indirim yapmak zorundadır. Erken ödeme, faiz payının yüksek olduğu ilk aylarda daha çok kazandırır.",
+            "Sabit faizli konut kredisinde, sözleşmede yazıyorsa banka erken ödeme tazminatı isteyebilir. Bu tazminat erken ödenen tutarın, kalan vade 36 ayı aşmıyorsa %1'ini, aşıyorsa %2'sini geçemez."
+          ]
+        },
+        {
+          "h": "Taksiti ödeyemezsen",
+          "p": [
+            "Sözleşmede bu hak saklı tutulmuşsa, banka borcun tamamını ancak birbirini izleyen en az iki taksit ödenmediğinde ve sana en az 30 gün süre veren bir uyarı gönderdikten sonra isteyebilir. Zorlanacağını anladığında ilk gecikmeyi beklemeden bankanla yapılandırma seçeneklerini konuşmak daha iyidir."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kredi faizi sonradan artırılabilir mi?",
+          "a": "Belirli süreli tüketici kredilerinde faiz sabittir. Sözleşmenin yapıldığı tarihte belirlenen oran tüketicinin aleyhine değiştirilemez."
+        },
+        {
+          "q": "Aylık faizi 12 ile çarparsam yıllık maliyeti bulur muyum?",
+          "a": "Hayır. Bu çarpım vergileri, masrafları ve faizin aydan aya etkisini göstermez. Gerçek maliyet için sözleşmedeki efektif yıllık faize ve toplam geri ödemeye bak."
+        },
+        {
+          "q": "Banka kredi için sigorta yaptırmaya zorlayabilir mi?",
+          "a": "Kanuna göre tüketicinin yazılı veya kalıcı veri saklayıcısıyla verilmiş açık talebi olmadan krediye bağlı sigorta yapılamaz. Sigortalı teklif veren banka, sigortasız bir teklif de sunmak zorundadır."
+        },
+        {
+          "q": "Hesapladığım taksit bankanınkinden neden biraz farklı?",
+          "a": "İlk taksite kadar geçen gün sayısı, yuvarlama ve ek masraflar küçük farklar oluşturabilir. Bağlayıcı olan bankanın verdiği ödeme planıdır."
+        }
+      ],
+      "legal": [
+        {
+          "n": "6502 sayılı Tüketicinin Korunması Hakkında Kanun, madde 24, 25, 27, 28, 29 ve 37",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&MevzuatTur=1&MevzuatTertip=5"
         }
       ]
     }

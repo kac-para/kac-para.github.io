@@ -41,3 +41,9 @@ export function mergeMonths(data, section = 'rent', param = 'cpi_12m_average_cha
   }
   return out;
 }
+
+/** TÜİK'in o ay enflasyonu açıkladığı gün: ayın 3'ü, hafta sonuna gelirse ilk iş günü. */
+export function releaseDay(year, month) {
+  const wd = new Date(Date.UTC(year, month - 1, 3)).getUTCDay();
+  return 3 + (wd === 6 ? 2 : wd === 0 ? 1 : 0);
+}

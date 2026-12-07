@@ -4,7 +4,9 @@ tahmin asla yazılmaz. Veri güncellenince GitHub siteyi yeniden ürettiği içi
 
 Yeni yıl eklemek: site.json'a aynı sayfayı yeni yılla ekleyin (ör. "/2028-asgari-ucret/", "year": "2028").
 """
+import datetime
 import html
+import math
 
 USABLE = ("verified", "announced")
 esc = html.escape
@@ -45,6 +47,12 @@ def date_tr(iso):
         return "–"
     y, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def release_day(year, month):
+    """TÜİK enflasyonu ayın 3'ünde, hafta sonuna gelirse ilk iş günü açıklar."""
+    wd = datetime.date(year, month, 3).weekday()
+    return 3 + {5: 2, 6: 1}.get(wd, 0)
 
 
 # ---------- veri yardımcıları ----------
@@ -240,7 +248,7 @@ def guide_kira(data, year, T):
                 rows.append((f"{MONTHS[rm - 1]} {y}", (pct(m["rate"]), "num strong", False),
                              f"{MONTHS[dm - 1]} {dy}", (src or "–", "src", True)))
             else:
-                rows.append((f"{MONTHS[rm - 1]} {y}", (fill(g("on_date"), date=f"3 {MONTHS[rm - 1]} {y}"), "num", False),
+                rows.append((f"{MONTHS[rm - 1]} {y}", (fill(g("on_date"), date=f"{release_day(y, rm)} {MONTHS[rm - 1]} {y}"), "num", False),
                              f"{MONTHS[dm - 1]} {dy}", "–"))
         return rows, any_rate
 
@@ -258,9 +266,121 @@ def guide_kira(data, year, T):
     return "\n".join(parts), lc
 
 
-GUIDES = {"asgari": guide_asgari, "emekli": guide_emekli, "kira": guide_kira}
+# ---------- konu anlatımları (metin i18n'de, rakamlar parametrelerden) ----------
+ARTICLE_DATE = "2026-12-07"  # metinlerin son elden geçirildiği gün
+
+
+def article(kind, T, values, tables, entries):
+    """i18n'deki bölümleri rakamlarla doldurup sayfaya çevirir."""
+    g = lambda k: T[f"guide.{kind}.{k}"]
+    f = lambda s: esc(fill(s, **values))
+    parts = [lead_box(f(g("answer")))]
+    for s in g("sections"):
+        if s.get("h"):
+            parts.append(f"<h2>{f(s['h'])}</h2>")
+        parts += [f"<p>{f(p)}</p>" for p in s.get("p", [])]
+        if s.get("ul"):
+            parts.append("<ul>" + "".join(f"<li>{f(x)}</li>" for x in s["ul"]) + "</ul>")
+        if s.get("table"):
+            parts.append(tables[s["table"]])
+    links = "".join(f'<li><a href="{esc(x["u"])}" rel="noopener" target="_blank">{esc(x["n"])}</a></li>' for x in g("legal"))
+    parts.append(f"<h2>{esc(T['guide.common.legal'])}</h2><ul>{links}</ul>")
+    lc = last_checked(entries)
+    src = sources_html(entries)
+    if src:
+        parts.append(f'<p class="muted">{esc(T["guide.common.data_sources"])}: {src}. '
+                     f'{esc(fill(T["guide.common.checked"], date=date_tr(lc)))}</p>')
+    parts.append(f'<p class="muted">{esc(T["guide.common.not_legal"])}</p>')
+    return "\n".join(parts), max(lc or ARTICLE_DATE, ARTICLE_DATE)
+
+
+def latest_entry(data, section, key):
+    """Değeri açıklanmış en yeni yılın kaydı: (yıl, kayıt)."""
+    for y in sorted(data["years"], reverse=True):
+        e = entry(data, y, section, key)
+        if usable(e):
+            return y, e
+    raise KeyError(f"{section}.{key} için kullanılabilir değer yok")
+
+
+def num(v, strong=False):
+    return (tl(v), "num strong" if strong else "num", False)
+
+
+def guide_kidemnasil(data, year, T):
+    periods = []
+    for y in sorted(data["years"]):
+        for k, label in (("severance_ceiling_jan", "Ocak–Haziran"), ("severance_ceiling_jul", "Temmuz–Aralık")):
+            e = entry(data, y, "severance", k)
+            if usable(e):
+                periods.append((f"{label} {y}", e))
+    period, ce = periods[-1]
+    ceiling = ce["value"]
+    _, se = latest_entry(data, "salary", "stamp_tax_rate")
+    stamp = se["value"]
+    high = math.ceil(ceiling * 1.3 / 5000) * 5000  # her dönemde tavanın üstünde kalan örnek ücret
+    y3, m4, d15 = 50000 * 3, round(50000 * 4 / 12, 2), round(50000 * 15 / 365, 2)
+    g1 = round(y3 + m4 + d15, 2)
+    g2 = round(ceiling * 10, 2)
+    s1, s2 = round(g1 * stamp, 2), round(g2 * stamp, 2)
+    head = ["Adım", "Tutar"]
+    tables = {
+        "ex1": table("", head, [
+            ("3 tam yıl: 50.000 × 3", num(y3)), ("4 ay: 50.000 × 4 ÷ 12", num(m4)), ("15 gün: 50.000 × 15 ÷ 365", num(d15)),
+            ("Brüt kıdem tazminatı", num(g1, True)), (f"Damga vergisi ({pct(stamp)})", num(-s1)), ("Eline geçecek net tutar", num(g1 - s1, True))]),
+        "ex2": table("", head, [
+            (f"Tavan olmasaydı: {tl(high)} × 10", num(high * 10)), (f"Tavanla: {tl(ceiling)} × 10", num(g2, True)),
+            (f"Damga vergisi ({pct(stamp)})", num(-s2)), ("Eline geçecek net tutar", num(g2 - s2, True))]),
+        "ceilings": table("", ["İşten ayrılma tarihi", "Bir yıl için tavan"], [(p, num(e["value"], True)) for p, e in periods]),
+        "notice": table("", ["Çalışma süresi", "Bildirim süresi"], [
+            ("6 aydan az", "2 hafta"), ("6 ay – 1,5 yıl", "4 hafta"), ("1,5 yıl – 3 yıl", "6 hafta"), ("3 yıldan fazla", "8 hafta")]),
+    }
+    return article("kidemnasil", T, {"period": period, "ceiling": tl(ceiling), "high": tl(high), "stamp": pct(stamp)},
+                   tables, [e for _, e in periods] + [se])
+
+
+def guide_kiranasil(data, year, T):
+    months = rent_months(data)
+    k = max(months)
+    m = months[k]
+    dy, dm = (int(x) for x in k.split("-"))
+    ry, rm = (dy + 1, 1) if dm == 12 else (dy, dm + 1)
+    r = m["rate"]
+    rows = [(tl(x), num(x * r), num(x * (1 + r), True)) for x in (10000, 15000, 20000, 30000, 50000)]
+    tables = {"rents": table("", ["Mevcut kira", "En fazla artış", "En fazla yeni kira"], rows)}
+    return article("kiranasil", T, {"month": f"{MONTHS[rm - 1]} {ry}", "rate": pct(r), "rent20": tl(20000 * (1 + r))}, tables, [m])
+
+
+def loan(principal, rate, n, tax):
+    r = rate * (1 + tax)
+    return principal * r / (1 - (1 + r) ** -n)
+
+
+def guide_kredinasil(data, year, T):
+    _, ke = latest_entry(data, "loans", "loan_kkdf_consumer_rate")
+    _, be = latest_entry(data, "loans", "loan_bsmv_consumer_rate")
+    P, rate, tax = 100000, 0.03, ke["value"] + be["value"]
+    p12 = loan(P, rate, 12, tax)
+    r = rate * (1 + tax)
+    last_balance = p12 / (1 + r)  # son taksitten önce kalan borç
+    split = lambda bal: (num(p12 - bal * r), num(bal * rate), num(bal * rate * tax), num(p12, True))
+    tables = {
+        "split": table("", ["Taksit", "Anapara", "Faiz", "KKDF + BSMV", "Toplam"],
+                       [("1.00a0taksit", *split(P)), ("12.00a0taksit", *split(last_balance))]),
+        "terms": table("", ["Vade", "Aylık taksit", "Toplam geri ödeme", "Faiz ve vergi"],
+                       [(f"{n}00a0ay", num(loan(P, rate, n, tax)), num(loan(P, rate, n, tax) * n, True), num(loan(P, rate, n, tax) * n - P))
+                        for n in (6, 12, 24, 36)]),
+    }
+    values = {"kkdf": pct(ke["value"]), "bsmv": pct(be["value"]), "taxed": pct(r), "tax100": tl(100 * tax),
+              "p12": tl(p12), "t12": tl(p12 * 12), "p12h": tl(loan(P, rate, 12, 0))}
+    return article("kredinasil", T, values, tables, [ke, be])
+
+
+GUIDES = {"asgari": guide_asgari, "emekli": guide_emekli, "kira": guide_kira,
+          "kidemnasil": guide_kidemnasil, "kiranasil": guide_kiranasil, "kredinasil": guide_kredinasil}
 TOOL = {"asgari": ("maas", "/maas-hesaplama/"), "emekli": ("emekli", "/emekli-maas-zammi-hesaplama/"),
-        "kira": ("kira", "/kira-artis-hesaplama/")}
+        "kira": ("kira", "/kira-artis-hesaplama/"), "kidemnasil": ("kidem", "/kidem-tazminati-hesaplama/"),
+        "kiranasil": ("kira", "/kira-artis-hesaplama/"), "kredinasil": ("kredi", "/kredi-hesaplama/")}
 
 
 def render_guide(kind, data, year, T):

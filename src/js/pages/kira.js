@@ -1,4 +1,4 @@
-import { rentRateFor, calculateRent, mergeMonths } from '../calc/rent.js';
+import { rentRateFor, calculateRent, mergeMonths, releaseDay } from '../calc/rent.js';
 import { boot, readQuery, writeQuery, parseNum, showError, setupActions, statusBadge,
   tl, pct, t, $, el, monthName } from '../ui.js';
 
@@ -42,7 +42,7 @@ function run(save = true) {
   const custom = parseNum(form.oran.value);
   if (rate === null) {
     const [dy, dm] = key.split('-').map(Number);
-    return showError(out, t('kira.not_yet', { month: `${monthName(m)} ${y}`, data: `${monthName(dm)} ${dy}`, date: `3 ${monthName(m)} ${y}` }));
+    return showError(out, t('kira.not_yet', { month: `${monthName(m)} ${y}`, data: `${monthName(dm)} ${dy}`, date: `${releaseDay(y, m)} ${monthName(m)} ${y}` }));
   }
   if (!(current > 0)) return showError(out, t('js.err_amount'));
   let r;

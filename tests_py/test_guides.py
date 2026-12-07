@@ -1,0 +1,45 @@
+"""Rehber sayfaları: rakamlar parametrelerden doğru geliyor mu, boş yer tutucu kalıyor mu?"""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+import guides  # noqa: E402
+
+
+class GuideTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = build.load_json(ROOT / "data" / "parameters.json")
+        cls.T = build.localize(build.flatten(build.load_json(ROOT / "i18n" / "tr.json")), "2027")
+
+    def test_release_day(self):
+        self.assertEqual(guides.release_day(2027, 1), 4)  # 3 Ocak 2027 pazar (TÜİK: 04.01.2027)
+        self.assertEqual(guides.release_day(2027, 7), 5)  # cumartesi
+        self.assertEqual(guides.release_day(2026, 12), 3)
+
+    def test_no_placeholder_left(self):
+        for kind in guides.GUIDES:
+            out, modified = guides.render_guide(kind, self.data, "2027", self.T)
+            self.assertIsNone(re.search(r"\{\w+\}", out), kind)
+            if modified is not None:  # rakamı açıklanmamış yılda tarih yoktur
+                self.assertRegex(modified, r"^\d{4}-\d\d-\d\d$")
+
+    def test_loan(self):
+        self.assertAlmostEqual(guides.loan(100000, 0.03, 12, 0), 10046.21, 2)
+        # Ödeme planı sonunda borç sıfırlanır
+        p, bal = guides.loan(100000, 0.03, 12, 0.3), 100000
+        for _ in range(12):
+            bal = bal * 1.039 - p
+        self.assertAlmostEqual(bal, 0, 4)
+
+    def test_severance_example(self):
+        out, _ = guides.render_guide("kidemnasil", self.data, "2027", self.T)
+        self.assertIn("168.721,46 TL", out)  # 150.000 + 16.666,67 + 2.054,79
+
+
+if __name__ == "__main__":
+    unittest.main()

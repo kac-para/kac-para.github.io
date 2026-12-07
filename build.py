@@ -68,10 +68,11 @@ def render(template, ctx, translations, partials, depth=0):
 def localize(translations, year):
     """{yil} ve {onceki} yer tutucularını sayfanın yılıyla doldurur (listeler ve SSS dahil)."""
     y, p = str(year), str(int(year) - 1)
+    ocak = str(guides.release_day(int(year), 1))  # TÜİK'in Ocak'taki açıklama günü
 
     def sub(v):
         if isinstance(v, str):
-            return v.replace("{yil}", y).replace("{onceki}", p)
+            return v.replace("{yil}", y).replace("{onceki}", p).replace("{ocak_gun}", ocak)
         if isinstance(v, list):
             return [sub(x) for x in v]
         if isinstance(v, dict):

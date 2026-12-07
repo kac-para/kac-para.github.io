@@ -1,7 +1,7 @@
 // Kira, ev, kurye ve emekli hesaplarının testleri.
 // Buradaki oranlar YALNIZCA TEST İÇİNDİR, gerçek değildir (gerçekler data/parameters.json'da).
 import { assert, assertEqual, assertClose, assertThrows } from './harness.js';
-import { rentRateFor, calculateRent, mergeMonths } from '../src/js/calc/rent.js';
+import { rentRateFor, calculateRent, mergeMonths, releaseDay } from '../src/js/calc/rent.js';
 import { calculateProperty } from '../src/js/calc/property.js';
 import { calculateCourier } from '../src/js/calc/courier.js';
 import { calculatePension } from '../src/js/calc/retiree.js';
@@ -28,6 +28,8 @@ export default function register(test, ctx) {
     assertEqual(rentRateFor(t, 2026, 11).rate, 0.3);
     assertEqual(rentRateFor(t, 2027, 1).key, '2026-12');
     assertEqual(rentRateFor(t, 2027, 2).rate, null);
+    assertEqual(releaseDay(2027, 1), 4); // 3 Ocak 2027 pazar
+    assertEqual(releaseDay(2026, 12), 3);
   });
 
   test('Kira: yeni kira ve üst sınır aşımı', () => {
