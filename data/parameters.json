@@ -688,10 +688,10 @@
           ]
         },
         "fuel_price_gasoline_istanbul": {
-          "value": 72.54,
+          "value": 72.65,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-03",
+          "effective_date": "2026-12-07",
           "last_checked": "2026-12-07",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -699,21 +699,21 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 72.49
+              "value": 72.59
             },
             {
               "name": "Petrol Ofisi",
               "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-              "value": 72.6
+              "value": 72.7
             }
           ],
-          "auto_updated": "2026-12-03"
+          "auto_updated": "2026-12-07"
         },
         "fuel_price_diesel_istanbul": {
-          "value": 91.31,
+          "value": 85.77,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-03",
+          "effective_date": "2026-12-07",
           "last_checked": "2026-12-07",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -721,15 +721,15 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 91.22
+              "value": 85.73
             },
             {
               "name": "Petrol Ofisi",
               "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-              "value": 91.4
+              "value": 85.8
             }
           ],
-          "auto_updated": "2026-12-03"
+          "auto_updated": "2026-12-07"
         }
       },
       "retiree": {
