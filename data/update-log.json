@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T03:58:11",
+  "run_at": "2026-12-09T03:11:37",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -8,8 +8,8 @@
     },
     {
       "source": "Resmî Gazete",
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true,
+      "items": 1
     },
     {
       "source": "Anadolu Ajansı",
