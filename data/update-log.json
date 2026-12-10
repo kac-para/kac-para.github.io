@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T03:11:37",
+  "run_at": "2026-12-10T03:44:47",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,7 +9,7 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 1
+      "items": 2
     },
     {
       "source": "Anadolu Ajansı",
@@ -112,5 +112,11 @@
   "updated": [],
   "conflicts": [],
   "skipped": [],
-  "watch": []
+  "watch": [
+    {
+      "source": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr/",
+      "topic": "Mevduat faizi stopaj oranları"
+    }
+  ]
 }
