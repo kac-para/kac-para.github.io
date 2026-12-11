@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T03:44:47",
+  "run_at": "2026-12-11T03:39:47",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,7 +9,7 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 2
+      "items": 1
     },
     {
       "source": "Anadolu Ajansı",
@@ -94,8 +94,8 @@
     },
     {
       "source": "Opet",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     {
       "source": "Petrol Ofisi",
@@ -111,12 +111,17 @@
   "findings": 0,
   "updated": [],
   "conflicts": [],
-  "skipped": [],
-  "watch": [
+  "skipped": [
     {
-      "source": "Resmî Gazete",
-      "url": "https://www.resmigazete.gov.tr/",
-      "topic": "Mevduat faizi stopaj oranları"
+      "year": "2026",
+      "param": "fuel_price_gasoline_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
+    },
+    {
+      "year": "2026",
+      "param": "fuel_price_diesel_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
     }
-  ]
+  ],
+  "watch": []
 }
