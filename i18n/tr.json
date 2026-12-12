@@ -1049,6 +1049,328 @@
           "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&MevzuatTur=1&MevzuatTertip=5"
         }
       ]
+    },
+    "issizliknasil": {
+      "short": "İşsizlik maaşı şartları neler?",
+      "title": "İşsizlik Maaşı Şartları ve Hesaplama: Kimler Alır, Ne Kadar? | {site_name}",
+      "description": "İşsizlik maaşı almak için kaç gün prim gerekir, istifa edince alınır mı, tutar nasıl hesaplanır, kaç ay ödenir? 4447 sayılı Kanun maddeleri ve örneklerle.",
+      "h1": "İşsizlik Maaşı Şartları ve Hesaplama",
+      "lead": "İşsizlik maaşına kimlerin hak kazandığı, başvurunun ne zaman yapılması gerektiği, tutarın ve sürenin nasıl hesaplandığı; kanundaki karşılığıyla.",
+      "answer": "Kısa cevap: İşten çıkmadan önceki son 120 gün kesintisiz çalışmış, son 3 yılda en az 600 gün işsizlik sigortası primi ödenmiş ve kendi kusuru olmadan işsiz kalmış olmak gerekir. Aylık tutar son 4 ayın ortalama brüt kazancının %40'ıdır ama {cap} tutarını geçemez.",
+      "cta": "Kendi işsizlik maaşını hesapla",
+      "sections": [
+        {
+          "h": "Üç temel şart",
+          "ul": [
+            "Son 120 gün: İş sözleşmen bitmeden önceki son 120 gün boyunca hizmet akdiyle çalışmış olman gerekir.",
+            "Son 3 yıl: Bu süre içinde en az 600 gün işsizlik sigortası primi ödenmiş olmalı.",
+            "Ayrılma nedeni: İşsiz kalman, kanunda sayılan nedenlerden birine dayanmalı. Kısaca, kendi isteğinle ve haklı bir neden olmadan ayrılmamış ya da kusurlu davranışın nedeniyle çıkarılmamış olmalısın."
+          ]
+        },
+        {
+          "h": "Hangi ayrılışlarda alınır?",
+          "p": [
+            "Kanun, ödenek verilen durumları sayar. Günlük dille özetlersek:"
+          ],
+          "ul": [
+            "İşverenin seni bildirim sürelerine uyarak işten çıkarması.",
+            "Senin haklı bir nedenle ayrılman: maaşının ödenmemesi, işin sağlığın için tehlikeli olması, tacize uğraman gibi.",
+            "İşverenin seni sağlık nedenleri ya da zorlayıcı sebeplerle bildirimsiz çıkarması.",
+            "Belirli süreli sözleşmenin süresinin bitmesi.",
+            "İşyerinin kapanması, el değiştirmesi ya da işin niteliğinin değişmesi nedeniyle çıkarılman.",
+            "Özelleştirme nedeniyle işsiz kalman."
+          ]
+        },
+        {
+          "p": [
+            "Haklı bir neden olmadan istifa edersen ya da işveren seni ahlak ve iyi niyet kurallarına aykırı bir davranışın nedeniyle çıkarırsa işsizlik maaşı alamazsın. Bu yüzden işten ayrılış kodunun doğru girilmesi önemlidir."
+          ]
+        },
+        {
+          "h": "Ne zaman başvurmalı?",
+          "p": [
+            "Başvuruyu, iş sözleşmenin sona erdiği günün ertesinden itibaren 30 gün içinde İŞKUR'a, doğrudan ya da elektronik ortamda yapman gerekir. Geç kalırsan, zorlayıcı bir neden yoksa geciktiğin günler toplam ödenek süresinden düşülür. Örneğin 40. günde başvurursan 10 gün kaybedersin."
+          ]
+        },
+        {
+          "h": "Tutar nasıl hesaplanır?",
+          "p": [
+            "Günlük ödenek, son 4 aylık prime esas kazançlarına göre bulunan günlük ortalama brüt kazancının %40'ıdır. Ancak aylık tutar, brüt asgari ücretin %80'ini geçemez. {year} yılında brüt asgari ücret {minwage} olduğu için bu sınır {cap}. Ödenekten yalnızca damga vergisi ({stamp}) kesilir; gelir vergisi ve SGK primi kesilmez."
+          ],
+          "table": "amounts"
+        },
+        {
+          "p": [
+            "Tablodaki ikinci örnekte %40'lık tutar sınırı aştığı için sınır ödenir. Brüt maaşı yüksek olan herkes aynı tutarı alır."
+          ]
+        },
+        {
+          "h": "Kaç ay ödenir?",
+          "p": [
+            "Süre, son 3 yılda ödenen prim gününe bağlıdır. Ödenek her ayın 5'inde, aylık olarak kendi hesabına yatar."
+          ],
+          "table": "durations"
+        },
+        {
+          "h": "Ödenek alırken bilmen gerekenler",
+          "ul": [
+            "Ödenek süresince genel sağlık sigortası primin İşsizlik Sigortası Fonu'ndan ödenir.",
+            "Ödenek, nafaka borçları dışında haczedilemez ve başkasına devredilemez.",
+            "Ödenek bitmeden yeniden işe girer, sonra yeni şartları tamamlamadan tekrar işsiz kalırsan, kalan haklarını kullanmaya devam edersin.",
+            "Kendi kusurunla fazla ödeme yapılırsa, bu tutar yasal faiziyle geri alınır."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "İşsizlik maaşı başvurusu ne zaman sonuçlanır?",
+          "a": "Kanuna göre başvurular, başvuruyu izleyen ayın sonuna kadar sonuçlandırılır."
+        },
+        {
+          "q": "Belirli süreli sözleşmem bitti, işsizlik maaşı alır mıyım?",
+          "a": "Evet. Belirli süreli sözleşmenin süresinin bitmesiyle işsiz kalmak, kanunda sayılan nedenlerden biridir. Prim şartlarını da sağlaman gerekir."
+        },
+        {
+          "q": "599 gün primim var, ödenek alabilir miyim?",
+          "a": "Hayır. Son 3 yılda en az 600 gün işsizlik sigortası primi şarttır. Bir gün eksik olsa da hak doğmaz."
+        },
+        {
+          "q": "Ödenek alırken rapor alırsam ne olur?",
+          "a": "Kanuna göre ödenek süresi içinde ödenecek geçici iş göremezlik ödeneği, işsizlik ödeneği tutarından fazla olamaz."
+        }
+      ],
+      "legal": [
+        {
+          "n": "4447 sayılı İşsizlik Sigortası Kanunu, madde 48, 50 ve 51",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "izinnasil": {
+      "short": "Yıllık izin hakkı kaç gün?",
+      "title": "Yıllık İzin Hakkı Kaç Gün? Kurallar ve Kullanılmayan İzin Ücreti | {site_name}",
+      "description": "Kaç yıl çalışana kaç gün yıllık izin verilir, izin bölünebilir mi, hafta sonu izinden sayılır mı, kullanılmayan izin parası nasıl hesaplanır? İş Kanunu maddeleriyle.",
+      "h1": "Yıllık İzin Hakkı Kaç Gün?",
+      "lead": "Çalışma süresine göre izin günleri, iznin nasıl kullanılacağı ve işten ayrılırken kullanılmayan izinlerin parası; İş Kanunu'ndaki karşılığıyla.",
+      "answer": "Kısa cevap: Aynı işverende 1 yılını dolduran çalışan yıllık ücretli izne hak kazanır. 1–5 yıl arası en az 14, 5–15 yıl arası en az 20, 15 yıl ve üstü en az 26 gün izin verilir. Hafta tatili, ulusal bayram ve genel tatil günleri izinden sayılmaz.",
+      "cta": "Kendi izin hakkını hesapla",
+      "sections": [
+        {
+          "h": "Kaç gün izin hakkın var?",
+          "p": [
+            "Süreler kanunda en az olarak yazılıdır; iş sözleşmesi veya toplu iş sözleşmesiyle artırılabilir, azaltılamaz. Deneme süresi de çalışma süresine dahildir."
+          ],
+          "table": "days"
+        },
+        {
+          "p": [
+            "18 yaş ve altındaki çalışanlarla 50 yaş ve üstündeki çalışanlara verilecek izin 20 günden az olamaz. Yer altı işlerinde çalışanların izinleri dörder gün artırılır. Bir yıldan kısa süren mevsimlik veya kampanya işlerinde ise yıllık izin hükümleri uygulanmaz."
+          ]
+        },
+        {
+          "h": "İzin günleri nasıl sayılır?",
+          "p": [
+            "İzin süresine denk gelen hafta tatili, ulusal bayram ve genel tatil günleri izinden sayılmaz. Örneğin 14 günlük iznin içine bir pazar günü ve bir resmî tatil denk geliyorsa, işe dönüş tarihin iki gün ileri kayar.",
+            "İznini işyerinin bulunduğu şehirden başka bir yerde geçireceksen, istersen ve bunu belgelersen işveren gidiş ve dönüş için toplam 4 güne kadar ücretsiz yol izni vermek zorundadır."
+          ]
+        },
+        {
+          "h": "İzin bölünebilir mi?",
+          "p": [
+            "İşveren yıllık izni tek başına bölemez. Taraflar anlaşırsa izin bölümler hâlinde kullanılabilir, ama bölümlerden biri en az 10 gün olmalıdır. Yıl içinde verilen diğer ücretli ya da ücretsiz izinler, rapor ve dinlenme izinleri yıllık izinden düşülemez."
+          ]
+        },
+        {
+          "h": "İzin ücreti ne zaman ödenir?",
+          "p": [
+            "İşveren, izin dönemine ait ücreti sen izne başlamadan önce peşin ödemek ya da avans olarak vermek zorundadır. Yıllık izin hakkından vazgeçilemez; yani \"izin kullanmayayım, parasını alayım\" anlaşması çalışma devam ederken geçerli değildir."
+          ]
+        },
+        {
+          "h": "İşten ayrılırken kullanılmayan izin",
+          "p": [
+            "İş sözleşmesi hangi nedenle biterse bitsin, hak edip kullanmadığın izinlerin ücreti, ayrıldığın tarihteki ücretin üzerinden sana ödenir. İstifa etmen ya da çıkarılman bu hakkı değiştirmez.",
+            "Örneğin brüt maaşın 45.000 TL ve kullanılmamış 12 gün iznin varsa: 45.000 ÷ 30 × 12 = 18.000 TL brüt izin ücreti alırsın.",
+            "İşveren seni işten çıkarıyorsa, ihbar süresi ve iş arama izinleri yıllık izinle iç içe kullandırılamaz. Kullanılmayan izin ücretinde zamanaşımı beş yıldır ve iş sözleşmesinin sona erdiği tarihten başlar."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Henüz 1 yılımı doldurmadım, izin kullanabilir miyim?",
+          "a": "Kanuna göre yıllık izin hakkı 1 yıl çalışınca doğar. Daha önce izin verilmesi işverenin takdirindedir."
+        },
+        {
+          "q": "İşveren izni ne zaman kullanacağımı seçebilir mi?",
+          "a": "İzin, işveren tarafından kanundaki süreler içinde ve bölünmeden verilir; taraflar anlaşırsa en az biri 10 gün olmak üzere bölünebilir. Tarih konusunda anlaşmazlık varsa işverenle yazılı olarak konuşmak en sağlıklı yoldur."
+        },
+        {
+          "q": "İş değiştirince izin hakkım sıfırlanır mı?",
+          "a": "Yıllık izin hakkı aynı işverende geçen süreye göre hesaplanır. Aynı işverenin farklı işyerlerinde geçen süreler birleştirilir; başka bir işverene geçince süre yeniden başlar."
+        }
+      ],
+      "legal": [
+        {
+          "n": "4857 sayılı İş Kanunu, madde 53, 54, 56, 57, 59 ve ek madde 3",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "mesainasil": {
+      "short": "Fazla mesai nasıl hesaplanır?",
+      "title": "Fazla Mesai Nasıl Hesaplanır? Saatlik Ücret, Yüzde 50 Zam, Sınırlar | {site_name}",
+      "description": "Fazla mesai ücreti nasıl hesaplanır, haftalık 45 saat kuralı nedir, yılda en fazla kaç saat mesai yapılır, resmî tatil çalışması ne kadar ödenir? Örnek hesaplarla.",
+      "h1": "Fazla Mesai Nasıl Hesaplanır?",
+      "lead": "Hangi çalışmanın fazla mesai sayıldığı, saatlik ücretin nasıl bulunduğu, zamlı ücret ve serbest zaman seçenekleri ile yasal sınırlar.",
+      "answer": "Kısa cevap: Haftalık 45 saati aşan her saat fazla mesaidir ve saatlik ücretin 1,5 katı ödenir. Saatlik ücret, aylık brüt maaşın 225'e bölünmesiyle bulunur. Örneğin 45.000 TL brüt maaşta saatlik ücret {hourly}, bir saat fazla mesai {ot1} eder.",
+      "cta": "Kendi fazla mesaini hesapla",
+      "sections": [
+        {
+          "h": "Hangi çalışma fazla mesaidir?",
+          "p": [
+            "İş Kanunu'na göre çalışma süresi haftada en çok 45 saattir. Bu süreyi aşan çalışmalar fazla çalışmadır ve her saat için normal saatlik ücretin %50 fazlası ödenir.",
+            "Sözleşmende haftalık süre 45 saatin altında belirlenmişse (örneğin 40 saat), 40 ile 45 saat arasındaki çalışmalar \"fazla sürelerle çalışma\" sayılır ve her saat için %25 fazlası ödenir. 45 saati aşan kısım yine %50 zamlıdır."
+          ]
+        },
+        {
+          "h": "Saatlik ücret neden 225'e bölünür?",
+          "p": [
+            "Haftalık 45 saat ve haftada 6 iş günü düşünüldüğünde günlük çalışma 7,5 saattir. Ay 30 gün kabul edildiğinde 7,5 × 30 = 225 saat bulunur. Bu yüzden uygulamada saatlik ücret, aylık brüt ücret ÷ 225 olarak hesaplanır."
+          ]
+        },
+        {
+          "h": "Örnek hesap",
+          "p": [
+            "Brüt maaşı 45.000 TL olan ve bir ayda 10 saat fazla mesai, 4 saat de fazla sürelerle çalışma yapan birini düşünelim:"
+          ],
+          "table": "example"
+        },
+        {
+          "p": [
+            "Bu tutarlar brüttür. Fazla mesai ücretinden de normal maaş gibi SGK primi, işsizlik sigortası primi, gelir vergisi ve damga vergisi kesilir. Net tutarı görmek için hesaplama aracını kullanabilirsin."
+          ]
+        },
+        {
+          "h": "Para yerine izin seçebilirsin",
+          "p": [
+            "İstersen zamlı ücret yerine serbest zaman kullanabilirsin: fazla çalıştığın her saat için 1 saat 30 dakika, fazla sürelerle çalıştığın her saat için 1 saat 15 dakika. Bu serbest zamanı altı ay içinde, çalışma süreleri içinde ve ücretinden kesinti olmadan kullanırsın."
+          ]
+        },
+        {
+          "h": "Yasal sınırlar",
+          "ul": [
+            "Fazla çalışmanın toplamı bir yılda 270 saati geçemez.",
+            "Fazla çalışma için işçinin onayı alınmalıdır.",
+            "Gece çalışmalarında ve sağlık nedenleriyle süresi kısıtlanan işlerde fazla çalışma yaptırılamaz.",
+            "Denkleştirme uygulanan işyerlerinde, ortalama haftalık çalışma normal süreyi aşmadıkça bazı haftalarda 45 saati geçmek fazla mesai sayılmaz."
+          ]
+        },
+        {
+          "h": "Resmî tatil ve hafta tatili",
+          "p": [
+            "Ulusal bayram ve genel tatil günlerinde çalışmazsan o günün ücreti tam ödenir. Çalışırsan, buna ek olarak çalıştığın her gün için bir günlük ücret daha alırsın. 45.000 TL brüt maaşta bir günlük ücret {day}. Hafta tatili için de 7 günlük dönemde kesintisiz en az 24 saat dinlenme hakkın vardır."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Fazla mesai ücreti ödenmezse ne yapabilirim?",
+          "a": "Ücret alacaklarında zamanaşımı beş yıldır. Dava açmadan önce arabulucuya başvurmak zorunludur. Mesai saatlerini gösteren kayıtları saklamak işini kolaylaştırır."
+        },
+        {
+          "q": "Maaşıma fazla mesai dahil yazıyorsa ne olur?",
+          "a": "Sözleşmeyle fazla mesainin ücrete dahil edilmesi uygulamada görülür; yıllık 270 saatlik sınır ve sözleşmenin içeriği önemlidir. Kendi durumun için bir avukata danışmanı öneririz."
+        },
+        {
+          "q": "Cumartesi çalışmak fazla mesai mi?",
+          "a": "Gün değil toplam süre önemlidir. Haftalık toplam çalışman 45 saati geçmiyorsa cumartesi çalışması tek başına fazla mesai sayılmaz."
+        }
+      ],
+      "legal": [
+        {
+          "n": "4857 sayılı İş Kanunu, madde 32, 41, 46, 47 ve 63",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "7036 sayılı İş Mahkemeleri Kanunu, madde 3 (arabuluculuk)",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7036&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "rapornasil": {
+      "short": "Rapor parası nasıl hesaplanır?",
+      "title": "Rapor Parası Nasıl Hesaplanır? Şartlar, Oranlar ve Örnek | {site_name}",
+      "description": "Rapor parası (geçici iş göremezlik ödeneği) kimlere ödenir, ilk iki gün neden ödenmez, ayakta ve yatarak tedavide oran nedir, doğum izni ödeneği nasıl hesaplanır?",
+      "h1": "Rapor Parası Nasıl Hesaplanır?",
+      "lead": "SGK'nın ödediği geçici iş göremezlik ödeneğinin şartları, oranları ve hesaplanışı; 5510 sayılı Kanun'daki karşılığı ve bir örnekle.",
+      "answer": "Kısa cevap: Hastalık raporunda son bir yılda en az 90 gün prim gerekir ve ödeme raporun 3. gününden başlar. Günlük kazancının ayakta tedavide 2/3'ü, yatarak tedavide 1/2'si ödenir. İş kazasında prim şartı yoktur ve ilk günden ödenir.",
+      "cta": "Kendi rapor paranı hesapla",
+      "sections": [
+        {
+          "h": "Kimler alır?",
+          "p": [
+            "Rapor parasının resmî adı geçici iş göremezlik ödeneğidir ve SGK tarafından ödenir. Raporun, SGK'nın yetkilendirdiği bir hekimden veya sağlık kurulundan alınmış olması gerekir. Şartlar raporun türüne göre değişir:"
+          ],
+          "table": "types"
+        },
+        {
+          "h": "Günlük kazanç nasıl bulunur?",
+          "p": [
+            "Ödeneğe esas günlük kazanç, raporun başladığı tarihten önceki 12 aydaki prime esas kazançlarının toplamının, bu kazançlara ait prim gün sayısına bölünmesiyle hesaplanır.",
+            "Son 12 ayda 180 günden az kısa vadeli sigorta primi bildirilmişse, günlük kazanç günlük prime esas kazanç alt sınırının iki katını geçemez. Prim, ikramiye gibi düzensiz ödemeler hesaba katılmışsa da günlük kazanç, normal ücretinin %50 fazlasıyla sınırlanır."
+          ]
+        },
+        {
+          "h": "Örnek: 10 günlük ayakta tedavi raporu",
+          "p": [
+            "Son 12 ayda 360 gün çalışmış ve toplam {earn} prime esas kazancı olan birini düşünelim. Hastalık nedeniyle ayakta tedavi için 10 günlük rapor almış olsun:"
+          ],
+          "table": "example"
+        },
+        {
+          "p": [
+            "İlk iki günün ücretini SGK ödemez. Bu günlerin ödenip ödenmeyeceği iş sözleşmesine ve işyeri uygulamasına bağlıdır."
+          ]
+        },
+        {
+          "h": "Doğum (analık) ödeneği",
+          "p": [
+            "Sigortalı kadın çalışana, doğumdan önceki bir yılda en az 90 gün prim bildirilmiş olması şartıyla doğum öncesi ve sonrası çalışmadığı süre için ödenek verilir. Doğumdan önceki süreye çoğul gebelikte iki hafta eklenir. Hekim onayıyla doğumdan önce daha uzun çalışılırsa, kullanılmayan süre doğum sonrasına eklenir. Doğum ödeneği de günlük kazancın 2/3'ü olarak hesaplanır."
+          ]
+        },
+        {
+          "h": "Bilmen gerekenler",
+          "ul": [
+            "Birden fazla nedenle aynı anda rapor alırsan (örneğin hem hastalık hem iş kazası) en yüksek ödenek verilir.",
+            "Raporlu olduğun günler, hafta tatili ücretine hak kazanmak için çalışılmış gibi sayılır.",
+            "Ödeneğin ödeme zamanı ve diğer ayrıntılar SGK yönetmeliğiyle düzenlenir; durumunu e-Devlet'teki SGK hizmetlerinden takip edebilirsin."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "2 günlük rapor alırsam SGK öder mi?",
+          "a": "Hastalık raporunda SGK ödemesi raporun 3. gününden başlar. Bu yüzden 2 günlük hastalık raporu için SGK ödeneği çıkmaz. İş kazasında ise ilk günden ödenir."
+        },
+        {
+          "q": "Yatarak tedavide neden daha az ödeniyor?",
+          "a": "Kanun, yatarak tedavide günlük kazancın yarısını, ayakta tedavide üçte ikisini öngörür."
+        },
+        {
+          "q": "İşe yeni girdim, rapor parası alır mıyım?",
+          "a": "Hastalık ve doğum için son bir yılda en az 90 gün prim gerekir. İş kazası ve meslek hastalığında bu şart aranmaz."
+        }
+      ],
+      "legal": [
+        {
+          "n": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu, madde 17 ve 18",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "4857 sayılı İş Kanunu, madde 46",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
     }
   },
   "consent": {

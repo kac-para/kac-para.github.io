@@ -376,11 +376,66 @@ def guide_kredinasil(data, year, T):
     return article("kredinasil", T, values, tables, [ke, be])
 
 
+def guide_issizliknasil(data, year, T):
+    my, me = latest_entry(data, "salary", "minimum_wage_gross_monthly")
+    _, se = latest_entry(data, "salary", "stamp_tax_rate")
+    cap, stamp = round(me["value"] * 0.8, 2), se["value"]
+    rows = []
+    for avg in (30000, 80000):
+        raw = round(avg * 0.4, 2)
+        gross = min(raw, cap)
+        rows.append((tl(avg), num(raw), num(gross, True), num(-round(gross * stamp, 2)), num(gross - round(gross * stamp, 2), True)))
+    tables = {
+        "amounts": table("", ["Son 4 ay ortalama brüt", "%40'ı", "Ödenecek brüt", "Damga vergisi", "Aylık net"], rows),
+        "durations": table("", ["Son 3 yıldaki prim günü", "Ödenek süresi"], [
+            ("600 gün", "180 gün (6 ay)"), ("900 gün", "240 gün (8 ay)"), ("1080 gün", "300 gün (10 ay)")]),
+    }
+    return article("issizliknasil", T, {"cap": tl(cap), "minwage": tl(me["value"]), "year": my, "stamp": pct(stamp)}, tables, [me, se])
+
+
+def guide_izinnasil(data, year, T):
+    tables = {"days": table("", ["Aynı işverende çalışma süresi", "En az yıllık izin"], [
+        ("1 yıldan 5 yıla kadar (5 yıl dahil)", "14 gün"), ("5 yıldan fazla, 15 yıldan az", "20 gün"), ("15 yıl ve daha fazla", "26 gün")])}
+    return article("izinnasil", T, {}, tables, [])
+
+
+def guide_mesainasil(data, year, T):
+    w = 45000
+    h = w / 225
+    r50, r25 = round(10 * h * 1.5, 2), round(4 * h * 1.25, 2)
+    tables = {"example": table("", ["Adım", "Tutar"], [
+        ("Saatlik ücret: 45.000 ÷ 225", num(h)), ("10 saat fazla mesai: 10 × saatlik × 1,5", num(r50)),
+        ("4 saat fazla sürelerle çalışma: 4 × saatlik × 1,25", num(r25)), ("Toplam brüt ek ödeme", num(r50 + r25, True))])}
+    return article("mesainasil", T, {"hourly": tl(h), "ot1": tl(h * 1.5), "day": tl(w / 30)}, tables, [])
+
+
+def guide_rapornasil(data, year, T):
+    _, me = latest_entry(data, "salary", "minimum_wage_gross_monthly")
+    _, ce = latest_entry(data, "salary", "sgk_ceiling_monthly")
+    floor, ceil = me["value"] / 30, ce["value"] / 30
+    earn = 540000  # 360 günde (ayda 45.000 TL brüt)
+    daily = min(max(earn / 360, floor), ceil)
+    pay = round(daily * 2 / 3, 2)
+    tables = {
+        "types": table("", ["Rapor türü", "Prim şartı", "Ödeme başlangıcı", "Oran"], [
+            ("Hastalık", "Son 1 yılda en az 90 gün", "Raporun 3. günü", "Ayakta 2/3, yatarak 1/2"),
+            ("İş kazası, meslek hastalığı", "Yok", "İlk gün", "Ayakta 2/3, yatarak 1/2"),
+            ("Doğum (analık)", "Doğumdan önceki 1 yılda en az 90 gün", "Doğum izni boyunca", "2/3")]),
+        "example": table("", ["Adım", "Tutar"], [
+            (f"Günlük kazanç: {tl(earn)} ÷ 360", num(daily)), ("Günlük ödenek (ayakta tedavi, 2/3)", num(pay)),
+            ("Ödenen gün: 10 − 2 bekleme günü", "8 gün"), ("Toplam rapor parası", num(pay * 8, True))]),
+    }
+    return article("rapornasil", T, {"earn": tl(earn)}, tables, [me, ce])
+
+
 GUIDES = {"asgari": guide_asgari, "emekli": guide_emekli, "kira": guide_kira,
-          "kidemnasil": guide_kidemnasil, "kiranasil": guide_kiranasil, "kredinasil": guide_kredinasil}
+          "kidemnasil": guide_kidemnasil, "kiranasil": guide_kiranasil, "kredinasil": guide_kredinasil,
+          "issizliknasil": guide_issizliknasil, "izinnasil": guide_izinnasil, "mesainasil": guide_mesainasil,
+          "rapornasil": guide_rapornasil}
 TOOL = {"asgari": ("maas", "/maas-hesaplama/"), "emekli": ("emekli", "/emekli-maas-zammi-hesaplama/"),
         "kira": ("kira", "/kira-artis-hesaplama/"), "kidemnasil": ("kidem", "/kidem-tazminati-hesaplama/"),
-        "kiranasil": ("kira", "/kira-artis-hesaplama/"), "kredinasil": ("kredi", "/kredi-hesaplama/")}
+        "kiranasil": ("kira", "/kira-artis-hesaplama/"), "kredinasil": ("kredi", "/kredi-hesaplama/"),
+        "issizliknasil": ("issizlik", "/issizlik-maasi-hesaplama/"), "izinnasil": ("izin", "/yillik-izin-hesaplama/"), "mesainasil": ("mesai", "/fazla-mesai-hesaplama/"), "rapornasil": ("rapor", "/rapor-parasi-hesaplama/")}
 
 
 def render_guide(kind, data, year, T):

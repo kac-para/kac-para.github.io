@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -23,6 +24,16 @@ DIST = ROOT / "dist"
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def git_date(*paths):
+    """Dosyaların son değiştiği gün (git geçmişinden). Site haritasındaki tarih her gün değişmesin diye."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *paths], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        return out or None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def flatten(d, prefix=""):
@@ -223,7 +234,13 @@ def build():
             tool_key, tool_path = guides.TOOL[kind]
         else:
             key = page.get("key", "")
-        lastmods[page["path"]] = modified or today
+        inputs = [f"src/pages/{page['template']}", "src/partials", "i18n/tr.json", "site.json"]
+        if page.get("key"):
+            inputs.append(f"src/js/pages/{page['key']}.js")
+        if page.get("guide"):
+            inputs.append("guides.py")
+        changed = git_date(*inputs)
+        lastmods[page["path"]] = max(d for d in (modified, changed) if d) if (modified or changed) else today
         how_html, faq_html, jsonld = page_extras(page, T, base, site_name, modified)
         # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
         i18n = {k: v for k, v in T.items() if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site", "consent", "saved")}
