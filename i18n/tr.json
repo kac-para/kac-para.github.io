@@ -597,7 +597,8 @@
       "related": "Rehberler",
       "legal": "Dayandığı kanunlar",
       "data_sources": "Kullanılan oran ve tutarların kaynakları",
-      "not_legal": "Bu yazı genel bilgi içindir, hukuki danışmanlık değildir. Kendi durumun için bir avukata ya da ilgili kuruma danış."
+      "not_legal": "Bu yazı genel bilgi içindir, hukuki danışmanlık değildir. Kendi durumun için bir avukata ya da ilgili kuruma danış.",
+      "updated": "Son güncelleme:"
     },
     "asgari": {
       "short": "{yil} asgari ücret ne kadar?",
@@ -2059,5 +2060,17 @@
     ],
     "note_h": "Bilmen gerekenler",
     "note_p": "Kişisel maaş, tazminat ya da vergi durumun için danışmanlık veremiyoruz; bunun için işverenine, SGK'ya veya bir mali müşavire danışmanı öneririz. Lütfen e-postayla şifre, kimlik numarası ya da banka bilgisi gönderme."
+  },
+  "llms": {
+    "intro": "Kaç Para, Türkiye'de maaş, tazminat, kira, kredi, vergi ve benzeri para hesaplarını yapan ücretsiz ve bağımsız bir hesaplama sitesidir. Hesaplar kanundaki formüllerle yapılır.",
+    "rules": [
+      "Oranlar ve tutarlar resmî kaynaklardan (Resmî Gazete, SGK, TÜİK, mevzuat.gov.tr) alınır; resmî metin yoksa aynı rakamı veren en az üç bağımsız kaynak aranır.",
+      "Henüz açıklanmamış rakamlar için tahmin yayınlanmaz; sayfada açıklanmadığı yazılır.",
+      "Veriler her saat otomatik kontrol edilir; her sayfada kullanılan rakamlar kaynak bağlantılarıyla gösterilir.",
+      "Hesaplar ziyaretçinin cihazında yapılır; girilen bilgiler sunucuya gönderilmez."
+    ],
+    "tools": "Hesaplama araçları",
+    "guides": "Rehberler",
+    "other": "Site hakkında"
   }
 }

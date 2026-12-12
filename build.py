@@ -178,6 +178,19 @@ def tool_blocks(site, T, base, current_key=""):
     return "".join(nav), "".join(home), '<div class="link-groups">' + "".join(links) + "</div>"
 
 
+def llms_txt(site, translations, base):
+    """Yapay zekâ araçlarının siteyi hızlıca anlaması için düz metin özet (llmstxt.org biçimi)."""
+    T = localize(translations, str(site.get("default_year")))
+    line = lambda p: f"- [{T[p['title_key']].split(' | ')[0]}]({base}{p['path']}): {T[p['description_key']]}"
+    tools = [p for p in site["pages"] if p.get("key")]
+    guides_ = [p for p in site["pages"] if p.get("guide")]
+    other = [p for p in site["pages"] if not p.get("key") and not p.get("guide") and p["path"] not in ("/", "/404.html")]
+    out = [f"# {T['site.name']}", "", f"> {T['llms.intro']}", ""] + [f"- {r}" for r in T["llms.rules"]]
+    for head, pages in ((T["llms.tools"], tools), (T["llms.guides"], guides_), (T["llms.other"], other)):
+        out += ["", f"## {head}", ""] + [line(p) for p in pages]
+    return "\n".join(out) + "\n"
+
+
 def build():
     site = load_json(ROOT / "site.json")
     lang = site["lang"]
@@ -241,7 +254,7 @@ def build():
             inputs.append("guides.py")
         changed = git_date(*inputs)
         lastmods[page["path"]] = max(d for d in (modified, changed) if d) if (modified or changed) else today
-        how_html, faq_html, jsonld = page_extras(page, T, base, site_name, modified)
+        how_html, faq_html, jsonld = page_extras(page, T, base, site_name, lastmods[page["path"]] if page.get("guide") else None)
         # Tarayıcıdaki JavaScript'in kullandığı metinler (yalnızca gerekenler)
         i18n = {k: v for k, v in T.items() if isinstance(v, str) and k.split(".")[0] in ("js", "params", "status", "site", "consent", "saved")}
         if not page.get("guide"):
@@ -259,6 +272,7 @@ def build():
             "tool_path": tool_path,
             "body_class": body_class,
             "guide_year": year,
+            "page_updated": guides.date_tr(lastmods[page["path"]]),
             "jsonld": jsonld,
             "i18n_json": json_for_html(i18n),
             "default_year": default_year,
@@ -291,6 +305,10 @@ def build():
     if adsense:
         (DIST / "ads.txt").write_text(
             f"google.com, {adsense.replace('ca-pub-', 'pub-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    (DIST / "llms.txt").write_text(llms_txt(site, translations, base), encoding="utf-8")
+    key = site.get("indexnow_key", "")
+    if key:
+        (DIST / f"{key}.txt").write_text(key, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     return len(site["pages"])
 

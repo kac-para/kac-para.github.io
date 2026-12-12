@@ -84,6 +84,7 @@ h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
 .intro h1 { max-width: 24ch; }
 .hl-text { color: var(--accent); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; margin: 0; }
+.page-updated { margin: .6rem 0 0; font-size: .88rem; }
 .search { position: relative; margin-top: 1.5rem; max-width: 560px; }
 .search svg { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
 .intro .search input[type="search"] { padding-left: 2.7rem; min-height: 52px; font-size: 1.02rem; background: var(--surface); border-color: var(--border-strong); }

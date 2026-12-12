@@ -112,3 +112,16 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      # Bing (ChatGPT araması da Bing'i kullanır), Yandex ve diğerlerine sayfaları bildirir. Yalnızca site değişince.
+      - name: Değişen sayfaları arama motorlarına bildir (IndexNow)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          site="${{ steps.deploy.outputs.page_url }}"
+          site="${site%/}"
+          host="${site#https://}"
+          key="8679df86eb26e5a92436f25e775a8f2e"   # site.json → indexnow_key ile aynı olmalı
+          urls=$(curl -s "$site/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          body=$(jq -n -c --arg h "$host" --arg k "$key" --argjson u "$urls" '{host:$h,key:$k,keyLocation:("https://"+$h+"/"+$k+".txt"),urlList:$u}')
+          curl -s -o /dev/null -w "IndexNow yanıtı: %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d "$body"
