@@ -688,10 +688,10 @@
           ]
         },
         "fuel_price_gasoline_istanbul": {
-          "value": 74.73,
+          "value": 74.8,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-10",
+          "effective_date": "2026-12-14",
           "last_checked": "2026-12-14",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -699,7 +699,7 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 74.66
+              "value": 74.79
             },
             {
               "name": "Petrol Ofisi",
@@ -707,13 +707,13 @@
               "value": 74.8
             }
           ],
-          "auto_updated": "2026-12-10"
+          "auto_updated": "2026-12-14"
         },
         "fuel_price_diesel_istanbul": {
-          "value": 85.77,
+          "value": 85.81,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-07",
+          "effective_date": "2026-12-14",
           "last_checked": "2026-12-14",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -721,7 +721,7 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 85.73
+              "value": 85.83
             },
             {
               "name": "Petrol Ofisi",
@@ -729,7 +729,7 @@
               "value": 85.8
             }
           ],
-          "auto_updated": "2026-12-07"
+          "auto_updated": "2026-12-14"
         }
       },
       "retiree": {
