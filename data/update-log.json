@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-14T03:38:40",
+  "run_at": "2026-12-15T03:14:26",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -83,8 +83,8 @@
     },
     {
       "source": "Ensonhaber",
-      "ok": true,
-      "items": 50
+      "ok": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "source": "TCMB EVDS (TÜFE endeksi)",
