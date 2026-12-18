@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T03:27:15",
+  "run_at": "2026-12-18T03:45:33",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -13,8 +13,8 @@
     },
     {
       "source": "Anadolu Ajansı",
-      "ok": true,
-      "items": 30
+      "ok": false,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "source": "TRT Haber Ekonomi",
