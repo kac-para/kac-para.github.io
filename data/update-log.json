@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T03:45:33",
+  "run_at": "2026-12-19T03:11:13",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,12 +9,12 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 2
+      "items": 1
     },
     {
       "source": "Anadolu Ajansı",
-      "ok": false,
-      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+      "ok": true,
+      "items": 30
     },
     {
       "source": "TRT Haber Ekonomi",
@@ -79,7 +79,7 @@
     {
       "source": "Yeni Akit",
       "ok": false,
-      "error": "ParseError: not well-formed (invalid token): line 39, column 10"
+      "error": "ParseError: not well-formed (invalid token): line 113, column 10"
     },
     {
       "source": "Ensonhaber",
