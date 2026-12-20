@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-19T03:54:55",
+  "run_at": "2026-12-20T03:10:25",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     {
       "source": "Resmî Gazete",
@@ -79,7 +79,7 @@
     {
       "source": "Yeni Akit",
       "ok": false,
-      "error": "ParseError: not well-formed (invalid token): line 113, column 10"
+      "error": "ParseError: not well-formed (invalid token): line 129, column 10"
     },
     {
       "source": "Ensonhaber",
@@ -94,8 +94,8 @@
     },
     {
       "source": "Opet",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "URLError: <urlopen error timed out>"
     },
     {
       "source": "Petrol Ofisi",
@@ -111,6 +111,17 @@
   "findings": 0,
   "updated": [],
   "conflicts": [],
-  "skipped": [],
+  "skipped": [
+    {
+      "year": "2026",
+      "param": "fuel_price_gasoline_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
+    },
+    {
+      "year": "2026",
+      "param": "fuel_price_diesel_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
+    }
+  ],
   "watch": []
 }
