@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-20T03:10:25",
+  "run_at": "2026-12-20T03:40:04",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true,
+      "items": 2
     },
     {
       "source": "Resmî Gazete",
@@ -94,8 +94,8 @@
     },
     {
       "source": "Opet",
-      "ok": false,
-      "error": "URLError: <urlopen error timed out>"
+      "ok": true,
+      "items": 2
     },
     {
       "source": "Petrol Ofisi",
@@ -111,17 +111,6 @@
   "findings": 0,
   "updated": [],
   "conflicts": [],
-  "skipped": [
-    {
-      "year": "2026",
-      "param": "fuel_price_gasoline_istanbul",
-      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
-    },
-    {
-      "year": "2026",
-      "param": "fuel_price_diesel_istanbul",
-      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
-    }
-  ],
+  "skipped": [],
   "watch": []
 }
