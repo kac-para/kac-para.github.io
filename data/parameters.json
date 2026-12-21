@@ -688,10 +688,10 @@
           ]
         },
         "fuel_price_gasoline_istanbul": {
-          "value": 74.84,
+          "value": 74.9,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-17",
+          "effective_date": "2026-12-21",
           "last_checked": "2026-12-21",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -699,7 +699,7 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 74.79
+              "value": 74.89
             },
             {
               "name": "Petrol Ofisi",
@@ -707,13 +707,13 @@
               "value": 74.9
             }
           ],
-          "auto_updated": "2026-12-17"
+          "auto_updated": "2026-12-21"
         },
         "fuel_price_diesel_istanbul": {
-          "value": 85.87,
+          "value": 89.08,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-17",
+          "effective_date": "2026-12-21",
           "last_checked": "2026-12-21",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -721,15 +721,15 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 85.83
+              "value": 89.07
             },
             {
               "name": "Petrol Ofisi",
               "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-              "value": 85.9
+              "value": 89.1
             }
           ],
-          "auto_updated": "2026-12-17"
+          "auto_updated": "2026-12-21"
         }
       },
       "retiree": {
