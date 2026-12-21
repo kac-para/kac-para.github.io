@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-20T03:53:55",
+  "run_at": "2026-12-21T03:51:22",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -79,7 +79,7 @@
     {
       "source": "Yeni Akit",
       "ok": false,
-      "error": "ParseError: not well-formed (invalid token): line 129, column 10"
+      "error": "ParseError: not well-formed (invalid token): line 143, column 10"
     },
     {
       "source": "Ensonhaber",
