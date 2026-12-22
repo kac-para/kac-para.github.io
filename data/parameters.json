@@ -1203,22 +1203,52 @@
     "2027": {
       "salary": {
         "minimum_wage_gross_monthly": {
-          "value": null,
+          "value": 42965.88,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "2027 brüt asgari ücret. Resmî açıklama sonrası girilecek."
+          "source_url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-22",
+          "status": "announced",
+          "note": "2027 brüt asgari ücret. Resmî açıklama sonrası girilecek.",
+          "sources": [
+            {
+              "name": "Demirören Medya",
+              "url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836"
+            },
+            {
+              "name": "Cumhuriyet",
+              "url": "https://www.cumhuriyet.com.tr/ekonomi/aclik-ucreti-yeni-asgari-ucret-36-bin-521-lira-oldu-aclik-sinirinin-da-iscinin-talebinin-de-cok-altinda-kaldi-2567286"
+            },
+            {
+              "name": "Ekonomim",
+              "url": "https://www.ekonomim.com/ekonomi/bakan-isikhan-yeni-asgari-ucreti-acikladi-haberi-939179"
+            }
+          ],
+          "auto_updated": "2026-12-22"
         },
         "minimum_wage_net_monthly": {
-          "value": null,
+          "value": 36521.0,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "Net asgari ücret. Brüt ile çapraz kontrol için; otomatik güncellenir."
+          "source_url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-22",
+          "status": "announced",
+          "note": "Net asgari ücret. Brüt ile çapraz kontrol için; otomatik güncellenir.",
+          "sources": [
+            {
+              "name": "Demirören Medya",
+              "url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836"
+            },
+            {
+              "name": "Cumhuriyet",
+              "url": "https://www.cumhuriyet.com.tr/ekonomi/aclik-ucreti-yeni-asgari-ucret-36-bin-521-lira-oldu-aclik-sinirinin-da-iscinin-talebinin-de-cok-altinda-kaldi-2567286"
+            },
+            {
+              "name": "Ekonomim",
+              "url": "https://www.ekonomim.com/ekonomi/bakan-isikhan-yeni-asgari-ucreti-acikladi-haberi-939179"
+            }
+          ],
+          "auto_updated": "2026-12-22"
         },
         "sgk_employee_rate": {
           "value": 0.14,
@@ -1359,13 +1389,18 @@
           ]
         },
         "sgk_ceiling_monthly": {
-          "value": null,
+          "value": 386692.92,
           "unit": "TL",
-          "source_url": null,
-          "effective_date": null,
-          "last_checked": null,
-          "status": "needs_verification",
-          "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier."
+          "source_url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836",
+          "effective_date": "2027-01-01",
+          "last_checked": "2026-12-22",
+          "status": "announced",
+          "note": "SGK prime esas kazanç aylık üst sınırı. Otomatik: brüt asgari ücret x sgk_ceiling_multiplier.",
+          "derived_from": [
+            "minimum_wage_gross_monthly",
+            "sgk_ceiling_multiplier"
+          ],
+          "auto_updated": "2026-12-22"
         },
         "stamp_tax_rate": {
           "value": 0.00759,
