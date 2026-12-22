@@ -136,6 +136,10 @@ def asgari_facts(data, year):
 
 def page_texts(kind, data, year, T):
     """Rakam açıklanınca başlık, açıklama, giriş ve SSS "açıklandı" hâline döner."""
+    if kind == "asgaridegisen":
+        a = degisen_amounts(data, year)
+        k = f"guide.{kind}.faq"
+        return {**T, k: [{"q": q["q"], "a": fill(q["a"], **degisen_texts(a))} for q in T[k]] if a else []}
     f = asgari_facts(data, year) if kind == "asgari" else None
     if not f:
         return T
@@ -163,6 +167,8 @@ def guide_asgari(data, year, T):
                 rows.append((label, num(old), num(new, True), num(new - old)))
             parts.append(f'<h2>{esc(g("done.compare"))}</h2>')
             parts.append(table("", ["", p, str(year), g("done.diff")], rows))
+            if gross_e.get("status") != "verified":
+                parts.append(f'<p class="muted">{esc(g("done.rounding"))}</p>')
     else:
         parts.append(lead_box(esc(fill(g("pending"), year=year)) + " " + esc(T["guide.common.no_estimate"]), "wait"))
 
@@ -463,11 +469,48 @@ def guide_rapornasil(data, year, T):
     return article("rapornasil", T, {"earn": tl(earn)}, tables, [me, ce])
 
 
-GUIDES = {"asgari": guide_asgari, "emekli": guide_emekli, "kira": guide_kira,
+def degisen_amounts(data, year):
+    """Asgari ücrete bağlı tutarlar. Oranlar: 5510 md. 41/52/81/82, 4447 md. 50, 3308 md. 25; GSS %6 (Cumhurbaşkanı kararı)."""
+    gross = val(data, year, "salary", "minimum_wage_gross_monthly")
+    net = val(data, year, "salary", "minimum_wage_net_monthly")
+    stamp = val(data, year, "salary", "stamp_tax_rate")
+    mult = val(data, year, "salary", "sgk_ceiling_multiplier")
+    if None in (gross, net, stamp, mult):
+        return None
+    return {"imin": gross * 0.4 * (1 - stamp), "imax": gross * 0.8 * (1 - stamp), "gss": gross * 0.06, "gelir": gross / 3,
+            "istege": gross * 0.33, "ask": gross / 30 * 0.45, "dog": gross / 30 * 0.32, "st30": net * 0.30,
+            "st15": net * 0.15, "kalfa": net * 0.50, "ceil": gross * mult, "gross": gross}
+
+
+def guide_asgaridegisen(data, year, T):
+    prev = str(int(year) - 1)
+    new, old = degisen_amounts(data, year), degisen_amounts(data, prev)
+    if not new or not old:
+        return lead_box(esc(fill(T["guide.asgari.pending"], year=year)) + " " + esc(T["guide.common.no_estimate"]), "wait"), None
+    whole = lambda v: tl(round(v)).replace(",00 TL", " TL")
+    show = lambda k, v: tl(v) if k in ("ask", "dog") else whole(v)
+    labels = [("imin", "İşsizlik maaşı, asgari ücretli (net)"), ("imax", "En yüksek işsizlik maaşı (net)"), ("gss", "GSS primi (aylık)"),
+              ("istege", "İsteğe bağlı sigorta primi (aylık, en az)"), ("ask", "Askerlik borçlanması (1 gün, en az)"),
+              ("dog", "Doğum borçlanması (1 gün, en az)"), ("st30", "Stajyer ücreti (20 ve üzeri çalışan)"),
+              ("st15", "Stajyer ücreti (20'den az çalışan)"), ("kalfa", "Kalfa, 12. sınıf öğrencisi ücreti"), ("ceil", "SGK tavanı (aylık brüt)")]
+    cell = lambda k, v, strong=False: (show(k, v), "num strong" if strong else "num", False)
+    debt = [(n, *(((whole(a[k] * days)), "num", False) for a in (old, new)), (whole((new[k] - old[k]) * days), "num strong", False))
+            for n, k, days in (("Askerlik, 12 ay (360 gün)", "ask", 360), ("Doğum, 1 yıl (360 gün)", "dog", 360),
+                               ("Doğum, 2 yıl (720 gün)", "dog", 720))]
+    tables = {"all": table("", ["Ödeme", prev, str(year)], [(n, cell(k, old[k]), cell(k, new[k], True)) for k, n in labels]),
+              "debt": table("", ["Borçlanma", prev, str(year), "Fark"], debt)}
+    return article("asgaridegisen", T, degisen_texts(new), tables, [entry(data, year, "salary", "minimum_wage_gross_monthly")])
+
+
+def degisen_texts(a):
+    return {k: tl(v) if k in ("ask", "dog", "gross") else tl(round(v)).replace(",00 TL", " TL") for k, v in a.items()}
+
+
+GUIDES = {"asgari": guide_asgari, "asgaridegisen": guide_asgaridegisen, "emekli": guide_emekli, "kira": guide_kira,
           "kidemnasil": guide_kidemnasil, "kiranasil": guide_kiranasil, "kredinasil": guide_kredinasil,
           "issizliknasil": guide_issizliknasil, "izinnasil": guide_izinnasil, "mesainasil": guide_mesainasil,
           "rapornasil": guide_rapornasil}
-TOOL = {"asgari": ("maas", "/maas-hesaplama/"), "emekli": ("emekli", "/emekli-maas-zammi-hesaplama/"),
+TOOL = {"asgari": ("maas", "/maas-hesaplama/"), "asgaridegisen": ("maas", "/maas-hesaplama/"), "emekli": ("emekli", "/emekli-maas-zammi-hesaplama/"),
         "kira": ("kira", "/kira-artis-hesaplama/"), "kidemnasil": ("kidem", "/kidem-tazminati-hesaplama/"),
         "kiranasil": ("kira", "/kira-artis-hesaplama/"), "kredinasil": ("kredi", "/kredi-hesaplama/"),
         "issizliknasil": ("issizlik", "/issizlik-maasi-hesaplama/"), "izinnasil": ("izin", "/yillik-izin-hesaplama/"), "mesainasil": ("mesai", "/fazla-mesai-hesaplama/"), "rapornasil": ("rapor", "/rapor-parasi-hesaplama/")}

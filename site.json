@@ -35,6 +35,7 @@
     {"path": "/yuzde-indirim-hesaplama/", "key": "yuzde", "template": "yuzde.html", "title_key": "yuzde.title", "description_key": "yuzde.description"},
     {"path": "/yas-hesaplama/", "key": "yas", "template": "yas.html", "title_key": "yas.title", "description_key": "yas.description"},
     {"path": "/2027-asgari-ucret/", "guide": "asgari", "year": "2027", "template": "guide.html", "title_key": "guide.asgari.title", "description_key": "guide.asgari.description"},
+    {"path": "/2027-asgari-ucretle-degisen-odemeler/", "guide": "asgaridegisen", "year": "2027", "template": "guide.html", "title_key": "guide.asgaridegisen.title", "description_key": "guide.asgaridegisen.description"},
     {"path": "/2027-emekli-zammi/", "guide": "emekli", "year": "2027", "template": "guide.html", "title_key": "guide.emekli.title", "description_key": "guide.emekli.description"},
     {"path": "/2027-kira-artis-orani/", "guide": "kira", "year": "2027", "template": "guide.html", "title_key": "guide.kira.title", "description_key": "guide.kira.description"},
     {"path": "/kidem-tazminati-nasil-hesaplanir/", "guide": "kidemnasil", "template": "guide.html", "title_key": "guide.kidemnasil.title", "description_key": "guide.kidemnasil.description"},

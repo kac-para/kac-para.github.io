@@ -232,6 +232,10 @@ def build():
             "if(c!=='granted'){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}})();</script>\n"
             f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={a}" crossorigin="anonymous"></script>'
         )
+    # Yeni asgari ücret açıklandıysa ana sayfa ve maaş aracında duyuru bağlantısı çıkar.
+    facts = guides.asgari_facts(data, str(default_year))
+    news = guides.fill(localize(translations, str(default_year))["guide.asgari.done.news"], **facts) if facts else ""
+    news_html = f'<p class="news"><a href="{base_path}/{default_year}-asgari-ucret/">{html.escape(news)} →</a></p>' if news else ""
     lastmods = {}
 
     for page in site["pages"]:
@@ -273,6 +277,7 @@ def build():
             "tool_path": tool_path,
             "body_class": body_class,
             "guide_year": year,
+            "news_html": news_html,
             "page_updated": guides.date_tr(lastmods[page["path"]]),
             "jsonld": jsonld,
             "i18n_json": json_for_html(i18n),

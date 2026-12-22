@@ -661,7 +661,9 @@
             "q": "Yeni asgari ücret ne zaman geçerli olacak?",
             "a": "Yeni tutar {date} tarihinden itibaren yapılan çalışmalar için geçerlidir. {onceki} Aralık ayı çalışmasının ücreti eski tutardan hesaplanır."
           }
-        ]
+        ],
+        "rounding": "Bu rakamlar açıklamaya dayanır. Karar Resmî Gazete'de yayımlanınca günlük ücretin yuvarlanması nedeniyle kuruş farkı olabilir.",
+        "news": "{yil} asgari ücret açıklandı: net {net} (zam {raise})"
       }
     },
     "emekli": {
@@ -1392,6 +1394,117 @@
         {
           "n": "4857 sayılı İş Kanunu, madde 46",
           "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ]
+    },
+    "asgaridegisen": {
+      "short": "{yil} asgari ücretle değişen ödemeler",
+      "title": "{yil} Asgari Ücretle Değişen Ödemeler: GSS, Borçlanma, Stajyer | {site_name}",
+      "description": "Asgari ücret zammıyla {yil} yılında değişen tutarlar: işsizlik maaşı, GSS primi, askerlik ve doğum borçlanması, stajyer maaşı, isteğe bağlı sigorta ve SGK tavanı.",
+      "h1": "{yil} Asgari Ücretle Değişen Ödemeler",
+      "lead": "Asgari ücret yalnızca maaşları değil, ona bağlı prim, borçlanma ve ödemeleri de değiştirir. {onceki} ve {yil} tutarları yan yana.",
+      "answer": "Kısa cevap: Brüt asgari ücret {gross} olunca 1 Ocak {yil} itibarıyla aylık GSS primi yaklaşık {gss}, en yüksek işsizlik maaşı net {imax}, lise stajyerinin en az ücreti {st30} (küçük işyerinde {st15}), askerlik borçlanmasının bir günü en az {ask}, doğum borçlanmasının bir günü en az {dog} olur.",
+      "cta": "Kendi maaşını hesapla",
+      "sections": [
+        {
+          "h": "{onceki} ve {yil} tutarları",
+          "p": [
+            "Tablodaki tutarlar, açıklanan asgari ücrete kanundaki veya uygulamadaki oranların uygulanmasıyla hesaplandı. Kurumların duyuracağı resmî tutarlarda yuvarlama nedeniyle küçük farklar olabilir."
+          ],
+          "table": "all"
+        },
+        {
+          "h": "İşsizlik maaşı",
+          "p": [
+            "Günlük işsizlik ödeneği, son dört ayın ortalama brüt kazancının %40'ıdır; aylık tutar brüt asgari ücretin %80'ini geçemez. Yalnızca damga vergisi kesilir. Son dört ayda hep {onceki} asgari ücretiyle çalışmış birinin ortalaması da {onceki} ücretine göre çıkar; bu yüzden yılın ilk aylarında işsiz kalanın ödeneği tablodaki {yil} alt tutarından düşük olabilir."
+          ]
+        },
+        {
+          "h": "Genel sağlık sigortası (GSS) primi",
+          "p": [
+            "Çalışmayan, emekli olmayan ve kimsenin üzerinden sağlık yardımı almayan kişiler GSS primini kendileri öder. Tutar, brüt asgari ücretin %6'sı üzerinden hesaplanır. Gelir testinde hanede kişi başına düşen geliri brüt asgari ücretin üçte birinden az çıkanların primini devlet karşılar; {yil} için bu sınır yaklaşık {gelir}."
+          ]
+        },
+        {
+          "h": "Askerlik ve doğum borçlanması: yıl bitmeden başvurmak fark eder mi?",
+          "p": [
+            "Evet. Borçlanma tutarı, başvurduğun tarihte geçerli olan günlük kazanç sınırlarına göre hesaplanır. Yani 31 Aralık {onceki} gününe kadar başvuran eski tutardan, sonra başvuran yeni tutardan öder. Borcun, tebliğ edildiği tarihten itibaren bir ay içinde ödenmesi gerekir; ödenmezse yeniden başvurmak gerekir ve yeni tutar uygulanır.",
+            "Aşağıdaki tabloda en düşük tutarla borçlanmanın iki yıldaki karşılığı var."
+          ],
+          "table": "debt"
+        },
+        {
+          "p": [
+            "Borçlanmanın emeklilik tarihini gerçekten öne çekip çekmeyeceği kişiye göre değişir. Ödeme yapmadan önce SGK'dan hizmet dökümünle birlikte bilgi al."
+          ]
+        },
+        {
+          "h": "Stajyer ve meslek lisesi öğrencisi ücreti",
+          "p": [
+            "İşletmede mesleki eğitim gören veya staj yapan lise öğrencisine ödenecek ücret, net asgari ücrete bağlıdır: yirmi ve daha çok çalışanı olan işyerinde en az %30'u, daha küçük işyerinde en az %15'i. Kalfalık yeterliğini kazanmış mesleki eğitim merkezi 12. sınıf öğrencisi için oran en az %50'dir."
+          ]
+        },
+        {
+          "h": "SGK tavanı: yüksek maaşlılar neden etkilenir?",
+          "p": [
+            "SGK primi, brüt maaşın brüt asgari ücretin 9 katına kadar olan bölümünden kesilir. {yil} için aylık üst sınır yaklaşık {ceil}. Maaşı eski tavanın üzerinde olanlardan daha fazla prim kesileceği için, zam almazlarsa ellerine geçen tutar biraz azalabilir."
+          ]
+        },
+        {
+          "h": "Asgari ücretle değişmeyenler",
+          "ul": [
+            "Kıdem tazminatı tavanı asgari ücrete değil, memur maaş katsayısına bağlıdır ve Ocak ayında ayrıca açıklanır.",
+            "Emekli maaşı zammı, TÜİK'in altı aylık enflasyonuna göre Ocak ayının başında belli olur.",
+            "Kira artış sınırı, TÜFE'nin on iki aylık ortalamasına bağlıdır."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "{yil} GSS primi ne kadar?",
+          "a": "Brüt asgari ücretin %6'sı üzerinden hesaplanan aylık GSS primi {yil} yılında yaklaşık {gss}."
+        },
+        {
+          "q": "{yil} askerlik borçlanması günlük ne kadar?",
+          "a": "En düşük tutar günlük {ask}. Bu, günlük brüt asgari ücretin %45'idir. Daha yüksek kazanç üzerinden borçlanmak da mümkündür."
+        },
+        {
+          "q": "{yil} doğum borçlanması günlük ne kadar?",
+          "a": "En düşük tutar günlük {dog}. Bu, günlük brüt asgari ücretin %32'sidir."
+        },
+        {
+          "q": "{yil} stajyer maaşı ne kadar?",
+          "a": "Lise düzeyindeki stajyer için en az ücret, yirmi ve daha çok çalışanı olan işyerinde yaklaşık {st30}, daha küçük işyerinde yaklaşık {st15}."
+        },
+        {
+          "q": "{yil} en yüksek işsizlik maaşı ne kadar?",
+          "a": "Damga vergisi düşüldükten sonra yaklaşık {imax}."
+        }
+      ],
+      "legal": [
+        {
+          "n": "5510 sayılı Kanun, madde 41, 52, 60, 81 ve 82 (borçlanma, prim oranları, kazanç sınırları)",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "4447 sayılı İşsizlik Sigortası Kanunu, madde 50",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "3308 sayılı Mesleki Eğitim Kanunu, madde 25",
+          "u": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3308&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "n": "İstanbul Ticaret Gazetesi: 2027 prim ve borçlanma tutarları",
+          "u": "https://istanbulticaretgazetesi.com/asgari-ucret-2027-36-bin-531-tl-iste-net-ve-brut-asgari-ucret-isverene-maliyeti-ve-degisen-tum-odemeler"
+        },
+        {
+          "n": "Uzmanpara: asgari ücretle değişen ödemeler",
+          "u": "https://uzmanpara.milliyet.com.tr/uzmanpara/asgari-ucretle-birlikte-bircok-odeme-degisti-issizlik-maasi-gss-primi-kidem-tazminati-ve-stajyer-maasi-ne-kadar-oldu-7727196"
+        },
+        {
+          "n": "Memurlar.net: 2027'de hangi ödemeler artacak?",
+          "u": "https://www.memurlar.net/haber/1188082/yeni-asgari-ucret-sonrasi-2027-de-hangi-odemeler-artacak.html"
         }
       ]
     }

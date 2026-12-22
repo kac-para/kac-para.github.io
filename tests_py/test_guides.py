@@ -51,6 +51,11 @@ class GuideTests(unittest.TestCase):
         self.assertNotIn("ne zaman açıklanacak", str(T["guide.asgari.faq"]))
         self.assertIsNone(re.search(r"\{(?!site_name)\w+\}", str([T["guide.asgari.title"], T["guide.asgari.faq"]])))
 
+    def test_amounts_tied_to_minimum_wage(self):
+        a = guides.degisen_amounts(self.data, "2026")  # 2026'da uygulanan tutarlar
+        for k, v in {"gss": 1981.80, "ask": 495.45, "dog": 352.32, "st30": 8422.65, "istege": 10899.90, "imax": 26223.44, "ceil": 297270}.items():
+            self.assertAlmostEqual(a[k], v, 1, k)
+
 
 if __name__ == "__main__":
     unittest.main()
