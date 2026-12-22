@@ -122,6 +122,29 @@ def latest_salary_year(data, year):
 
 
 # ---------- sayfalar ----------
+def asgari_facts(data, year):
+    """Asgari ücret açıklandıysa sayfa metinlerinde kullanılan değerler; açıklanmadıysa None."""
+    e = entry(data, year, "salary", "minimum_wage_gross_monthly")
+    net = val(data, year, "salary", "minimum_wage_net_monthly")
+    prev_y = str(int(year) - 1)
+    prev = val(data, prev_y, "salary", "minimum_wage_net_monthly") if prev_y in data["years"] else None
+    if not usable(e) or not net or not prev:
+        return None
+    return {"gross": tl(e["value"]), "net": tl(net).replace(",00 TL", " TL"), "prev": tl(prev), "diff": tl(net - prev),
+            "raise": pct(round(net / prev - 1, 4)), "date": date_tr(e.get("effective_date"))}
+
+
+def page_texts(kind, data, year, T):
+    """Rakam açıklanınca başlık, açıklama, giriş ve SSS "açıklandı" hâline döner."""
+    f = asgari_facts(data, year) if kind == "asgari" else None
+    if not f:
+        return T
+    k = "guide.asgari."
+    new = {k + n: fill(T[k + "done." + n], **f) for n in ("title", "description", "lead")}
+    new[k + "faq"] = [{"q": q["q"], "a": fill(q["a"], **f)} for q in T[k + "done.faq"]] + T[k + "faq"][1:]
+    return {**T, **new}
+
+
 def guide_asgari(data, year, T):
     g =lambda k: T[f"guide.asgari.{k}"]
     parts = []
@@ -130,6 +153,16 @@ def guide_asgari(data, year, T):
         net = val(data, year, "salary", "minimum_wage_net_monthly")
         parts.append(lead_box(esc(fill(g("announced"), year=year, gross=tl(gross_e["value"]), net=tl(net),
                                        date=date_tr(gross_e.get("effective_date"))))))
+        f = asgari_facts(data, year)
+        if f:
+            p = str(int(year) - 1)
+            parts.append(f'<p>{esc(fill(g("done.raise_line"), **f))}</p>')
+            rows = []
+            for key, label in (("minimum_wage_net_monthly", g("r_net")), ("minimum_wage_gross_monthly", g("r_gross"))):
+                old, new = val(data, p, "salary", key), val(data, year, "salary", key)
+                rows.append((label, num(old), num(new, True), num(new - old)))
+            parts.append(f'<h2>{esc(g("done.compare"))}</h2>')
+            parts.append(table("", ["", p, str(year), g("done.diff")], rows))
     else:
         parts.append(lead_box(esc(fill(g("pending"), year=year)) + " " + esc(T["guide.common.no_estimate"]), "wait"))
 
@@ -295,10 +328,12 @@ def article(kind, T, values, tables, entries):
 
 
 def latest_entry(data, section, key):
-    """Değeri açıklanmış en yeni yılın kaydı: (yıl, kayıt)."""
+    """Bugün yürürlükte olan en yeni yılın kaydı: (yıl, kayıt)."""
+    today = datetime.date.today().isoformat()
     for y in sorted(data["years"], reverse=True):
         e = entry(data, y, section, key)
-        if usable(e):
+        # Açıklanmış ama henüz yürürlüğe girmemiş değer (ör. Aralık'ta açıklanan yeni asgari ücret) kullanılmaz.
+        if usable(e) and (e.get("effective_date") or "") <= today:
             return y, e
     raise KeyError(f"{section}.{key} için kullanılabilir değer yok")
 

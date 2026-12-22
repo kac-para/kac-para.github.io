@@ -40,6 +40,17 @@ class GuideTests(unittest.TestCase):
         out, _ = guides.render_guide("kidemnasil", self.data, "2027", self.T)
         self.assertIn("168.721,46 TL", out)  # 150.000 + 16.666,67 + 2.054,79
 
+    def test_future_value_not_used_early(self):
+        mk = lambda v, d: {"salary": {"x": {"value": v, "status": "announced", "effective_date": d}}}
+        data = {"years": {"2026": mk(1, "2026-01-01"), "9999": mk(2, "9999-01-01")}}
+        self.assertEqual(guides.latest_entry(data, "salary", "x")[1]["value"], 1)
+
+    def test_announced_texts(self):
+        T = guides.page_texts("asgari", self.data, "2027", self.T)
+        self.assertIn("36.521 TL", T["guide.asgari.title"])
+        self.assertNotIn("ne zaman açıklanacak", str(T["guide.asgari.faq"]))
+        self.assertIsNone(re.search(r"\{(?!site_name)\w+\}", str([T["guide.asgari.title"], T["guide.asgari.faq"]])))
+
 
 if __name__ == "__main__":
     unittest.main()

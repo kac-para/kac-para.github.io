@@ -640,7 +640,29 @@
           "q": "Bu sayfadaki rakamlar tahmin mi?",
           "a": "Hayır. Bu sitede beklenti veya tahmin rakamı yayınlanmaz. Yalnızca resmî olarak açıklanmış ve birden fazla bağımsız kaynakla teyit edilmiş tutarlar gösterilir."
         }
-      ]
+      ],
+      "done": {
+        "title": "{yil} Asgari Ücret Net {net}, Brüt {gross} Oldu | {site_name}",
+        "description": "{yil} asgari ücret açıklandı: net {net}, brüt {gross}. Zam oranı {raise}. Kesintiler, günlük ve saatlik ücret, işverene maliyet ve {onceki} ile karşılaştırma tablosu.",
+        "lead": "{yil} asgari ücreti açıklandı. Net ve brüt tutar, zam oranı, kesintiler, günlük ve saatlik karşılığı ve işverene maliyeti kaynaklarıyla burada.",
+        "raise_line": "Net asgari ücret {prev} tutarından {net} tutarına çıktı: {diff} artış, yani {raise} zam.",
+        "compare": "{onceki} ve {yil} asgari ücret karşılaştırması",
+        "diff": "Fark",
+        "faq": [
+          {
+            "q": "{yil} asgari ücret ne kadar oldu?",
+            "a": "{yil} asgari ücreti net {net}, brüt {gross} olarak açıklandı. Tutar {date} tarihinden itibaren geçerlidir."
+          },
+          {
+            "q": "{yil} asgari ücret zammı yüzde kaç?",
+            "a": "Net asgari ücret {onceki} yılında {prev} idi, {yil} için {net} oldu. Artış {diff}, zam oranı {raise}."
+          },
+          {
+            "q": "Yeni asgari ücret ne zaman geçerli olacak?",
+            "a": "Yeni tutar {date} tarihinden itibaren yapılan çalışmalar için geçerlidir. {onceki} Aralık ayı çalışmasının ücreti eski tutardan hesaplanır."
+          }
+        ]
+      }
     },
     "emekli": {
       "short": "Ocak {yil} emekli zammı",

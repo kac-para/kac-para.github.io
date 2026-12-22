@@ -243,6 +243,7 @@ def build():
         if page.get("guide"):
             kind = page["guide"]
             key = f"guide.{kind}"
+            T = guides.page_texts(kind, data, year, T)
             guide_html, modified = guides.render_guide(kind, data, year, T)
             tool_key, tool_path = guides.TOOL[kind]
         else:
