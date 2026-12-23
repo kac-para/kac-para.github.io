@@ -688,10 +688,10 @@
           ]
         },
         "fuel_price_gasoline_istanbul": {
-          "value": 74.9,
+          "value": 77.23,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-21",
+          "effective_date": "2026-12-23",
           "last_checked": "2026-12-23",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -699,21 +699,21 @@
             {
               "name": "Opet",
               "url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-              "value": 74.89
+              "value": 77.16
             },
             {
               "name": "Petrol Ofisi",
               "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-              "value": 74.9
+              "value": 77.3
             }
           ],
-          "auto_updated": "2026-12-21"
+          "auto_updated": "2026-12-23"
         },
         "fuel_price_diesel_istanbul": {
-          "value": 89.08,
+          "value": 89.11,
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
-          "effective_date": "2026-12-21",
+          "effective_date": "2026-12-23",
           "last_checked": "2026-12-23",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
@@ -726,10 +726,10 @@
             {
               "name": "Petrol Ofisi",
               "url": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-              "value": 89.1
+              "value": 89.15
             }
           ],
-          "auto_updated": "2026-12-21"
+          "auto_updated": "2026-12-23"
         }
       },
       "retiree": {
