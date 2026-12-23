@@ -692,7 +692,7 @@
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
           "effective_date": "2026-12-21",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-23",
           "status": "verified",
           "note": "İstanbul kurşunsuz benzin 95 pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
           "quotes": [
@@ -714,7 +714,7 @@
           "unit": "TL/litre",
           "source_url": "https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true",
           "effective_date": "2026-12-21",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-23",
           "status": "verified",
           "note": "İstanbul motorin pompa fiyatı (KDV dahil). Otomatik: Opet ve Petrol Ofisi'nin ortalaması.",
           "quotes": [
@@ -1207,7 +1207,7 @@
           "unit": "TL",
           "source_url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836",
           "effective_date": "2027-01-01",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-23",
           "status": "announced",
           "note": "2027 brüt asgari ücret. Resmî açıklama sonrası girilecek.",
           "sources": [
@@ -1231,7 +1231,7 @@
           "unit": "TL",
           "source_url": "https://www.cnnturk.com/ekonomi/son-dakika-bakan-isikhan-acikladi-asgari-ucret-belli-oldu-3510836",
           "effective_date": "2027-01-01",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-23",
           "status": "announced",
           "note": "Net asgari ücret. Brüt ile çapraz kontrol için; otomatik güncellenir.",
           "sources": [
