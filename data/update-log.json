@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-22T03:50:22",
+  "run_at": "2026-12-23T03:31:24",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -78,8 +78,8 @@
     },
     {
       "source": "Yeni Akit",
-      "ok": false,
-      "error": "ParseError: not well-formed (invalid token): line 198, column 10"
+      "ok": true,
+      "items": 40
     },
     {
       "source": "Ensonhaber",
@@ -108,9 +108,15 @@
       "items": 263
     }
   ],
-  "findings": 0,
+  "findings": 8,
   "updated": [],
   "conflicts": [],
-  "skipped": [],
+  "skipped": [
+    {
+      "year": "2027",
+      "param": "minimum_wage_gross_monthly",
+      "reason": "Yeterli kaynak yok (2 kaynak, en az 3 gerekli)."
+    }
+  ],
   "watch": []
 }
