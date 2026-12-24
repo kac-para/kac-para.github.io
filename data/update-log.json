@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T03:50:29",
+  "run_at": "2026-12-24T03:32:35",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -104,13 +104,19 @@
     },
     {
       "source": "TCMB: Tüketici fiyatları (TÜFE yıllık % değişim)",
-      "ok": true,
-      "items": 263
+      "ok": false,
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
     }
   ],
-  "findings": 8,
+  "findings": 5,
   "updated": [],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "year": "2027",
+      "param": "minimum_wage_net_monthly",
+      "reason": "Kaynaklar farklı rakamlar söylüyor: 36,521.10 (1 kaynak), 53,170.43 (1 kaynak), 36,521.00 (1 kaynak)"
+    }
+  ],
   "skipped": [
     {
       "year": "2027",
