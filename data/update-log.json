@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-24T03:50:23",
+  "run_at": "2026-12-25T03:47:07",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,7 +9,7 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 1
+      "items": 2
     },
     {
       "source": "Anadolu Ajansı",
@@ -94,8 +94,8 @@
     },
     {
       "source": "Opet",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "source": "Petrol Ofisi",
@@ -104,8 +104,8 @@
     },
     {
       "source": "TCMB: Tüketici fiyatları (TÜFE yıllık % değişim)",
-      "ok": false,
-      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
+      "ok": true,
+      "items": 263
     }
   ],
   "findings": 5,
@@ -122,6 +122,16 @@
       "year": "2027",
       "param": "minimum_wage_gross_monthly",
       "reason": "Yeterli kaynak yok (2 kaynak, en az 3 gerekli)."
+    },
+    {
+      "year": "2026",
+      "param": "fuel_price_gasoline_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
+    },
+    {
+      "year": "2026",
+      "param": "fuel_price_diesel_istanbul",
+      "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
     }
   ],
   "watch": []
