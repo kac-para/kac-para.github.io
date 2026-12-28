@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-27T03:49:27",
+  "run_at": "2026-12-28T03:19:29",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
-      "ok": true,
-      "items": 2
+      "ok": false,
+      "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
     },
     {
       "source": "Resmî Gazete",
@@ -108,20 +108,19 @@
       "items": 263
     }
   ],
-  "findings": 5,
+  "findings": 2,
   "updated": [],
-  "conflicts": [
-    {
-      "year": "2027",
-      "param": "minimum_wage_net_monthly",
-      "reason": "Kaynaklar farklı rakamlar söylüyor: 36,521.10 (1 kaynak), 53,170.43 (1 kaynak), 36,521.00 (1 kaynak)"
-    }
-  ],
+  "conflicts": [],
   "skipped": [
     {
       "year": "2027",
+      "param": "minimum_wage_net_monthly",
+      "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
+    },
+    {
+      "year": "2027",
       "param": "minimum_wage_gross_monthly",
-      "reason": "Yeterli kaynak yok (2 kaynak, en az 3 gerekli)."
+      "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
     },
     {
       "year": "2026",
