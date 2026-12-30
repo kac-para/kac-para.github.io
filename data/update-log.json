@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-28T03:56:29",
+  "run_at": "2026-12-30T03:20:49",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,7 +9,7 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 1
+      "items": 3
     },
     {
       "source": "Anadolu Ajansı",
@@ -108,18 +108,13 @@
       "items": 263
     }
   ],
-  "findings": 2,
+  "findings": 1,
   "updated": [],
   "conflicts": [],
   "skipped": [
     {
       "year": "2027",
       "param": "minimum_wage_net_monthly",
-      "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
-    },
-    {
-      "year": "2027",
-      "param": "minimum_wage_gross_monthly",
       "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
     },
     {
