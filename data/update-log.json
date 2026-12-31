@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-30T03:53:15",
+  "run_at": "2026-12-31T03:10:02",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -9,7 +9,7 @@
     {
       "source": "Resmî Gazete",
       "ok": true,
-      "items": 3
+      "items": 1
     },
     {
       "source": "Anadolu Ajansı",
@@ -108,14 +108,14 @@
       "items": 263
     }
   ],
-  "findings": 1,
+  "findings": 2,
   "updated": [],
   "conflicts": [],
   "skipped": [
     {
       "year": "2027",
       "param": "minimum_wage_net_monthly",
-      "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
+      "reason": "Yeterli kaynak yok (2 kaynak, en az 3 gerekli)."
     },
     {
       "year": "2026",
@@ -128,5 +128,11 @@
       "reason": "Yalnızca 1 şirketin fiyatı okunabildi (en az 2 gerekli)."
     }
   ],
-  "watch": []
+  "watch": [
+    {
+      "source": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr/",
+      "topic": "Mevduat faizi stopaj oranları"
+    }
+  ]
 }
