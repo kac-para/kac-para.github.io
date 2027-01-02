@@ -1,5 +1,5 @@
 {
-  "run_at": "2027-01-01T03:54:40",
+  "run_at": "2027-01-02T03:09:17",
   "sources": [
     {
       "source": "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -108,14 +108,14 @@
       "items": 263
     }
   ],
-  "findings": 2,
+  "findings": 1,
   "updated": [],
   "conflicts": [],
   "skipped": [
     {
       "year": "2027",
       "param": "minimum_wage_net_monthly",
-      "reason": "Yeterli kaynak yok (2 kaynak, en az 3 gerekli)."
+      "reason": "Yeterli kaynak yok (1 kaynak, en az 3 gerekli)."
     },
     {
       "year": "2027",
